@@ -1,0 +1,347 @@
+import { FormEvent, useState } from 'react';
+import { ArrowUp, ArrowUpRight, Check, Copy, Loader2 } from 'lucide-react';
+import { contactContent, contactInfo, identity } from '../data/portfolio';
+import { MagneticButton } from './MagneticButton';
+import { WoodenSignboard } from './PixelArt';
+import { SunsetHarbourScene } from './PixelScenes';
+
+type FormStatus = 'idle' | 'submitting' | 'sent' | 'fallback' | 'error';
+
+export function ContactSection() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [projectType, setProjectType] = useState('Business Website');
+  const [message, setMessage] = useState('');
+  const [status, setStatus] = useState<FormStatus>('idle');
+  const [feedback, setFeedback] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [copiedInquiry, setCopiedInquiry] = useState(false);
+
+  const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(contactInfo.email).catch(() => {});
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2400);
+  };
+
+  const handleCopyInquiry = () => {
+    const formatted = `To: ${contactInfo.email}\nSubject: [${projectType}] Inquiry from ${name.trim() || 'Website Visitor'}\n\nName: ${name.trim()}\nEmail: ${email.trim()}\nProject Type: ${projectType}\n\n${message.trim()}`;
+    navigator.clipboard?.writeText(formatted).catch(() => {});
+    setCopiedInquiry(true);
+    window.setTimeout(() => setCopiedInquiry(false), 2600);
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setStatus('error');
+      setFeedback(
+        'Please enter your name, email address, and a brief note about your project.'
+      );
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      setStatus('error');
+      setFeedback('Please provide a valid email address.');
+      return;
+    }
+
+    if (contactEndpoint) {
+      setStatus('submitting');
+      setFeedback(null);
+      try {
+        const res = await fetch(contactEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            projectType,
+            message: message.trim(),
+          }),
+        });
+        if (!res.ok) {
+          throw new Error('Submission request failed');
+        }
+        setStatus('sent');
+        setFeedback('Your harbour dispatch has been sent. Thank you for reaching out.');
+        setName('');
+        setEmail('');
+        setMessage('');
+      } catch {
+        setStatus('error');
+        setFeedback(
+          'Could not submit through the configured endpoint. Please use the direct email or WhatsApp link.'
+        );
+      }
+      return;
+    }
+
+    setStatus('fallback');
+    setFeedback(
+      'Direct form submission is not configured yet (VITE_CONTACT_ENDPOINT). Copy your formatted inquiry and email address below, or message me directly on WhatsApp.'
+    );
+  };
+
+  return (
+    <footer id="contact" className="relative bg-[#1A1626] text-[#F4EFE1]">
+      {/* Final Island Sunset Harbour Panorama */}
+      <SunsetHarbourScene />
+
+      <div className="mx-auto max-w-7xl px-6 pt-14 pb-12 sm:px-10 sm:pt-18">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Left: Sunset Harbour Headline & Direct Channels */}
+          <div className="lg:col-span-6">
+            <WoodenSignboard label="FINAL ISLAND // SUNSET HARBOUR" dark />
+            <h2 className="mt-4 text-3xl font-bold leading-[1.08] tracking-tight text-[#F4EFE1] sm:text-5xl">
+              {contactContent.headline}
+            </h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[#D8C79F]">
+              {contactContent.subtext}
+            </p>
+
+            {/* Harbour Office Channels */}
+            <div className="mt-8 divide-y-2 divide-[#A96B3E]/25 border-y-2 border-[#A96B3E]/30">
+              <div className="flex items-center justify-between py-4">
+                <div>
+                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F4C152]">
+                    Email
+                  </div>
+                  <div className="mt-0.5 text-sm font-semibold text-[#F4EFE1]">
+                    {contactInfo.email}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  data-cursor="COPY"
+                  className="inline-flex items-center gap-1.5 border-2 border-[#A96B3E]/50 bg-[#2A190D] px-3 py-1.5 font-pixel text-[10px] uppercase text-[#F4EFE1] transition-colors hover:border-[#F4C152] hover:text-[#F4C152]"
+                >
+                  {copied ? (
+                    <Check className="h-3.5 w-3.5" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+
+              <a
+                href={contactInfo.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center justify-between py-4"
+              >
+                <div>
+                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F4C152]">
+                    WhatsApp
+                  </div>
+                  <div className="mt-0.5 text-sm font-semibold text-[#F4EFE1] group-hover:text-[#F4C152]">
+                    {contactInfo.whatsappNumber}
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-[#A96B3E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F4C152]" />
+              </a>
+
+              <a
+                href={contactInfo.githubHref}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center justify-between py-4"
+              >
+                <div>
+                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F4C152]">
+                    GitHub
+                  </div>
+                  <div className="mt-0.5 text-sm font-semibold text-[#F4EFE1] group-hover:text-[#F4C152]">
+                    {contactInfo.githubLabel}
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-[#A96B3E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F4C152]" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Harbour Post / Message-in-a-Bottle Dispatch Form */}
+          <div className="lg:col-span-6">
+            <div className="rpg-wood-panel p-3 sm:p-4">
+              <div className="rpg-parchment-box p-5 text-[#151B26] sm:p-7">
+                <div className="flex items-center justify-between border-b-2 border-[#3D2312]/20 pb-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="inline-block h-3 w-3 border border-[#151B26] bg-[#C94232]"
+                    />
+                    <span className="font-pixel text-xs uppercase text-[#151B26]">
+                      Harbour Office Dispatch
+                    </span>
+                  </div>
+                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#7C4A27]">
+                    {identity.location}
+                  </span>
+                </div>
+
+                <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#3D2312]"
+                      >
+                        Name
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Your name"
+                        className="mt-1.5 w-full border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] placeholder-[#7C6D55] focus:border-[#C94232] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#3D2312]"
+                      >
+                        Email
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@company.com"
+                        className="mt-1.5 w-full border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] placeholder-[#7C6D55] focus:border-[#C94232] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-type"
+                      className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#3D2312]"
+                    >
+                      Project Type
+                    </label>
+                    <select
+                      id="contact-type"
+                      value={projectType}
+                      onChange={(e) => setProjectType(e.target.value)}
+                      className="mt-1.5 w-full border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] focus:border-[#C94232] focus:outline-none"
+                    >
+                      <option value="Business Website">Business Website</option>
+                      <option value="E-commerce Development">
+                        E-commerce Development
+                      </option>
+                      <option value="Custom Web Application">
+                        Custom Web Application
+                      </option>
+                      <option value="Website Redesign & Improvements">
+                        Website Redesign &amp; Improvements
+                      </option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#3D2312]"
+                    >
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Share your goals, timeline, or what you'd like to build..."
+                      className="mt-1.5 w-full resize-none border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] placeholder-[#7C6D55] focus:border-[#C94232] focus:outline-none"
+                    />
+                  </div>
+
+                  {feedback && (
+                    <div
+                      role="status"
+                      className={`border-2 p-3.5 text-xs leading-relaxed ${
+                        status === 'error'
+                          ? 'border-[#C94232] bg-[#C94232]/10 text-[#9c2f23]'
+                          : status === 'sent'
+                            ? 'border-[#2E7D5B] bg-[#2E7D5B]/10 text-[#2E7D5B]'
+                            : 'border-[#3D2312]/35 bg-[#FFF9EC] text-[#3D2312]'
+                      }`}
+                    >
+                      <p>{feedback}</p>
+                      {status === 'fallback' && (
+                        <button
+                          type="button"
+                          onClick={handleCopyInquiry}
+                          className="mt-3 inline-flex items-center gap-1.5 border-2 border-[#151B26] bg-[#151B26] px-4 py-2 font-pixel text-[10px] uppercase text-[#F4EFE1] hover:bg-[#C94232]"
+                        >
+                          {copiedInquiry ? (
+                            <Check className="h-3 w-3" />
+                          ) : (
+                            <Copy className="h-3 w-3" />
+                          )}
+                          <span>
+                            {copiedInquiry
+                              ? 'Copied Inquiry & Email'
+                              : 'Copy Formatted Inquiry & Email'}
+                          </span>
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  <MagneticButton className="w-full" strength={0.14}>
+                    <button
+                      type="submit"
+                      disabled={status === 'submitting'}
+                      className="btn-pixel-wood inline-flex w-full items-center justify-center gap-2.5 px-6 py-3.5 font-pixel text-xs uppercase disabled:opacity-60"
+                    >
+                      {status === 'submitting' ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          <span>Dispatching...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Send Harbour Dispatch</span>
+                          <ArrowUpRight className="h-4 w-4" />
+                        </>
+                      )}
+                    </button>
+                  </MagneticButton>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Final Sign-off Footer */}
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t-2 border-[#A96B3E]/25 pt-7">
+          <div>
+            <p className="font-pixel text-xs text-[#F4C152] sm:text-sm">
+              {contactContent.signOff}
+            </p>
+            <p className="mt-1 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#A5B4C7]">
+              © {new Date().getFullYear()} {identity.name} · {identity.location}
+            </p>
+          </div>
+
+          <a
+            href="#home"
+            className="btn-pixel-parchment inline-flex items-center gap-2 px-4 py-2 font-pixel text-[10px] uppercase"
+          >
+            <span>Return to Windmill Village</span>
+            <ArrowUp className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}

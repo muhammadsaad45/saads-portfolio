@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Silkscreen", monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-parchment: #F4EFE1;
+  --color-parchment-warm: #EFE5CE;
+  --color-sand: #E6D6AD;
+  --color-sea-deep: #0F1B2B;
+  --color-sea-panel: #16263B;
+  --color-east-sky: #9AD9EE;
+  --color-east-sea: #2D6F91;
+  --color-east-sea-deep: #1C4962;
+  --color-ink: #151B26;
+  --color-timber-dark: #3D2312;
+  --color-timber: #5C361B;
+  --color-timber-mid: #7C4A27;
+  --color-timber-light: #A96B3E;
+  --color-sail-red: #C94232;
+  --color-sunny-gold: #E6A835;
+  --color-sunset-amber: #E67E35;
+  --color-sunset-gold: #F4C152;
+  --color-palm: #2E7D5B;
+  --color-palm-bright: #459E72;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F4EFE1;
+    color: #151B26;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F4EFE1;
+    color: #151B26;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C94232;
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #151B26;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #7C4A27;
+    border: 1px solid #151B26;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C94232;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.crisp-pixel {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+.pixel-border {
+  border: 2px solid #151B26;
+}
+
+.pixel-border-light {
+  border: 2px solid rgba(244, 239, 225, 0.22);
+}
+
+.pixel-shadow {
+  box-shadow: 4px 4px 0 #151B26;
+}
+
+.pixel-shadow-dark {
+  box-shadow: 4px 4px 0 #070D16;
+}
+
+.pixel-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(21, 27, 38, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 27, 38, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* 16-bit Game-World UI Surfaces */
+.btn-pixel-wood {
+  border: 2px solid #151B26;
+  background-color: #7C4A27;
+  color: #F4EFE1;
+  box-shadow:
+    inset 0 2px 0 #A96B3E,
+    inset 0 -3px 0 #4A2A14,
+    4px 4px 0 #151B26;
+  transition: transform 160ms steps(2, end), background-color 160ms steps(2, end), box-shadow 160ms steps(2, end);
+}
+
+.btn-pixel-wood:hover {
+  background-color: #8E552E;
+  transform: translate(-1px, -1px);
+  box-shadow:
+    inset 0 2px 0 #BD7E4E,
+    inset 0 -3px 0 #4A2A14,
+    5px 5px 0 #151B26;
+}
+
+.btn-pixel-wood:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 0 2px 0 #4A2A14,
+    inset 0 -2px 0 #A96B3E,
+    2px 2px 0 #151B26;
+}
+
+.btn-pixel-parchment {
+  border: 2px solid #3D2312;
+  background-color: #F4EAD2;
+  color: #151B26;
+  box-shadow:
+    inset 0 2px 0 #FFF8E8,
+    inset 0 -2px 0 #D8C79F,
+    4px 4px 0 #3D2312;
+  transition: transform 160ms steps(2, end), border-color 160ms steps(2, end), color 160ms steps(2, end), box-shadow 160ms steps(2, end);
+}
+
+.btn-pixel-parchment:hover {
+  border-color: #C94232;
+  color: #C94232;
+  transform: translate(-1px, -1px);
+  box-shadow:
+    inset 0 2px 0 #FFF8E8,
+    inset 0 -2px 0 #D8C79F,
+    5px 5px 0 #3D2312;
+}
+
+.btn-pixel-parchment:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 0 2px 0 #D8C79F,
+    2px 2px 0 #3D2312;
+}
+
+.rpg-wood-panel {
+  border: 4px solid #5C361B;
+  outline: 2px solid #151B26;
+  background-color: #2A190D;
+  box-shadow:
+    inset 0 0 0 2px #8B5731,
+    5px 5px 0 #151B26;
+}
+
+.rpg-parchment-box {
+  border: 2px solid #3D2312;
+  background-color: #F6EEDB;
+  box-shadow:
+    inset 0 2px 0 #FFF9EC,
+    inset 0 -2px 0 #DFCFA8;
+}
+
+/* Stepped 16-bit Sprite Animations */
+@keyframes sunny-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes wave-drift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes cloud-drift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes windmill-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes palm-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes seagull-glide {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(10px, -3px);
+  }
+}
+
+@keyframes beacon-pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-sunny-bob {
+  animation: sunny-bob 3.6s steps(4, end) infinite;
+}
+
+.animate-wave-drift {
+  animation: wave-drift 4.2s steps(3, end) infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 7s steps(5, end) infinite;
+}
+
+.animate-windmill-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: windmill-spin 14s steps(16, end) infinite;
+}
+
+.animate-palm-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: palm-sway 4.5s steps(3, end) infinite;
+}
+
+.animate-seagull-glide {
+  animation: seagull-glide 8s steps(6, end) infinite;
+}
+
+.animate-beacon-pulse {
+  animation: beacon-pulse 3.2s steps(4, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-sunny-bob,
+  .animate-wave-drift,
+  .animate-cloud-drift,
+  .animate-windmill-spin,
+  .animate-palm-sway,
+  .animate-seagull-glide,
+  .animate-beacon-pulse {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
