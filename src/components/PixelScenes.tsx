@@ -305,22 +305,29 @@ export function WindmillForegroundLayer() {
 
 /**
  * First Island (About Me): Tropical harbour island emerging out of the open sea.
+ * Uses full-bleed sea/shore bands + xMidYMax meet so palm crowns and roofs never top-crop.
  */
 export function HarbourIslandScene() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative w-full overflow-hidden select-none"
+      className="pointer-events-none relative h-[96px] w-full overflow-hidden select-none sm:h-[128px] lg:h-[150px]"
     >
+      {/* Full-Bleed Sea & Parchment Shore Bands (matching viewBox 0..96) */}
+      <div className="absolute inset-0">
+        <div className="h-[50%] w-full bg-[#153B50]" />
+        <div className="h-[35.42%] w-full bg-[#1C4962]" />
+        <div className="h-[2.08%] w-full bg-[#3D2312]" />
+        <div className="h-[12.5%] w-full bg-[#EFE5CE]" />
+      </div>
+
+      {/* Centered Uncropped Harbour Island Illustration */}
       <svg
         viewBox="0 0 640 96"
-        preserveAspectRatio="xMidYMax slice"
+        preserveAspectRatio="xMidYMax meet"
         shapeRendering="crispEdges"
-        className="crisp-pixel h-24 w-full sm:h-28"
+        className="crisp-pixel relative z-10 h-full w-full"
       >
-        <rect x="0" y="0" width="640" height="96" fill="#153B50" />
-        <rect x="0" y="48" width="640" height="48" fill="#1C4962" />
-
         {/* Water ripples */}
         <g className="animate-wave-drift" fill="#5EAAC9" fillOpacity="0.45">
           <rect x="72" y="28" width="18" height="2" />
@@ -330,7 +337,7 @@ export function HarbourIslandScene() {
         </g>
 
         {/* Tropical Harbour Island */}
-        <rect x="140" y="64" width="360" height="32" fill="#E6D6AD" />
+        <rect x="140" y="64" width="360" height="20" fill="#E6D6AD" />
         <rect x="172" y="54" width="296" height="14" fill="#2E7D5B" />
         <rect x="206" y="46" width="228" height="10" fill="#3B8F6A" />
 
@@ -374,26 +381,40 @@ export function HarbourIslandScene() {
 /**
  * Final Island (Contact): Sunset Harbour with arriving ship, treasure chest,
  * corked message bottle, and golden evening reflections.
+ * Full-bleed sunset & ocean bands + xMidYMax meet keep the entire sky, sun, sails & harbour visible.
  */
 export function SunsetHarbourScene() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative w-full overflow-hidden select-none"
+      className="pointer-events-none relative h-[184px] w-full overflow-hidden select-none sm:h-[260px] lg:h-[340px]"
     >
+      {/* Full-Bleed Stepped Sunset Sky & Evening Ocean Bands (matching viewBox 0..184) */}
+      <div className="absolute inset-0">
+        <div className="h-[15.22%] w-full bg-[#121F30]" />
+        <div className="h-[13.04%] w-full bg-[#4E263D]" />
+        <div className="h-[11.96%] w-full bg-[#943B3C]" />
+        <div className="h-[10.87%] w-full bg-[#D46635]" />
+        <div className="h-[7.61%] w-full bg-[#F09B43]" />
+        <div className="h-[2.17%] w-full bg-[#B55D45]" />
+        <div className="h-[8.7%] w-full bg-[#182742]" />
+        <div className="h-[26.09%] w-full bg-[#121D33]" />
+        <div className="h-[4.35%] w-full bg-[#1A1626]" />
+      </div>
+
+      {/* Left & Right Full-Bleed Shore Flanks for Ultrawide Viewports */}
+      <div className="absolute bottom-[4.35%] left-0 h-[29.35%] w-[28%] bg-[#2A1D1B]" />
+      <div className="absolute right-0 bottom-[4.35%] h-[19.57%] w-[24%] bg-[#C79E68]">
+        <div className="h-[3px] w-full bg-[#F4C152]/65" />
+      </div>
+
+      {/* Centered Uncropped 16-Bit Sunset Harbour Illustration */}
       <svg
         viewBox="0 0 640 184"
-        preserveAspectRatio="xMidYMax slice"
+        preserveAspectRatio="xMidYMax meet"
         shapeRendering="crispEdges"
-        className="crisp-pixel h-48 w-full sm:h-60 lg:h-68"
+        className="crisp-pixel relative z-10 h-full w-full min-w-[560px] left-1/2 -translate-x-1/2"
       >
-        {/* Stepped Sunset Sky Bands */}
-        <rect x="0" y="0" width="640" height="28" fill="#1F1930" />
-        <rect x="0" y="28" width="640" height="24" fill="#4E263D" />
-        <rect x="0" y="52" width="640" height="22" fill="#943B3C" />
-        <rect x="0" y="74" width="640" height="20" fill="#D46635" />
-        <rect x="0" y="94" width="640" height="14" fill="#F09B43" />
-
         {/* Large Pixel Setting Sun */}
         <rect x="292" y="58" width="56" height="50" fill="#F4C152" />
         <rect x="284" y="66" width="8" height="42" fill="#F4C152" />
@@ -408,10 +429,7 @@ export function SunsetHarbourScene() {
           <rect x="480" y="24" width="26" height="6" />
         </g>
 
-        {/* Evening Ocean & Shimmering Golden Reflection */}
-        <rect x="0" y="108" width="640" height="76" fill="#182742" />
-        <rect x="0" y="108" width="640" height="4" fill="#B55D45" />
-        <rect x="0" y="128" width="640" height="56" fill="#121D33" />
+        {/* Shimmering Golden Ocean Reflections */}
         <g className="animate-wave-drift" fill="#F4C152" fillOpacity="0.72">
           <rect x="296" y="114" width="48" height="3" />
           <rect x="304" y="121" width="32" height="3" />
@@ -420,7 +438,7 @@ export function SunsetHarbourScene() {
         </g>
 
         {/* Left Harbour Island Settlement & Warm Lantern Windows */}
-        <rect x="0" y="122" width="234" height="62" fill="#2A1D1B" />
+        <rect x="0" y="122" width="234" height="54" fill="#2A1D1B" />
         <rect x="84" y="108" width="136" height="20" fill="#1E3B32" />
         <rect x="132" y="88" width="36" height="22" fill="#3D2312" />
         <rect x="128" y="82" width="44" height="6" fill="#7C4A27" />
@@ -463,7 +481,7 @@ export function SunsetHarbourScene() {
         </g>
 
         {/* Right Foreground Beach: Treasure Chest & Message Bottle */}
-        <rect x="454" y="142" width="186" height="42" fill="#C79E68" />
+        <rect x="454" y="142" width="186" height="34" fill="#C79E68" />
         <rect x="454" y="140" width="186" height="3" fill="#F4C152" fillOpacity="0.65" />
 
         {/* Treasure Chest (x=482) */}
@@ -479,9 +497,6 @@ export function SunsetHarbourScene() {
         <rect x="536" y="139" width="4" height="3" fill="#6EC6D9" fillOpacity="0.85" />
         <rect x="540" y="139" width="3" height="3" fill="#7C4A27" />
         <rect x="527" y="139" width="6" height="3" fill="#F4EAD2" />
-
-        {/* Seamless Base Band into Footer */}
-        <rect x="0" y="176" width="640" height="8" fill="#1A1626" />
       </svg>
     </div>
   );
