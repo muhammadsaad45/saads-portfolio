@@ -1,3 +1,4 @@
+import type { Ref } from 'react';
 import { ShipyardStationType } from '../data/portfolio';
 
 export type IslandBannerType = 'work' | 'services' | 'about' | 'process' | 'contact';
@@ -30,9 +31,15 @@ export function WoodenSignboard({
 }
 
 /**
- * Crisp 16-bit pixel compass rose icon.
+ * Crisp 16-bit pixel compass rose icon with optional needle ref for scroll rotation.
  */
-export function PixelCompassRose({ className = 'h-6 w-6' }: { className?: string }) {
+export function PixelCompassRose({
+  className = 'h-6 w-6',
+  needleRef,
+}: {
+  className?: string;
+  needleRef?: Ref<SVGGElement>;
+}) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -40,15 +47,17 @@ export function PixelCompassRose({ className = 'h-6 w-6' }: { className?: string
       aria-hidden="true"
       className={`crisp-pixel shrink-0 ${className}`}
     >
-      <rect x="11" y="1" width="2" height="22" fill="#E6A835" />
-      <rect x="1" y="11" width="22" height="2" fill="#E6A835" />
-      <rect x="11" y="2" width="2" height="7" fill="#C94232" />
-      <rect x="8" y="8" width="8" height="8" fill="#151B26" />
-      <rect x="10" y="10" width="4" height="4" fill="#F4C152" />
       <rect x="5" y="5" width="2" height="2" fill="#F4EFE1" />
       <rect x="17" y="5" width="2" height="2" fill="#F4EFE1" />
       <rect x="5" y="17" width="2" height="2" fill="#F4EFE1" />
       <rect x="17" y="17" width="2" height="2" fill="#F4EFE1" />
+      <g ref={needleRef} style={{ transformOrigin: '12px 12px' }}>
+        <rect x="11" y="1" width="2" height="22" fill="#E6A835" />
+        <rect x="1" y="11" width="22" height="2" fill="#E6A835" />
+        <rect x="11" y="2" width="2" height="7" fill="#C94232" />
+      </g>
+      <rect x="8" y="8" width="8" height="8" fill="#151B26" />
+      <rect x="10" y="10" width="4" height="4" fill="#F4C152" />
     </svg>
   );
 }
@@ -120,7 +129,7 @@ export function ExplorerAvatarSprite() {
       <rect x="14" y="32" width="20" height="16" fill="#151B26" />
       {/* Crimson Scarf / Sash */}
       <rect x="14" y="30" width="20" height="5" fill="#C94232" />
-      <rect x="28" y="35" width="5" height="9" fill="#A63225" />
+      <rect x="28" y="35" width="5" height="9" fill="#A63225" className="animate-scarf-breeze" />
       {/* Neck & Face */}
       <rect x="20" y="26" width="8" height="4" fill="#E3B38D" />
       <rect x="15" y="13" width="18" height="15" fill="#F0C6A2" />
@@ -184,6 +193,11 @@ export function ShipyardStationArt({ station }: { station: ShipyardStationType }
       <rect x="0" y="0" width="180" height="72" fill="#16263B" />
       <rect x="0" y="72" width="180" height="28" fill="#245B78" />
       <rect x="0" y="72" width="180" height="2" fill="#6AAEC9" />
+      <g className="animate-wave-drift" fill="#7AC3DE" fillOpacity="0.45">
+        <rect x="18" y="80" width="18" height="2" />
+        <rect x="76" y="86" width="24" height="2" />
+        <rect x="134" y="79" width="20" height="2" />
+      </g>
 
       {station === 'hull' && (
         <>
@@ -192,17 +206,24 @@ export function ShipyardStationArt({ station }: { station: ShipyardStationType }
           <rect x="148" y="16" width="4" height="58" fill="#7C4A27" />
           <rect x="24" y="22" width="132" height="3" fill="#A96B3E" />
           <rect x="24" y="42" width="132" height="3" fill="#5C361B" />
-          {/* Ribbed Ship Hull */}
-          <rect x="44" y="54" width="90" height="16" fill="#9E6234" />
-          <rect x="52" y="70" width="74" height="4" fill="#5C361B" />
-          <rect x="44" y="54" width="90" height="3" fill="#E6A835" />
-          {/* Wooden Ribs */}
-          <rect x="58" y="38" width="4" height="16" fill="#C89D66" />
-          <rect x="78" y="34" width="4" height="20" fill="#C89D66" />
-          <rect x="98" y="34" width="4" height="20" fill="#C89D66" />
-          <rect x="118" y="38" width="4" height="16" fill="#C89D66" />
-          {/* Mast */}
-          <rect x="88" y="12" width="4" height="42" fill="#A96B3E" />
+          <g data-station-subject="true">
+            {/* Ribbed Ship Hull */}
+            <rect x="44" y="54" width="90" height="16" fill="#9E6234" />
+            <rect x="52" y="70" width="74" height="4" fill="#5C361B" />
+            <rect x="44" y="54" width="90" height="3" fill="#E6A835" />
+            {/* Wooden Ribs */}
+            <rect x="58" y="38" width="4" height="16" fill="#C89D66" />
+            <rect x="78" y="34" width="4" height="20" fill="#C89D66" />
+            <rect x="98" y="34" width="4" height="20" fill="#C89D66" />
+            <rect x="118" y="38" width="4" height="16" fill="#C89D66" />
+            {/* Mast */}
+            <rect x="88" y="12" width="4" height="42" fill="#A96B3E" />
+          </g>
+          {/* Pulley Hook Block */}
+          <g data-station-detail="true">
+            <rect x="89" y="25" width="2" height="8" fill="#A5B4C7" />
+            <rect x="86" y="31" width="8" height="3" fill="#E6A835" />
+          </g>
         </>
       )}
 
@@ -211,17 +232,21 @@ export function ShipyardStationArt({ station }: { station: ShipyardStationType }
           {/* Merchant Vessel with Cargo Crane & Crates */}
           <rect x="24" y="14" width="4" height="58" fill="#E6A835" />
           <rect x="24" y="14" width="38" height="4" fill="#E6A835" />
-          <rect x="56" y="18" width="2" height="16" fill="#A5B4C7" />
-          <rect x="50" y="34" width="14" height="12" fill="#A96B3E" />
+          <g data-station-detail="true">
+            <rect x="56" y="18" width="2" height="16" fill="#A5B4C7" />
+            <rect x="50" y="34" width="14" height="12" fill="#A96B3E" />
+          </g>
           {/* Merchant Ship */}
-          <rect x="64" y="50" width="88" height="18" fill="#9E6234" />
-          <rect x="64" y="50" width="88" height="3" fill="#C94232" />
-          <rect x="98" y="16" width="4" height="34" fill="#7C4A27" />
-          <rect x="82" y="20" width="34" height="20" fill="#F4EFE1" />
-          <rect x="82" y="28" width="34" height="3" fill="#2E7D5B" />
-          {/* Deck Crates */}
-          <rect x="122" y="42" width="10" height="8" fill="#E6A835" />
-          <rect x="134" y="44" width="8" height="6" fill="#C94232" />
+          <g data-station-subject="true" className="animate-sunny-bob">
+            <rect x="64" y="50" width="88" height="18" fill="#9E6234" />
+            <rect x="64" y="50" width="88" height="3" fill="#C94232" />
+            <rect x="98" y="16" width="4" height="34" fill="#7C4A27" />
+            <rect x="82" y="20" width="34" height="20" fill="#F4EFE1" />
+            <rect x="82" y="28" width="34" height="3" fill="#2E7D5B" />
+            {/* Deck Crates */}
+            <rect x="122" y="42" width="10" height="8" fill="#E6A835" />
+            <rect x="134" y="44" width="8" height="6" fill="#C94232" />
+          </g>
         </>
       )}
 
@@ -232,15 +257,19 @@ export function ShipyardStationArt({ station }: { station: ShipyardStationType }
           <rect x="26" y="22" width="128" height="4" fill="#7C4A27" />
           {/* Brass Gauges / Dashboard Panels */}
           <rect x="38" y="34" width="38" height="22" fill="#0F1B2B" />
-          <rect x="42" y="38" width="12" height="6" fill="#3CC28A" />
-          <rect x="58" y="38" width="14" height="6" fill="#E6A835" />
-          <rect x="42" y="48" width="30" height="3" fill="#C94232" />
+          <g data-station-detail="true">
+            <rect x="42" y="38" width="12" height="6" fill="#3CC28A" />
+            <rect x="58" y="38" width="14" height="6" fill="#E6A835" />
+            <rect x="42" y="48" width="30" height="3" fill="#C94232" />
+          </g>
           {/* Ship's Helm Wheel */}
-          <rect x="108" y="32" width="24" height="24" fill="#7C4A27" />
-          <rect x="112" y="36" width="16" height="16" fill="#16263B" />
-          <rect x="118" y="28" width="4" height="32" fill="#A96B3E" />
-          <rect x="104" y="42" width="32" height="4" fill="#A96B3E" />
-          <rect x="117" y="41" width="6" height="6" fill="#E6A835" />
+          <g data-station-helm="true" style={{ transformOrigin: '120px 44px' }}>
+            <rect x="108" y="32" width="24" height="24" fill="#7C4A27" />
+            <rect x="112" y="36" width="16" height="16" fill="#16263B" />
+            <rect x="118" y="28" width="4" height="32" fill="#A96B3E" />
+            <rect x="104" y="42" width="32" height="4" fill="#A96B3E" />
+            <rect x="117" y="41" width="6" height="6" fill="#E6A835" />
+          </g>
         </>
       )}
 
@@ -248,11 +277,15 @@ export function ShipyardStationArt({ station }: { station: ShipyardStationType }
         <>
           {/* Careening & Refit Drydock */}
           <rect x="22" y="54" width="136" height="16" fill="#3D2312" />
-          <rect x="38" y="42" width="96" height="16" fill="#9E6234" />
-          <rect x="38" y="42" width="96" height="3" fill="#E6A835" />
+          <g data-station-subject="true">
+            <rect x="38" y="42" width="96" height="16" fill="#9E6234" />
+            <rect x="38" y="42" width="96" height="3" fill="#E6A835" />
+          </g>
           {/* Fresh Timber Patch */}
-          <rect x="74" y="47" width="24" height="8" fill="#459E72" />
-          <rect x="78" y="49" width="16" height="4" fill="#F4C152" />
+          <g data-station-detail="true">
+            <rect x="74" y="47" width="24" height="8" fill="#459E72" />
+            <rect x="78" y="49" width="16" height="4" fill="#F4C152" />
+          </g>
           {/* Anvil & Lantern on Dock */}
           <rect x="138" y="46" width="14" height="8" fill="#A5B4C7" />
           <rect x="30" y="28" width="3" height="26" fill="#151B26" />

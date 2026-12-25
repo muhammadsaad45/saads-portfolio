@@ -1,8 +1,13 @@
-import { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
+import { MouseEvent, useRef } from 'react';
 import { Anchor, Mail } from 'lucide-react';
 import { identity } from '../data/portfolio';
+import {
+  gsap,
+  REFRESH_PRIORITY,
+  scrollToSection,
+  useGSAP,
+  VOYAGE_MEDIA,
+} from '../lib/gsap';
 import { MagneticButton } from './MagneticButton';
 import { WoodenSignboard } from './PixelArt';
 import {
@@ -11,111 +16,141 @@ import {
   WindmillSkyLayer,
 } from './PixelScenes';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onPointerShipX?: (offsetX: number) => void;
+}
+
+export function HeroSection({ onPointerShipX }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
   const farLayerRef = useRef<HTMLDivElement>(null);
   const headlineLayerRef = useRef<HTMLDivElement>(null);
   const midLayerRef = useRef<HTMLDivElement>(null);
   const foreLayerRef = useRef<HTMLDivElement>(null);
-  const shipRef = useRef<HTMLDivElement>(null);
+  const leftIslandRef = useRef<SVGSVGElement>(null);
+  const rightIslandRef = useRef<SVGSVGElement>(null);
+  const leftForeRef = useRef<SVGSVGElement>(null);
+  const rightForeRef = useRef<SVGSVGElement>(null);
 
   useGSAP(
     () => {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced || !heroRef.current) return;
+      const mm = gsap.matchMedia();
 
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from('.hero-line-inner', {
-        yPercent: 105,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        clearProps: 'transform,opacity',
-      }).from(
-        '.hero-fade',
-        {
-          y: 16,
+      mm.add(VOYAGE_MEDIA.anyMotion, () => {
+        if (!heroRef.current) return;
+
+        // Weighted Cuberto-inspired entrance choreography
+        const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+        tl.from('.hero-line-inner', {
+          yPercent: 108,
           opacity: 0,
-          duration: 0.55,
-          stagger: 0.07,
+          duration: 0.9,
+          stagger: 0.08,
           clearProps: 'transform,opacity',
-        },
-        '-=0.45'
-      );
+        }).from(
+          '.hero-fade',
+          {
+            y: 18,
+            opacity: 0,
+            duration: 0.68,
+            stagger: 0.07,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.58'
+        );
 
-      // 2.5D Scroll Parallax: headline + tagline + CTAs sink behind the ship & ocean horizon
-      const scrollTl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.35,
-        },
+        // Scroll departure: harbour islands part outward while headline sinks behind the sea
+        const scrollTl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.45,
+            refreshPriority: REFRESH_PRIORITY.HERO,
+          },
+        });
+
+        if (farLayerRef.current) {
+          scrollTl.to(farLayerRef.current, { y: 34 }, 0);
+        }
+        if (headlineLayerRef.current) {
+          scrollTl
+            .to(headlineLayerRef.current, { y: 320 }, 0)
+            .to(headlineLayerRef.current, { opacity: 0 }, 0.68);
+        }
+        if (midLayerRef.current) {
+          scrollTl.to(midLayerRef.current, { y: -22 }, 0);
+        }
+        if (foreLayerRef.current) {
+          scrollTl.to(foreLayerRef.current, { y: -44 }, 0);
+        }
+        if (leftIslandRef.current) {
+          scrollTl.to(leftIslandRef.current, { xPercent: -13 }, 0);
+        }
+        if (rightIslandRef.current) {
+          scrollTl.to(rightIslandRef.current, { xPercent: 13 }, 0);
+        }
+        if (leftForeRef.current) {
+          scrollTl.to(leftForeRef.current, { xPercent: -22 }, 0);
+        }
+        if (rightForeRef.current) {
+          scrollTl.to(rightForeRef.current, { xPercent: 22 }, 0);
+        }
+
+        // Fine-pointer horizontal parallax within the -inset-x-10 safety bleed
+        const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+        if (!isFinePointer) return;
+
+        const farX = farLayerRef.current
+          ? gsap.quickTo(farLayerRef.current, 'x', { duration: 0.55, ease: 'power3.out' })
+          : null;
+        const headX = headlineLayerRef.current
+          ? gsap.quickTo(headlineLayerRef.current, 'x', { duration: 0.5, ease: 'power3.out' })
+          : null;
+        const midX = midLayerRef.current
+          ? gsap.quickTo(midLayerRef.current, 'x', { duration: 0.45, ease: 'power3.out' })
+          : null;
+        const foreX = foreLayerRef.current
+          ? gsap.quickTo(foreLayerRef.current, 'x', { duration: 0.35, ease: 'power3.out' })
+          : null;
+
+        const heroEl = heroRef.current;
+        const onPointerMove = (e: PointerEvent) => {
+          const rect = heroEl.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          farX?.(nx * -12);
+          headX?.(nx * -18);
+          midX?.(nx * 14);
+          foreX?.(nx * 26);
+          onPointerShipX?.(nx * 18);
+        };
+
+        const onPointerLeave = () => {
+          farX?.(0);
+          headX?.(0);
+          midX?.(0);
+          foreX?.(0);
+          onPointerShipX?.(0);
+        };
+
+        heroEl.addEventListener('pointermove', onPointerMove, { passive: true });
+        heroEl.addEventListener('pointerleave', onPointerLeave);
+
+        return () => {
+          heroEl.removeEventListener('pointermove', onPointerMove);
+          heroEl.removeEventListener('pointerleave', onPointerLeave);
+        };
       });
 
-      if (farLayerRef.current) {
-        scrollTl.to(farLayerRef.current, { y: 30 }, 0);
-      }
-      if (headlineLayerRef.current) {
-        scrollTl.to(headlineLayerRef.current, { y: 340 }, 0);
-      }
-      if (midLayerRef.current) {
-        scrollTl.to(midLayerRef.current, { y: -24 }, 0);
-      }
-      if (foreLayerRef.current) {
-        scrollTl.to(foreLayerRef.current, { y: -46 }, 0);
-      }
-
-      // Pointer Parallax for fine pointers (mouse) within the -inset-x-10 safety bleed
-      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-      if (!isFinePointer) return;
-
-      const farX = farLayerRef.current
-        ? gsap.quickTo(farLayerRef.current, 'x', { duration: 0.55, ease: 'power3.out' })
-        : null;
-      const headX = headlineLayerRef.current
-        ? gsap.quickTo(headlineLayerRef.current, 'x', { duration: 0.5, ease: 'power3.out' })
-        : null;
-      const midX = midLayerRef.current
-        ? gsap.quickTo(midLayerRef.current, 'x', { duration: 0.45, ease: 'power3.out' })
-        : null;
-      const foreX = foreLayerRef.current
-        ? gsap.quickTo(foreLayerRef.current, 'x', { duration: 0.35, ease: 'power3.out' })
-        : null;
-      const shipX = shipRef.current
-        ? gsap.quickTo(shipRef.current, 'x', { duration: 0.6, ease: 'power3.out' })
-        : null;
-
-      const heroEl = heroRef.current;
-      const onPointerMove = (e: PointerEvent) => {
-        const rect = heroEl.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        farX?.(nx * -12);
-        headX?.(nx * -18);
-        midX?.(nx * 14);
-        shipX?.(nx * 12);
-        foreX?.(nx * 26);
-      };
-
-      const onPointerLeave = () => {
-        farX?.(0);
-        headX?.(0);
-        midX?.(0);
-        shipX?.(0);
-        foreX?.(0);
-      };
-
-      heroEl.addEventListener('pointermove', onPointerMove, { passive: true });
-      heroEl.addEventListener('pointerleave', onPointerLeave);
-
-      return () => {
-        heroEl.removeEventListener('pointermove', onPointerMove);
-        heroEl.removeEventListener('pointerleave', onPointerLeave);
-      };
+      return () => mm.revert();
     },
     { scope: heroRef }
   );
+
+  const handleCtaClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    scrollToSection(href);
+  };
 
   return (
     <section
@@ -193,30 +228,49 @@ export function HeroSection() {
               <a
                 href="#projects"
                 data-cursor="SAIL"
-                className="btn-pixel-wood inline-flex items-center gap-3 px-5 py-3 font-pixel text-xs uppercase tracking-wider"
+                onClick={(e) => handleCtaClick(e, '#projects')}
+                className="btn-pixel-wood group inline-flex items-center gap-3 px-5 py-3 font-pixel text-xs uppercase tracking-wider"
               >
                 <Anchor className="h-4 w-4 text-[#F4C152]" />
-                <span>Set Sail — Explore My Work</span>
+                <span className="pixel-label-roll">
+                  <span
+                    className="pixel-label-roll-inner"
+                    data-text="Set Sail — Explore My Work"
+                  >
+                    Set Sail — Explore My Work
+                  </span>
+                </span>
               </a>
             </MagneticButton>
 
             <a
               href="#contact"
               data-cursor="TALK"
-              className="btn-pixel-parchment inline-flex items-center gap-2.5 px-5 py-3 font-pixel text-xs uppercase tracking-wider"
+              onClick={(e) => handleCtaClick(e, '#contact')}
+              className="btn-pixel-parchment group inline-flex items-center gap-2.5 px-5 py-3 font-pixel text-xs uppercase tracking-wider"
             >
               <Mail className="h-4 w-4 text-[#C94232]" />
-              <span>Send a Message — Contact Me</span>
+              <span className="pixel-label-roll">
+                <span
+                  className="pixel-label-roll-inner"
+                  data-text="Send a Message — Contact Me"
+                >
+                  Send a Message — Contact Me
+                </span>
+              </span>
             </a>
           </div>
         </div>
 
-        {/* Plane 3 (z-20): Edge-to-Edge Ocean, Outward-Inward Windmill Peninsula, Lighthouse & Ship */}
+        {/* Plane 3 (z-20): Edge-to-Edge Ocean, Outward-Inward Windmill Peninsula & Lighthouse */}
         <div
           ref={midLayerRef}
           className="pointer-events-none absolute -inset-x-10 bottom-0 z-20 will-change-transform"
         >
-          <WindmillMidgroundLayer shipRef={shipRef} />
+          <WindmillMidgroundLayer
+            leftIslandRef={leftIslandRef}
+            rightIslandRef={rightIslandRef}
+          />
         </div>
 
         {/* Plane 4 (z-[25]): Outer-Edge Foreground Palms & Deep Water Wave Crests */}
@@ -224,7 +278,10 @@ export function HeroSection() {
           ref={foreLayerRef}
           className="pointer-events-none absolute -inset-x-10 bottom-0 z-[25] will-change-transform"
         >
-          <WindmillForegroundLayer />
+          <WindmillForegroundLayer
+            leftForeRef={leftForeRef}
+            rightForeRef={rightForeRef}
+          />
         </div>
       </div>
     </section>

@@ -1,5 +1,13 @@
-import { useEffect, useState } from 'react';
+import { MouseEvent, useEffect, useRef, useState } from 'react';
 import { contactInfo, identity, islands } from '../data/portfolio';
+import {
+  gsap,
+  REFRESH_PRIORITY,
+  ScrollTrigger,
+  scrollToSection,
+  useGSAP,
+  VOYAGE_MEDIA,
+} from '../lib/gsap';
 import { PixelCompassRose } from './PixelArt';
 
 const navLinks = [
@@ -12,47 +20,84 @@ const navLinks = [
 ];
 
 export function Navbar() {
+  const headerRef = useRef<HTMLElement>(null);
+  const needleRef = useRef<SVGGElement>(null);
+  const segmentRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const prevActiveRef = useRef('home');
+
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-      if (window.scrollY < 120) {
-        setActiveSection('home');
-      }
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  useGSAP(
+    () => {
+      const segmentSetters = segmentRefs.current.map((el) =>
+        el ? gsap.quickSetter(el, 'scaleX') : null
+      );
+      const needleSetter = needleRef.current
+        ? gsap.quickSetter(needleRef.current, 'rotation', 'deg')
+        : null;
 
-  useEffect(() => {
-    const els = islands
-      .map((item) => document.getElementById(item.id))
-      .filter((el): el is HTMLElement => Boolean(el));
+      const updateActiveFromScroll = () => {
+        const y = window.scrollY;
+        setScrolled(y > 24);
 
-    if (els.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (window.scrollY < 120) {
-          setActiveSection('home');
+        if (y < 120) {
+          if (prevActiveRef.current !== 'home') {
+            prevActiveRef.current = 'home';
+            setActiveSection('home');
+          }
           return;
         }
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
+
+        const triggerLine = y + window.innerHeight * 0.34;
+        let current = 'home';
+        for (const island of islands) {
+          const el = document.getElementById(island.id);
+          if (el && el.offsetTop <= triggerLine) {
+            current = island.id;
           }
         }
-      },
-      { rootMargin: '-32% 0px -54% 0px', threshold: 0.01 }
-    );
+        if (current !== prevActiveRef.current) {
+          prevActiveRef.current = current;
+          setActiveSection(current);
+        }
+      };
 
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+      const reduced = window.matchMedia(VOYAGE_MEDIA.reducedMotion).matches;
+
+      const st = ScrollTrigger.create({
+        start: 0,
+        end: 'max',
+        refreshPriority: REFRESH_PRIORITY.NAVBAR,
+        onUpdate: (self) => {
+          updateActiveFromScroll();
+
+          if (reduced) return;
+
+          const p = self.progress;
+          const totalSegments = segmentSetters.length;
+          for (let i = 0; i < totalSegments; i++) {
+            const setter = segmentSetters[i];
+            if (!setter) continue;
+            const segStart = i / totalSegments;
+            const segSpan = 1 / totalSegments;
+            const segProgress = Math.max(0, Math.min(1, (p - segStart) / segSpan));
+            setter(segProgress);
+          }
+
+          if (needleSetter) {
+            const velocityTilt = Math.max(-18, Math.min(18, self.getVelocity() * 0.008));
+            needleSetter(p * 180 + velocityTilt);
+          }
+        },
+      });
+
+      updateActiveFromScroll();
+      return () => st.kill();
+    },
+    { scope: headerRef }
+  );
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -71,11 +116,18 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
+  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    scrollToSection(href);
+  };
+
   const currentIsland = islands.find((i) => i.id === activeSection) ?? islands[0];
 
   return (
     <>
       <header
+        ref={headerRef}
         className={`fixed inset-x-0 top-0 border-b-2 border-[#151B26] transition-colors duration-300 ${
           menuOpen
             ? 'z-50 bg-[#1B110A]'
@@ -90,10 +142,10 @@ export function Navbar() {
             <a
               href="#home"
               aria-label="Return to Windmill Village Home"
-              onClick={() => setMenuOpen(false)}
+              onClick={(e) => handleNavClick(e, '#home')}
               className="flex items-center gap-2 text-[#F4EFE1] transition-colors hover:text-[#F4C152]"
             >
-              <PixelCompassRose className="h-6 w-6" />
+              <PixelCompassRose className="h-6 w-6" needleRef={needleRef} />
             </a>
 
             <span className="border border-[#A96B3E]/60 bg-[#3D2312] px-2.5 py-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#F4C152] sm:text-xs">
@@ -101,7 +153,7 @@ export function Navbar() {
             </span>
           </div>
 
-          {/* Center/Right: Dotted Nautical Route Navigation (lg+) */}
+          {/* Center/Right: Progressive Dotted Nautical Route Navigation (lg+) */}
           <nav aria-label="Primary navigation" className="hidden items-center lg:flex">
             {navLinks.map((link, index) => {
               const isActive =
@@ -111,6 +163,7 @@ export function Navbar() {
                 <div key={link.id} className="flex items-center">
                   <a
                     href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
                     className={`group flex items-center gap-2 px-2.5 py-1.5 font-pixel text-xs uppercase tracking-wide transition-colors xl:text-sm ${
                       isActive
                         ? 'text-[#F4C152]'
@@ -130,8 +183,17 @@ export function Navbar() {
                   {index < navLinks.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="mx-1 w-4 border-t-2 border-dashed border-[#A96B3E]/45 xl:w-5"
-                    />
+                      className="relative mx-1 inline-block h-[2px] w-4 overflow-hidden xl:w-5"
+                    >
+                      <span className="absolute inset-0 border-t-2 border-dashed border-[#A96B3E]/40" />
+                      <span
+                        ref={(el) => {
+                          segmentRefs.current[index] = el;
+                        }}
+                        className="absolute inset-0 origin-left bg-[#F4C152]"
+                        style={{ transform: 'scaleX(0)' }}
+                      />
+                    </span>
                   )}
                 </div>
               );
@@ -187,7 +249,7 @@ export function Navbar() {
               <a
                 key={island.id}
                 href={island.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => handleNavClick(e, island.href)}
                 className={`flex items-center justify-between border-b border-[#F4EFE1]/12 py-3 transition-colors ${
                   isActive ? 'text-[#F4C152]' : 'text-[#F4EFE1]'
                 }`}

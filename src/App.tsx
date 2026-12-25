@@ -1,22 +1,16 @@
 import { useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import './lib/gsap';
 import { ProjectItem } from './data/portfolio';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { EastBlueTransition } from './components/EastBlueTransition';
-import { AboutSection } from './components/AboutSection';
+import { OpeningVoyageAct } from './components/OpeningVoyageAct';
 import { SelectedWorkDeck } from './components/SelectedWorkDeck';
 import { SkillsSection } from './components/SkillsSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ProcessSection } from './components/ProcessSection';
 import { ContactSection } from './components/ContactSection';
 import { ProjectDetailDrawer } from './components/ProjectDetailDrawer';
-import { OceanWaveDivider } from './components/PixelArt';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { ParallaxSeaPassage } from './components/ParallaxSeaPassage';
 
 export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -27,31 +21,25 @@ export function App() {
       <Navbar />
 
       <main>
-        {/* 00: Windmill Village (East Blue) */}
-        <HeroSection />
+        {/* Chapters 00 -> 00.5 -> 01: Windmill Village -> East Blue -> Harbour Village */}
+        <OpeningVoyageAct />
 
-        {/* Leaving East Blue Open Sea Passage */}
-        <EastBlueTransition />
-
-        {/* 01: First Island — Harbour Village (About Me) */}
-        <AboutSection />
-
-        <OceanWaveDivider topColor="#EFE5CE" bottomColor="#0F1B2B" />
+        <ParallaxSeaPassage topColor="#EFE5CE" bottomColor="#0F1B2B" />
 
         {/* 02: Archipelago of Creations (Pinned Projects Deck) */}
         <SelectedWorkDeck onSelectProject={setSelectedProject} />
 
-        <OceanWaveDivider topColor="#0F1B2B" bottomColor="#E8DEC4" />
+        <ParallaxSeaPassage topColor="#0B1420" bottomColor="#153B50" />
 
         {/* 03: The Training Grounds (RPG Skills Screen) */}
         <SkillsSection />
 
-        <OceanWaveDivider topColor="#E8DEC4" bottomColor="#F4EFE1" />
+        <ParallaxSeaPassage topColor="#E8DEC4" bottomColor="#153B50" />
 
         {/* 04: The Shipyard (Services Workbench) */}
         <ServicesSection />
 
-        <OceanWaveDivider topColor="#F4EFE1" bottomColor="#121F30" />
+        <ParallaxSeaPassage topColor="#F4EFE1" bottomColor="#121F30" />
 
         {/* 05: Navigation Room (The Voyage Plan) */}
         <ProcessSection />

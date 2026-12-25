@@ -28,7 +28,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: #F4EFE1;
     color: #151B26;
     font-family: var(--font-sans);
@@ -270,6 +269,48 @@
   animation: beacon-pulse 3.2s steps(4, end) infinite;
 }
 
+@keyframes scarf-breeze {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(1.5px);
+  }
+}
+
+.animate-scarf-breeze {
+  animation: scarf-breeze 1.8s steps(2, end) infinite;
+}
+
+/* Cuberto-inspired dual-layer masked vertical label roll */
+.pixel-label-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.pixel-label-roll-inner {
+  display: inline-block;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.pixel-label-roll-inner::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  display: block;
+}
+
+.group:hover .pixel-label-roll-inner,
+a:hover .pixel-label-roll-inner,
+button:hover .pixel-label-roll-inner {
+  transform: translateY(-100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -281,8 +322,19 @@
   .animate-windmill-spin,
   .animate-palm-sway,
   .animate-seagull-glide,
-  .animate-beacon-pulse {
+  .animate-beacon-pulse,
+  .animate-scarf-breeze {
     animation: none !important;
+  }
+
+  .pixel-label-roll-inner {
+    transition: none !important;
+  }
+
+  .group:hover .pixel-label-roll-inner,
+  a:hover .pixel-label-roll-inner,
+  button:hover .pixel-label-roll-inner {
+    transform: none !important;
   }
 
   *,

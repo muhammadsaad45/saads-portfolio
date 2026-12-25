@@ -1,46 +1,207 @@
-import { useRef, useState } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
+import { useEffect, useRef, useState } from 'react';
 import { SkillItem, skillCategories } from '../data/portfolio';
+import { gsap, REFRESH_PRIORITY, useGSAP, VOYAGE_MEDIA } from '../lib/gsap';
 import { TrainingGroundsBanner, WoodenSignboard } from './PixelArt';
+import { TrainingGroundsScene } from './PixelScenes';
 
 export function SkillsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const landRef = useRef<SVGSVGElement>(null);
+  const islandRef = useRef<SVGGElement>(null);
+  const shipRef = useRef<HTMLDivElement>(null);
+  const dividerPathRef = useRef<SVGPathElement>(null);
+  const inspectorBodyRef = useRef<HTMLDivElement>(null);
+  const inspectorBadgeRef = useRef<HTMLSpanElement>(null);
+  const isFirstSkillRender = useRef(true);
+
   const [selectedSkill, setSelectedSkill] = useState<SkillItem>(
     skillCategories[0].items[0]
   );
 
+  const handleSelectSkill = (item: SkillItem) => {
+    setSelectedSkill((prev) => (prev.name === item.name ? prev : item));
+  };
+
+  const activeDiscipline =
+    skillCategories.find((g) => g.items.some((i) => i.name === selectedSkill.name))
+      ?.title ?? skillCategories[0].title;
+
+  // Animate RPG Dialog Inspector readout on skill change
+  useEffect(() => {
+    if (isFirstSkillRender.current) {
+      isFirstSkillRender.current = false;
+      return;
+    }
+    if (!window.matchMedia(VOYAGE_MEDIA.anyMotion).matches) return;
+
+    if (inspectorBodyRef.current) {
+      gsap.fromTo(
+        inspectorBodyRef.current,
+        { y: 8, opacity: 0.22 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.34,
+          ease: 'expo.out',
+          overwrite: true,
+          clearProps: 'transform,opacity',
+        }
+      );
+    }
+
+    if (inspectorBadgeRef.current) {
+      gsap.fromTo(
+        inspectorBadgeRef.current,
+        { scale: 0.9 },
+        {
+          scale: 1,
+          duration: 0.28,
+          ease: 'back.out(2.2)',
+          overwrite: true,
+          clearProps: 'transform',
+        }
+      );
+    }
+  }, [selectedSkill.name]);
+
   useGSAP(
     () => {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) return;
+      const mm = gsap.matchMedia();
 
-      gsap.from('.skill-group-reveal', {
-        y: 22,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 76%',
-          once: true,
-        },
+      mm.add(VOYAGE_MEDIA.anyMotion, () => {
+        const section = sectionRef.current;
+        if (!section) return;
+
+        // 1. Scrubbed Training Grounds Coastal Arrival + Sailing ThousandSunnyRig
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 92%',
+            end: 'top 30%',
+            scrub: 0.55,
+            refreshPriority: REFRESH_PRIORITY.SKILLS,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        if (islandRef.current) {
+          tl.fromTo(islandRef.current, { y: 18 }, { y: 0, ease: 'none' }, 0);
+        }
+
+        if (shipRef.current) {
+          tl.fromTo(
+            shipRef.current,
+            { x: () => -(shipRef.current?.offsetWidth ?? 72) },
+            {
+              x: () => {
+                const ship = shipRef.current;
+                const svg = landRef.current;
+                if (!ship || !svg || !svg.parentElement) return 0;
+                const box = svg.getBoundingClientRect();
+                const drawnW = Math.min(box.width, (box.height * 408) / 96);
+                const tipX = svg.parentElement.clientWidth - drawnW;
+                return Math.max(0, tipX - ship.offsetWidth - 8);
+              },
+              ease: 'power1.out',
+            },
+            0
+          );
+
+          const sails = shipRef.current.querySelector('[data-ship-sails="true"]');
+          const wake = shipRef.current.querySelector('[data-ship-wake="true"]');
+          if (sails) {
+            tl.fromTo(sails, { scaleX: 1.08 }, { scaleX: 0.95, ease: 'power1.out' }, 0);
+          }
+          if (wake) {
+            tl.fromTo(
+              wake,
+              { scaleX: 1.38, opacity: 0.9 },
+              { scaleX: 0.78, opacity: 0.55, ease: 'power1.out' },
+              0
+            );
+          }
+        }
+
+        // 2. Reversible Arsenal Entrance
+        gsap.from('.skills-header-reveal', {
+          y: 20,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'expo.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 78%',
+            toggleActions: 'play none none reverse',
+            refreshPriority: REFRESH_PRIORITY.SKILLS,
+          },
+        });
+
+        gsap.from('.skill-group-reveal', {
+          y: 24,
+          opacity: 0,
+          duration: 0.78,
+          stagger: 0.1,
+          ease: 'expo.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.rpg-arsenal-panel',
+            start: 'top 82%',
+            toggleActions: 'play none none reverse',
+            refreshPriority: REFRESH_PRIORITY.SKILLS,
+          },
+        });
       });
+
+      return () => mm.revert();
     },
     { scope: sectionRef }
   );
+
+  // Pluckable Cuberto-style elastic horizon hairline
+  const handleDividerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const reduced = window.matchMedia(VOYAGE_MEDIA.reducedMotion).matches;
+    if (reduced || !dividerPathRef.current) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const relX = Math.max(0, Math.min(600, ((e.clientX - rect.left) / rect.width) * 600));
+    const relY = ((e.clientY - rect.top) / rect.height - 0.5) * 18;
+    const clampedY = Math.round(12 + Math.max(-9, Math.min(9, relY)));
+
+    gsap.to(dividerPathRef.current, {
+      attr: { d: `M 0,12 Q ${Math.round(relX)},${clampedY} 600,12` },
+      duration: 0.25,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    });
+  };
+
+  const handleDividerLeave = () => {
+    if (!dividerPathRef.current) return;
+    gsap.to(dividerPathRef.current, {
+      attr: { d: 'M 0,12 Q 300,12 600,12' },
+      duration: 0.7,
+      ease: 'elastic.out(1, 0.4)',
+      overwrite: 'auto',
+    });
+  };
 
   return (
     <section
       id="skills"
       ref={sectionRef}
-      className="pixel-grid-bg relative bg-[#E8DEC4] py-20 text-[#151B26] sm:py-28"
+      className="pixel-grid-bg relative bg-[#E8DEC4] text-[#151B26]"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-10">
+      {/* Coastal Training Grounds Island Arrival */}
+      <TrainingGroundsScene
+        landRef={landRef}
+        islandRef={islandRef}
+        shipRef={shipRef}
+      />
+
+      <div className="mx-auto max-w-7xl px-6 pt-14 pb-20 sm:px-10 sm:pt-18 sm:pb-28">
         {/* Island Header */}
-        <div className="flex flex-wrap items-end justify-between gap-6 border-b-2 border-[#3D2312]/25 pb-6">
+        <div className="skills-header-reveal flex flex-wrap items-end justify-between gap-6 pb-2">
           <div className="flex items-end gap-5">
             <TrainingGroundsBanner />
             <div>
@@ -57,8 +218,28 @@ export function SkillsSection() {
           </p>
         </div>
 
+        {/* Pluckable Horizon Hairline Divider */}
+        <svg
+          viewBox="0 0 600 24"
+          preserveAspectRatio="none"
+          onPointerMove={handleDividerMove}
+          onPointerLeave={handleDividerLeave}
+          aria-hidden="true"
+          className="skills-header-reveal h-6 w-full cursor-crosshair select-none"
+        >
+          <path
+            ref={dividerPathRef}
+            d="M 0,12 Q 300,12 600,12"
+            fill="none"
+            stroke="#3D2312"
+            strokeOpacity="0.25"
+            strokeWidth="2"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+
         {/* 16-bit RPG Equipment / Arsenal Screen */}
-        <div className="rpg-wood-panel mt-10 p-5 sm:p-7">
+        <div className="rpg-wood-panel rpg-arsenal-panel mt-8 p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#A96B3E]/40 pb-4 text-[#F4EFE1]">
             <div className="font-pixel text-xs uppercase text-[#F4C152]">
               Crew Loadout // Equipped Technologies
@@ -89,12 +270,12 @@ export function SkillsSection() {
                       <button
                         key={item.name}
                         type="button"
-                        onClick={() => setSelectedSkill(item)}
-                        onMouseEnter={() => setSelectedSkill(item)}
-                        className={`flex items-center justify-between border-2 px-3 py-2 text-left transition-colors ${
+                        onClick={() => handleSelectSkill(item)}
+                        onMouseEnter={() => handleSelectSkill(item)}
+                        className={`flex items-center justify-between border-2 px-3 py-2 text-left transition-all duration-200 ${
                           isSelected
                             ? 'border-[#F4C152] bg-[#C94232] text-[#F4EFE1]'
-                            : 'border-[#151B26] bg-[#F4EAD2] text-[#151B26] hover:border-[#C94232]'
+                            : 'border-[#151B26] bg-[#F4EAD2] text-[#151B26] hover:translate-x-1 hover:border-[#C94232]'
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
@@ -125,22 +306,27 @@ export function SkillsSection() {
 
           {/* RPG Dialog Inspector Box */}
           <div className="rpg-parchment-box mt-6 p-4 text-[#151B26] sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <span className="bg-[#C94232] px-2 py-0.5 font-pixel text-[10px] uppercase text-[#F4EFE1]">
-                  {selectedSkill.slotCode}
-                </span>
-                <span className="font-pixel text-sm text-[#151B26]">
-                  {selectedSkill.name}
+            <div ref={inspectorBodyRef}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    ref={inspectorBadgeRef}
+                    className="inline-block bg-[#C94232] px-2 py-0.5 font-pixel text-[10px] uppercase text-[#F4EFE1]"
+                  >
+                    {selectedSkill.slotCode}
+                  </span>
+                  <span className="font-pixel text-sm text-[#151B26]">
+                    {selectedSkill.name}
+                  </span>
+                </div>
+                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#7C4A27]">
+                  {activeDiscipline} // Practical Application
                 </span>
               </div>
-              <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#7C4A27]">
-                Practical Application
-              </span>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#2C3545]">
+                {selectedSkill.usageNote}
+              </p>
             </div>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#2C3545]">
-              {selectedSkill.usageNote}
-            </p>
           </div>
         </div>
       </div>

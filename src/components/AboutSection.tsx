@@ -1,34 +1,111 @@
 import { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
 import { aboutContent, identity } from '../data/portfolio';
+import { gsap, REFRESH_PRIORITY, useGSAP, VOYAGE_MEDIA } from '../lib/gsap';
 import { ExplorerAvatarSprite, WoodenSignboard } from './PixelArt';
 import { HarbourIslandScene } from './PixelScenes';
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const journalColRef = useRef<HTMLDivElement>(null);
+  const profileColRef = useRef<HTMLDivElement>(null);
+  const dividerPathRef = useRef<SVGPathElement>(null);
 
   useGSAP(
     () => {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) return;
+      const mm = gsap.matchMedia();
 
-      gsap.from('.about-reveal', {
-        y: 22,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 76%',
-          once: true,
-        },
+      mm.add(VOYAGE_MEDIA.anyMotion, () => {
+        if (!sectionRef.current) return;
+
+        // Island landmass rises from horizon as the ship approaches Harbour Village
+        const landmass = sectionRef.current.querySelector('[data-harbour-landmass="true"]');
+        if (landmass) {
+          gsap.fromTo(
+            landmass,
+            { y: 22 },
+            {
+              y: 0,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: 'top 92%',
+                end: 'top 35%',
+                scrub: 0.5,
+                refreshPriority: REFRESH_PRIORITY.ABOUT,
+              },
+            }
+          );
+        }
+
+        // Weighted Cuberto-inspired entrance reveals
+        gsap.from('.about-reveal', {
+          y: 22,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.09,
+          ease: 'expo.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 74%',
+            toggleActions: 'play none none reverse',
+            refreshPriority: REFRESH_PRIORITY.ABOUT,
+          },
+        });
       });
+
+      // Desktop differential 2-column scroll depth (~1.18x ratio)
+      mm.add(VOYAGE_MEDIA.desktopMotion, () => {
+        if (!sectionRef.current || !journalColRef.current || !profileColRef.current) return;
+
+        const colTl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 60%',
+            end: 'bottom 20%',
+            scrub: 0.5,
+            refreshPriority: REFRESH_PRIORITY.ABOUT,
+          },
+        });
+
+        colTl
+          .fromTo(journalColRef.current, { y: 12 }, { y: -12 }, 0)
+          .fromTo(profileColRef.current, { y: 30 }, { y: -26 }, 0);
+      });
+
+      return () => mm.revert();
     },
     { scope: sectionRef }
   );
+
+  // Pluckable Cuberto-style elastic horizon line
+  const handleDividerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const reduced = window.matchMedia(VOYAGE_MEDIA.reducedMotion).matches;
+    if (reduced || !dividerPathRef.current) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const relX = Math.max(0, Math.min(600, ((e.clientX - rect.left) / rect.width) * 600));
+    const relY = ((e.clientY - rect.top) / rect.height - 0.5) * 20;
+    const clampedY = Math.round(14 + Math.max(-10, Math.min(10, relY)));
+
+    gsap.to(dividerPathRef.current, {
+      attr: { d: `M 0,14 Q ${Math.round(relX)},${clampedY} 600,14` },
+      duration: 0.25,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    });
+  };
+
+  const handleDividerLeave = () => {
+    if (!dividerPathRef.current) return;
+    gsap.to(dividerPathRef.current, {
+      attr: { d: 'M 0,14 Q 300,14 600,14' },
+      duration: 0.7,
+      ease: 'elastic.out(1, 0.4)',
+      overwrite: 'auto',
+    });
+  };
 
   return (
     <section
@@ -40,7 +117,7 @@ export function AboutSection() {
       <HarbourIslandScene />
 
       <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-24">
-        <div className="about-reveal flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#3D2312]/20 pb-6">
+        <div className="about-reveal flex flex-wrap items-end justify-between gap-4 pb-2">
           <div>
             <WoodenSignboard label="FIRST ISLAND // HARBOUR VILLAGE" />
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#151B26] sm:text-4xl">
@@ -53,9 +130,29 @@ export function AboutSection() {
           </span>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Pluckable Horizon Hairline Divider */}
+        <svg
+          viewBox="0 0 600 28"
+          preserveAspectRatio="none"
+          onPointerMove={handleDividerMove}
+          onPointerLeave={handleDividerLeave}
+          aria-hidden="true"
+          className="about-reveal h-7 w-full cursor-crosshair select-none"
+        >
+          <path
+            ref={dividerPathRef}
+            d="M 0,14 Q 300,14 600,14"
+            fill="none"
+            stroke="#3D2312"
+            strokeOpacity="0.28"
+            strokeWidth="2"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Explorer's Journal & Engineering Priorities */}
-          <div className="about-reveal space-y-8 lg:col-span-7">
+          <div ref={journalColRef} className="about-reveal space-y-8 will-change-transform lg:col-span-7">
             <div className="rpg-parchment-box p-6 sm:p-8">
               <div className="font-pixel text-[11px] uppercase tracking-wider text-[#C94232]">
                 Explorer&apos;s Journal // Entry 01
@@ -89,7 +186,7 @@ export function AboutSection() {
           </div>
 
           {/* Right: 16-Bit RPG Explorer Character Panel */}
-          <div className="about-reveal lg:col-span-5">
+          <div ref={profileColRef} className="about-reveal will-change-transform lg:col-span-5">
             <div className="rpg-wood-panel p-5 text-[#F4EFE1] sm:p-6">
               <div className="flex items-center justify-between border-b-2 border-[#A96B3E]/40 pb-3">
                 <span className="font-pixel text-xs uppercase text-[#F4C152]">
