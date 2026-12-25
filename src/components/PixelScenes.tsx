@@ -270,7 +270,7 @@ export function WindmillForegroundLayer({
       </svg>
 
       {/* Foreground Deep Water Wave Crests */}
-      <div className="absolute inset-x-0 bottom-0 h-5 bg-[#1C4962]">
+      <div className="absolute inset-x-0 bottom-0 h-5 bg-transparent">
         <svg
           viewBox="0 0 640 20"
           preserveAspectRatio="none"
@@ -289,86 +289,116 @@ export function WindmillForegroundLayer({
 }
 
 /**
- * First Island (About Me): Tropical harbour island emerging out of the open sea.
- * Uses full-bleed sea/shore bands + xMidYMax meet so palm crowns and roofs never top-crop.
+ * First Island (About Me): Larger flush-left tropical Harbour Village peninsula
+ * jutting into open East Blue water with cottages, tavern, palms, and pier.
  */
 export function HarbourIslandScene() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative h-[96px] w-full overflow-hidden select-none sm:h-[128px] lg:h-[150px]"
+      className="pointer-events-none relative h-[120px] w-full overflow-hidden select-none sm:h-[156px] lg:h-[184px] xl:h-[212px] 2xl:h-[236px]"
     >
-      {/* Full-Bleed Sea & Parchment Shore Bands (matching viewBox 0..96) */}
+      {/* Full-Bleed Sea Bands */}
       <div className="absolute inset-0">
-        <div className="h-[50%] w-full bg-[#153B50]" />
-        <div className="h-[35.42%] w-full bg-[#1C4962]" />
-        <div className="h-[2.08%] w-full bg-[#3D2312]" />
-        <div className="h-[12.5%] w-full bg-[#EFE5CE]" />
+        <div className="h-[55%] w-full bg-[#153B50]" />
+        <div className="h-[45%] w-full bg-[#1C4962]" />
       </div>
 
-      {/* Centered Uncropped Harbour Island Illustration */}
+      {/* Foreground #EFE5CE Shore Strip with Non-Stretching Stepped Foam */}
+      <div className="absolute inset-x-0 bottom-0 z-[5] h-[14%] bg-[#EFE5CE]">
+        <svg aria-hidden="true" className="crisp-pixel absolute -top-[6px] left-0 h-[6px] w-full">
+          <defs>
+            <pattern id="hv-foam" width="24" height="6" patternUnits="userSpaceOnUse">
+              <rect x="0" y="2" width="24" height="4" fill="#EFE5CE" />
+              <rect x="0" y="0" width="10" height="2" fill="#FFFDF6" />
+              <rect x="10" y="2" width="8" height="2" fill="#FFFDF6" fillOpacity="0.7" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#hv-foam)" />
+        </svg>
+      </div>
+
+      {/* Flush-Left Harbour Village Peninsula */}
       <svg
-        viewBox="0 0 640 96"
-        preserveAspectRatio="xMidYMax meet"
+        viewBox="0 0 500 112"
+        preserveAspectRatio="xMinYMax meet"
         shapeRendering="crispEdges"
         className="crisp-pixel relative z-10 h-full w-full"
       >
-        {/* Water ripples */}
-        <g className="animate-wave-drift" fill="#5EAAC9" fillOpacity="0.45">
-          <rect x="72" y="28" width="18" height="2" />
-          <rect x="148" y="40" width="22" height="2" />
-          <rect x="468" y="32" width="24" height="2" />
-          <rect x="542" y="44" width="16" height="2" />
+        {/* Open-water ripples to the right of the pier */}
+        <g className="animate-wave-drift" fill="#5EAAC9" fillOpacity="0.48">
+          <rect x="420" y="42" width="22" height="2" />
+          <rect x="454" y="56" width="26" height="2" />
+          <rect x="434" y="72" width="18" height="2" />
         </g>
 
         {/* Tropical Harbour Island (animatable landmass group) */}
         <g data-harbour-landmass="true">
-          <rect x="140" y="64" width="360" height="20" fill="#E6D6AD" />
-          <rect x="172" y="54" width="296" height="14" fill="#2E7D5B" />
-          <rect x="206" y="46" width="228" height="10" fill="#3B8F6A" />
+          {/* Flush-left sandy beach & stepped green hills */}
+          <rect x="0" y="76" width="356" height="36" fill="#E6D6AD" />
+          <rect x="0" y="64" width="312" height="14" fill="#2E7D5B" />
+          <rect x="0" y="54" width="268" height="12" fill="#3B8F6A" />
 
-          {/* Harbour Settlement Buildings */}
-          <rect x="244" y="32" width="32" height="18" fill="#F4EAD2" />
-          <rect x="240" y="26" width="40" height="6" fill="#C94232" />
-          <rect x="252" y="38" width="6" height="12" fill="#5C361B" />
-          <rect x="263" y="37" width="6" height="5" fill="#F4C152" />
+          {/* Cottage 1 (Left) */}
+          <rect x="34" y="36" width="36" height="20" fill="#F4EAD2" />
+          <rect x="30" y="30" width="44" height="6" fill="#C94232" />
+          <rect x="36" y="26" width="32" height="4" fill="#A63225" />
+          <rect x="42" y="44" width="7" height="12" fill="#5C361B" />
+          <rect x="55" y="42" width="7" height="6" fill="#F4C152" />
 
-          <rect x="292" y="36" width="28" height="14" fill="#E8D8B2" />
-          <rect x="288" y="30" width="36" height="6" fill="#7C4A27" />
-          <rect x="300" y="40" width="6" height="10" fill="#3D2312" />
+          {/* Harbour Tavern (Center) */}
+          <rect x="116" y="28" width="54" height="28" fill="#EFE0BE" />
+          <rect x="110" y="21" width="66" height="7" fill="#7C4A27" />
+          <rect x="118" y="16" width="50" height="5" fill="#C94232" />
+          <rect x="136" y="40" width="10" height="16" fill="#3D2312" />
+          <rect x="122" y="35" width="7" height="6" fill="#F4C152" />
+          <rect x="155" y="35" width="7" height="6" fill="#F4C152" />
 
-          {/* Harbour Palms */}
-          <rect x="218" y="28" width="4" height="22" fill="#6B4423" />
+          {/* Cottage 2 (Right Hill) */}
+          <rect x="204" y="38" width="34" height="18" fill="#E8D8B2" />
+          <rect x="200" y="32" width="42" height="6" fill="#7C4A27" />
+          <rect x="214" y="44" width="7" height="12" fill="#3D2312" />
+          <rect x="226" y="42" width="6" height="5" fill="#F4C152" />
+
+          {/* Taller Swaying Harbour Palms */}
+          <rect x="86" y="24" width="5" height="32" fill="#6B4423" />
           <g className="animate-palm-sway">
-            <rect x="208" y="22" width="24" height="4" fill="#2E7D5B" />
-            <rect x="212" y="18" width="16" height="4" fill="#459E72" />
+            <rect x="72" y="18" width="32" height="5" fill="#2E7D5B" />
+            <rect x="78" y="13" width="20" height="5" fill="#459E72" />
           </g>
 
-          <rect x="394" y="26" width="4" height="24" fill="#6B4423" />
+          <rect x="258" y="28" width="5" height="34" fill="#6B4423" />
           <g className="animate-palm-sway">
-            <rect x="384" y="20" width="24" height="4" fill="#2E7D5B" />
-            <rect x="388" y="16" width="16" height="4" fill="#459E72" />
+            <rect x="244" y="22" width="32" height="5" fill="#2E7D5B" />
+            <rect x="250" y="17" width="20" height="5" fill="#459E72" />
           </g>
 
-          {/* Wooden Arrival Dock */}
-          <rect x="342" y="56" width="42" height="4" fill="#7C4A27" />
-          <rect x="352" y="60" width="3" height="8" fill="#4A2A14" />
-          <rect x="372" y="60" width="3" height="8" fill="#4A2A14" />
+          {/* Wooden Arrival Pier & Beacon */}
+          <rect x="344" y="68" width="54" height="5" fill="#7C4A27" />
+          <rect x="344" y="66" width="54" height="2" fill="#A96B3E" />
+          <rect x="356" y="73" width="4" height="9" fill="#4A2A14" />
+          <rect x="374" y="73" width="4" height="9" fill="#4A2A14" />
+          <rect x="390" y="73" width="4" height="9" fill="#4A2A14" />
+          <rect x="392" y="55" width="3" height="11" fill="#151B26" />
+          <rect
+            x="390"
+            y="51"
+            width="7"
+            height="4"
+            fill="#F4C152"
+            className="animate-beacon-pulse"
+          />
         </g>
 
-        {/* Sub-pixel accurate docking target beside the Harbour Village pier */}
+        {/* Sub-pixel accurate open-water docking target beside the Harbour Village pier */}
         <rect
           data-voyage-anchor="harbour-pier"
-          x="392"
-          y="32"
-          width="52"
-          height="38"
+          x="404"
+          y="34"
+          width="90"
+          height="62"
           fill="transparent"
         />
-
-        {/* Foreground Parchment Shore Transition */}
-        <rect x="0" y="84" width="640" height="12" fill="#EFE5CE" />
-        <rect x="0" y="82" width="640" height="2" fill="#3D2312" />
       </svg>
     </div>
   );
@@ -379,7 +409,17 @@ export function HarbourIslandScene() {
  * corked message bottle, and golden evening reflections.
  * Full-bleed sunset & ocean bands + xMidYMax meet keep the entire sky, sun, sails & harbour visible.
  */
-export function SunsetHarbourScene() {
+export function SunsetHarbourScene({
+  sunRef,
+  cloudsRef,
+  reflectionsRef,
+  shipRef,
+}: {
+  sunRef?: Ref<SVGGElement>;
+  cloudsRef?: Ref<SVGGElement>;
+  reflectionsRef?: Ref<SVGGElement>;
+  shipRef?: Ref<SVGGElement>;
+} = {}) {
   return (
     <div
       aria-hidden="true"
@@ -412,25 +452,31 @@ export function SunsetHarbourScene() {
         className="crisp-pixel relative z-10 h-full w-full min-w-[560px] left-1/2 -translate-x-1/2"
       >
         {/* Large Pixel Setting Sun */}
-        <rect x="292" y="58" width="56" height="50" fill="#F4C152" />
-        <rect x="284" y="66" width="8" height="42" fill="#F4C152" />
-        <rect x="348" y="66" width="8" height="42" fill="#F4C152" />
-        <rect x="300" y="66" width="40" height="36" fill="#FFE082" />
+        <g ref={sunRef}>
+          <rect x="292" y="58" width="56" height="50" fill="#F4C152" />
+          <rect x="284" y="66" width="8" height="42" fill="#F4C152" />
+          <rect x="348" y="66" width="8" height="42" fill="#F4C152" />
+          <rect x="300" y="66" width="40" height="36" fill="#FFE082" />
+        </g>
 
         {/* Sunset-Lit Clouds */}
-        <g className="animate-cloud-drift" fill="#F49B58" fillOpacity="0.55">
-          <rect x="86" y="34" width="46" height="6" />
-          <rect x="98" y="28" width="24" height="6" />
-          <rect x="466" y="30" width="52" height="6" />
-          <rect x="480" y="24" width="26" height="6" />
+        <g ref={cloudsRef}>
+          <g className="animate-cloud-drift" fill="#F49B58" fillOpacity="0.55">
+            <rect x="86" y="34" width="46" height="6" />
+            <rect x="98" y="28" width="24" height="6" />
+            <rect x="466" y="30" width="52" height="6" />
+            <rect x="480" y="24" width="26" height="6" />
+          </g>
         </g>
 
         {/* Shimmering Golden Ocean Reflections */}
-        <g className="animate-wave-drift" fill="#F4C152" fillOpacity="0.72">
-          <rect x="296" y="114" width="48" height="3" />
-          <rect x="304" y="121" width="32" height="3" />
-          <rect x="298" y="129" width="42" height="2" />
-          <rect x="308" y="137" width="24" height="2" />
+        <g ref={reflectionsRef}>
+          <g className="animate-wave-drift" fill="#F4C152" fillOpacity="0.72">
+            <rect x="296" y="114" width="48" height="3" />
+            <rect x="304" y="121" width="32" height="3" />
+            <rect x="298" y="129" width="42" height="2" />
+            <rect x="308" y="137" width="24" height="2" />
+          </g>
         </g>
 
         {/* Left Harbour Island Settlement & Warm Lantern Windows */}
@@ -460,19 +506,21 @@ export function SunsetHarbourScene() {
 
         {/* Arriving Pirate Ship at the Dock */}
         <g transform="translate(362, 74)">
-          <g className="animate-sunny-bob">
-            <rect x="6" y="54" width="72" height="3" fill="#F4C152" fillOpacity="0.45" />
-            <rect x="30" y="6" width="3" height="36" fill="#4A2A14" />
-            <rect x="26" y="2" width="11" height="4" fill="#151B26" />
-            <rect x="20" y="16" width="22" height="18" fill="#F4EAD2" />
-            <rect x="20" y="24" width="22" height="3" fill="#C94232" />
-            <rect x="50" y="12" width="3" height="28" fill="#4A2A14" />
-            <rect x="44" y="18" width="16" height="16" fill="#F4EAD2" />
-            <rect x="44" y="25" width="16" height="3" fill="#E6A835" />
-            <rect x="14" y="42" width="54" height="12" fill="#7C4A27" />
-            <rect x="14" y="42" width="54" height="3" fill="#C94232" />
-            <rect x="68" y="36" width="10" height="10" fill="#E6A835" />
-            <rect x="72" y="39" width="3" height="3" fill="#151B26" />
+          <g ref={shipRef}>
+            <g className="animate-sunny-bob">
+              <rect x="6" y="54" width="72" height="3" fill="#F4C152" fillOpacity="0.45" />
+              <rect x="30" y="6" width="3" height="36" fill="#4A2A14" />
+              <rect x="26" y="2" width="11" height="4" fill="#151B26" />
+              <rect x="20" y="16" width="22" height="18" fill="#F4EAD2" />
+              <rect x="20" y="24" width="22" height="3" fill="#C94232" />
+              <rect x="50" y="12" width="3" height="28" fill="#4A2A14" />
+              <rect x="44" y="18" width="16" height="16" fill="#F4EAD2" />
+              <rect x="44" y="25" width="16" height="3" fill="#E6A835" />
+              <rect x="14" y="42" width="54" height="12" fill="#7C4A27" />
+              <rect x="14" y="42" width="54" height="3" fill="#C94232" />
+              <rect x="68" y="36" width="10" height="10" fill="#E6A835" />
+              <rect x="72" y="39" width="3" height="3" fill="#151B26" />
+            </g>
           </g>
         </g>
 
@@ -574,23 +622,23 @@ export function ArchipelagoBackdropScene({
         preserveAspectRatio="xMinYMax meet"
         shapeRendering="crispEdges"
         style={{ aspectRatio: '1650 / 132' }}
-        className="crisp-pixel absolute bottom-[100px] left-0 h-[132px] w-auto max-w-none will-change-transform xl:h-[168px]"
+        className="crisp-pixel absolute bottom-[112px] left-0 h-[168px] w-auto max-w-none will-change-transform xl:h-[212px] 2xl:h-[236px]"
       >
         {/* Island 01: Academy Reef (x ~ 110) */}
         <g>
           <rect x="44" y="96" width="142" height="36" fill="#132338" />
           <rect x="64" y="82" width="96" height="16" fill="#19304A" />
-          <rect x="96" y="64" width="26" height="20" fill="#1F4A44" />
-          <rect x="92" y="60" width="34" height="5" fill="#C94232" fillOpacity="0.72" />
+          <rect x="96" y="64" width="26" height="20" fill="#286650" />
+          <rect x="92" y="60" width="34" height="5" fill="#C94232" fillOpacity="0.82" />
           <rect x="105" y="70" width="4" height="4" fill="#F4C152" />
           <rect x="113" y="70" width="4" height="4" fill="#F4C152" />
           {/* Palm */}
           <rect x="140" y="72" width="2" height="10" fill="#2A2A1E" />
-          <rect x="136" y="70" width="10" height="2" fill="#1F4A44" />
-          <rect x="138" y="68" width="6" height="2" fill="#2E7D5B" />
+          <rect x="136" y="70" width="10" height="2" fill="#286650" />
+          <rect x="138" y="68" width="6" height="2" fill="#3B8F6A" />
           {/* Sand Shelf & Sea Foam */}
           <rect x="36" y="124" width="158" height="4" fill="#3B3A33" />
-          <rect x="36" y="128" width="158" height="2" fill="#7AC3DE" fillOpacity="0.4" />
+          <rect x="36" y="128" width="158" height="2" fill="#7AC3DE" fillOpacity="0.55" />
         </g>
 
         {/* Island 02: Merchant Port (x ~ 450) */}
@@ -599,37 +647,37 @@ export function ArchipelagoBackdropScene({
           <rect x="394" y="80" width="108" height="16" fill="#19304A" />
           <rect x="416" y="66" width="24" height="16" fill="#1D3652" />
           <rect x="448" y="62" width="28" height="20" fill="#1D3652" />
-          <rect x="446" y="58" width="32" height="4" fill="#A96B3E" fillOpacity="0.75" />
+          <rect x="446" y="58" width="32" height="4" fill="#A96B3E" fillOpacity="0.85" />
           <rect x="454" y="68" width="4" height="4" fill="#F4C152" />
           <rect x="464" y="68" width="4" height="4" fill="#F4C152" />
           {/* Palms */}
           <rect x="402" y="70" width="2" height="10" fill="#2A2A1E" />
-          <rect x="398" y="68" width="10" height="2" fill="#1F4A44" />
-          <rect x="400" y="66" width="6" height="2" fill="#2E7D5B" />
+          <rect x="398" y="68" width="10" height="2" fill="#286650" />
+          <rect x="400" y="66" width="6" height="2" fill="#3B8F6A" />
           <rect x="488" y="70" width="2" height="10" fill="#2A2A1E" />
-          <rect x="484" y="68" width="10" height="2" fill="#1F4A44" />
-          <rect x="486" y="66" width="6" height="2" fill="#2E7D5B" />
+          <rect x="484" y="68" width="10" height="2" fill="#286650" />
+          <rect x="486" y="66" width="6" height="2" fill="#3B8F6A" />
           {/* Sand Shelf & Sea Foam */}
           <rect x="364" y="124" width="172" height="4" fill="#3B3A33" />
-          <rect x="364" y="128" width="172" height="2" fill="#7AC3DE" fillOpacity="0.4" />
+          <rect x="364" y="128" width="172" height="2" fill="#7AC3DE" fillOpacity="0.55" />
         </g>
 
         {/* Island 03: Lantern Bazaar Atoll (x ~ 790) */}
         <g>
           <rect x="716" y="98" width="148" height="34" fill="#132338" />
-          <rect x="738" y="84" width="104" height="16" fill="#1F4A44" />
+          <rect x="738" y="84" width="104" height="16" fill="#286650" />
           <rect x="774" y="58" width="12" height="28" fill="#2A4A68" />
-          <rect x="770" y="54" width="20" height="4" fill="#C94232" fillOpacity="0.8" />
+          <rect x="770" y="54" width="20" height="4" fill="#C94232" fillOpacity="0.88" />
           <rect x="778" y="48" width="4" height="6" fill="#F4C152" />
           <rect x="802" y="70" width="22" height="14" fill="#19304A" />
           <rect x="810" y="74" width="5" height="5" fill="#F4C152" />
           {/* Palm */}
           <rect x="752" y="74" width="2" height="10" fill="#2A2A1E" />
-          <rect x="748" y="72" width="10" height="2" fill="#1F4A44" />
-          <rect x="750" y="70" width="6" height="2" fill="#2E7D5B" />
+          <rect x="748" y="72" width="10" height="2" fill="#286650" />
+          <rect x="750" y="70" width="6" height="2" fill="#3B8F6A" />
           {/* Sand Shelf & Sea Foam */}
           <rect x="708" y="124" width="164" height="4" fill="#3B3A33" />
-          <rect x="708" y="128" width="164" height="2" fill="#7AC3DE" fillOpacity="0.4" />
+          <rect x="708" y="128" width="164" height="2" fill="#7AC3DE" fillOpacity="0.55" />
         </g>
 
         {/* Island 04: Bastion Watchtower (x ~ 1130) */}
@@ -642,46 +690,46 @@ export function ArchipelagoBackdropScene({
           <rect x="1144" y="64" width="20" height="12" fill="#1D3652" />
           {/* Palm */}
           <rect x="1092" y="64" width="2" height="10" fill="#2A2A1E" />
-          <rect x="1088" y="62" width="10" height="2" fill="#1F4A44" />
-          <rect x="1090" y="60" width="6" height="2" fill="#2E7D5B" />
+          <rect x="1088" y="62" width="10" height="2" fill="#286650" />
+          <rect x="1090" y="60" width="6" height="2" fill="#3B8F6A" />
           {/* Sand Shelf & Sea Foam */}
           <rect x="1048" y="124" width="164" height="4" fill="#3B3A33" />
-          <rect x="1048" y="128" width="164" height="2" fill="#7AC3DE" fillOpacity="0.4" />
+          <rect x="1048" y="128" width="164" height="2" fill="#7AC3DE" fillOpacity="0.55" />
         </g>
 
         {/* Island 05: Campus Spire Cay (x ~ 1460) */}
         <g>
           <rect x="1386" y="94" width="160" height="38" fill="#132338" />
-          <rect x="1408" y="80" width="116" height="16" fill="#1F4A44" />
+          <rect x="1408" y="80" width="116" height="16" fill="#286650" />
           <rect x="1450" y="52" width="22" height="30" fill="#1D3652" />
-          <rect x="1446" y="48" width="30" height="4" fill="#C94232" fillOpacity="0.78" />
+          <rect x="1446" y="48" width="30" height="4" fill="#C94232" fillOpacity="0.86" />
           <rect x="1458" y="40" width="6" height="8" fill="#F4C152" />
           <rect x="1457" y="60" width="8" height="6" fill="#F4C152" />
           {/* Palms */}
           <rect x="1424" y="70" width="2" height="10" fill="#2A2A1E" />
-          <rect x="1420" y="68" width="10" height="2" fill="#1F4A44" />
-          <rect x="1422" y="66" width="6" height="2" fill="#2E7D5B" />
+          <rect x="1420" y="68" width="10" height="2" fill="#286650" />
+          <rect x="1422" y="66" width="6" height="2" fill="#3B8F6A" />
           <rect x="1496" y="70" width="2" height="10" fill="#2A2A1E" />
-          <rect x="1492" y="68" width="10" height="2" fill="#1F4A44" />
-          <rect x="1494" y="66" width="6" height="2" fill="#2E7D5B" />
+          <rect x="1492" y="68" width="10" height="2" fill="#286650" />
+          <rect x="1494" y="66" width="6" height="2" fill="#3B8F6A" />
           {/* Sand Shelf & Sea Foam */}
           <rect x="1378" y="124" width="176" height="4" fill="#3B3A33" />
-          <rect x="1378" y="128" width="176" height="2" fill="#7AC3DE" fillOpacity="0.4" />
+          <rect x="1378" y="128" width="176" height="2" fill="#7AC3DE" fillOpacity="0.55" />
         </g>
       </svg>
 
       {/* Plane 3: Grand Line Sea Channel & Dotted Buoy Route */}
-      <div className="absolute inset-x-0 bottom-0 h-[104px] bg-[#0B1522]">
+      <div className="absolute inset-x-0 bottom-0 h-[118px] bg-[#0B1522]">
         <div className="h-[2px] w-full bg-[#1C4962]" />
-        <div className="h-[20px] w-full bg-[#15364B]" />
-        <div className="h-[26px] w-full bg-[#0F2438]" />
+        <div className="h-[24px] w-full bg-[#15364B]" />
+        <div className="h-[32px] w-full bg-[#0F2438]" />
 
         <svg
           ref={seaRef}
           viewBox="0 0 900 48"
           preserveAspectRatio="none"
           shapeRendering="crispEdges"
-          className="crisp-pixel absolute top-[4px] left-0 h-[60px] w-[135%] will-change-transform"
+          className="crisp-pixel absolute top-[4px] left-0 h-[72px] w-[135%] will-change-transform"
         >
           <g fill="#5EAAC9" fillOpacity="0.38">
             <rect x="42" y="8" width="26" height="2" />
@@ -699,7 +747,7 @@ export function ArchipelagoBackdropScene({
         </svg>
 
         {/* Dotted Nautical Route Line & 5 Buoy Markers */}
-        <div className="absolute right-[6%] bottom-[50px] left-[6%] flex items-center justify-between">
+        <div className="absolute right-[6%] bottom-[56px] left-[6%] flex items-center justify-between">
           <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 border-t-2 border-dashed border-[#5EAAC9]/25" />
           {[0, 1, 2, 3, 4].map((idx) => (
             <span
@@ -713,7 +761,7 @@ export function ArchipelagoBackdropScene({
       {/* Sailing ThousandSunnyRig Stage in the Dedicated Sea Channel */}
       <div
         ref={shipRef}
-        className="absolute bottom-[40px] left-[6%] z-[6] h-11 w-15 will-change-transform xl:h-12 xl:w-16"
+        className="absolute bottom-[34px] left-[6%] z-[6] h-16 w-22 will-change-transform xl:h-20 xl:w-28"
       >
         <ThousandSunnyRig />
       </div>
@@ -735,10 +783,10 @@ export function ArchipelagoMobileStrip({
   return (
     <div
       aria-hidden="true"
-      className="relative mt-5 h-[96px] w-full overflow-hidden border-2 border-[#A96B3E]/35 bg-[#0B1522] select-none sm:h-[104px]"
+      className="relative mt-5 h-[124px] w-full overflow-hidden border-2 border-[#A96B3E]/35 bg-[#0B1522] select-none sm:h-[140px]"
     >
       {/* Twilight Sky & Stars */}
-      <div className="h-[55%] w-full bg-[#0F1B2B]">
+      <div className="h-[52%] w-full bg-[#0F1B2B]">
         <svg
           viewBox="0 0 420 44"
           preserveAspectRatio="none"
@@ -756,7 +804,7 @@ export function ArchipelagoMobileStrip({
       </div>
 
       {/* Sea Bands */}
-      <div className="h-[45%] w-full bg-[#15364B]">
+      <div className="h-[48%] w-full bg-[#15364B]">
         <div className="h-[2px] w-full bg-[#1C4962]" />
       </div>
 
@@ -767,11 +815,11 @@ export function ArchipelagoMobileStrip({
         preserveAspectRatio="xMinYMax meet"
         shapeRendering="crispEdges"
         style={{ aspectRatio: '720 / 46' }}
-        className="crisp-pixel absolute bottom-[40px] left-0 h-[36px] w-auto max-w-none will-change-transform"
+        className="crisp-pixel absolute bottom-[52px] left-0 h-[52px] w-auto max-w-none will-change-transform sm:h-[60px]"
       >
         <g fill="#19304A">
           <rect x="32" y="28" width="68" height="16" />
-          <rect x="50" y="18" width="24" height="12" fill="#1F4A44" />
+          <rect x="50" y="18" width="24" height="12" fill="#286650" />
           <rect x="164" y="26" width="76" height="18" />
           <rect x="188" y="16" width="22" height="12" />
           <rect x="304" y="28" width="72" height="16" />
@@ -779,9 +827,9 @@ export function ArchipelagoMobileStrip({
           <rect x="444" y="26" width="76" height="18" />
           <rect x="472" y="12" width="16" height="16" />
           <rect x="588" y="28" width="84" height="16" />
-          <rect x="618" y="14" width="20" height="16" fill="#1F4A44" />
+          <rect x="618" y="14" width="20" height="16" fill="#286650" />
         </g>
-        <g fill="#7AC3DE" fillOpacity="0.4">
+        <g fill="#7AC3DE" fillOpacity="0.55">
           <rect x="32" y="44" width="68" height="2" />
           <rect x="164" y="44" width="76" height="2" />
           <rect x="304" y="44" width="72" height="2" />
@@ -800,7 +848,7 @@ export function ArchipelagoMobileStrip({
       {/* Mobile Sailing Ship */}
       <div
         ref={shipRef}
-        className="absolute bottom-[4px] left-[6%] z-10 h-9 w-12 will-change-transform"
+        className="absolute bottom-[6px] left-[6%] z-10 h-12 w-16 will-change-transform sm:h-14 sm:w-18"
       >
         <ThousandSunnyRig />
       </div>
@@ -825,7 +873,7 @@ export function TrainingGroundsScene({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative h-[96px] w-full overflow-hidden select-none sm:h-[124px] lg:h-[144px]"
+      className="pointer-events-none relative h-[96px] w-full overflow-hidden select-none sm:h-[124px] lg:h-[144px] xl:h-[176px] 2xl:h-[200px]"
     >
       {/* Full-Bleed Sea Bands */}
       <div className="absolute inset-0">
@@ -918,7 +966,7 @@ export function TrainingGroundsScene({
       {/* Sailing ThousandSunnyRig Approaching the Jetty */}
       <div
         ref={shipRef}
-        className="absolute bottom-[16%] left-0 z-20 h-9 w-12 will-change-transform sm:h-12 sm:w-16 lg:h-14 lg:w-18"
+        className="absolute bottom-[16%] left-0 z-20 h-9 w-12 will-change-transform sm:h-12 sm:w-16 lg:h-14 lg:w-18 xl:h-16 xl:w-22"
       >
         <ThousandSunnyRig />
       </div>
@@ -945,7 +993,7 @@ export function ShipyardHarbourScene({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative h-[96px] w-full overflow-hidden select-none sm:h-[124px] lg:h-[144px]"
+      className="pointer-events-none relative h-[96px] w-full overflow-hidden select-none sm:h-[124px] lg:h-[144px] xl:h-[176px] 2xl:h-[200px]"
     >
       {/* Full-Bleed Sea Bands */}
       <div className="absolute inset-0">
@@ -1033,7 +1081,120 @@ export function ShipyardHarbourScene({
       {/* Sailing ThousandSunnyRig Departing Past the Eastern Slipway */}
       <div
         ref={shipRef}
-        className="absolute bottom-[16%] left-0 z-20 h-9 w-12 will-change-transform sm:h-12 sm:w-16 lg:h-14 lg:w-18"
+        className="absolute bottom-[16%] left-0 z-20 h-9 w-12 will-change-transform sm:h-12 sm:w-16 lg:h-14 lg:w-18 xl:h-16 xl:w-22"
+      >
+        <ThousandSunnyRig />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Navigation Room (Process Section Coastal Header):
+ * 16-bit twilight Navigator's Observatory Island anchored flush-right with
+ * brass-domed chartroom tower, beacon spire, night palms, jetty, and ThousandSunnyRig.
+ */
+export function NavigationRoomScene({
+  landRef,
+  islandRef,
+  shipRef,
+}: {
+  landRef?: Ref<SVGSVGElement>;
+  islandRef?: Ref<SVGGElement>;
+  shipRef?: Ref<HTMLDivElement>;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none relative h-[112px] w-full overflow-hidden select-none sm:h-[144px] lg:h-[172px] xl:h-[196px] 2xl:h-[216px]"
+    >
+      {/* Full-Bleed Night Sky & Sea Bands */}
+      <div className="absolute inset-0">
+        <div className="h-[48%] w-full bg-[#121F30]" />
+        <div className="h-[38%] w-full bg-[#18344B]">
+          <div className="h-[2px] w-full bg-[#2A5878]" />
+        </div>
+        <div className="h-[14%] w-full bg-[#121F30]" />
+      </div>
+
+      {/* Flush-Right Navigator's Observatory Island */}
+      <svg
+        ref={landRef}
+        viewBox="0 0 420 96"
+        preserveAspectRatio="xMaxYMax meet"
+        shapeRendering="crispEdges"
+        className="crisp-pixel absolute right-0 bottom-0 z-10 h-full w-[64vw] max-w-none sm:w-[52vw]"
+      >
+        {/* Open-water ripples left */}
+        <g className="animate-wave-drift" fill="#5EAAC9" fillOpacity="0.45">
+          <rect x="14" y="42" width="22" height="2" />
+          <rect x="34" y="54" width="20" height="2" />
+        </g>
+
+        {/* Animatable Observatory Island */}
+        <g ref={islandRef} data-nav-island="true">
+          {/* Rocky Dark-Slate Headland & Night Grass Terrace flush-right */}
+          <rect x="48" y="70" width="372" height="26" fill="#1D2E42" />
+          <rect x="78" y="58" width="342" height="14" fill="#244D46" />
+          <rect x="112" y="48" width="308" height="12" fill="#2E6659" />
+          <rect x="46" y="82" width="374" height="2" fill="#2A5878" fillOpacity="0.7" />
+
+          {/* Tall Observatory & Chartroom Tower */}
+          <rect x="176" y="20" width="34" height="30" fill="#243B55" />
+          <rect x="172" y="16" width="42" height="4" fill="#7C4A27" />
+          <rect x="180" y="9" width="26" height="7" fill="#E6A835" />
+          <rect x="191" y="3" width="4" height="6" fill="#151B26" />
+          <rect
+            x="189"
+            y="0"
+            width="8"
+            height="4"
+            fill="#F4C152"
+            className="animate-beacon-pulse"
+          />
+          <rect x="184" y="25" width="7" height="8" fill="#F4C152" />
+          <rect x="196" y="25" width="7" height="8" fill="#F4C152" />
+          <rect x="189" y="38" width="8" height="12" fill="#151B26" />
+
+          {/* Side Chart-House */}
+          <rect x="226" y="32" width="44" height="18" fill="#2C4461" />
+          <rect x="222" y="27" width="52" height="5" fill="#C94232" />
+          <rect x="234" y="37" width="7" height="6" fill="#F4C152" />
+          <rect x="249" y="37" width="7" height="6" fill="#F4C152" />
+
+          {/* Night-Silhouetted Swaying Palms */}
+          <rect x="136" y="28" width="4" height="22" fill="#2A2A1E" />
+          <g className="animate-palm-sway">
+            <rect x="124" y="22" width="28" height="4" fill="#1F4A44" />
+            <rect x="130" y="18" width="16" height="4" fill="#2E6659" />
+          </g>
+
+          <rect x="296" y="26" width="4" height="24" fill="#2A2A1E" />
+          <g className="animate-palm-sway">
+            <rect x="284" y="20" width="28" height="4" fill="#1F4A44" />
+            <rect x="290" y="16" width="16" height="4" fill="#2E6659" />
+          </g>
+
+          {/* Wooden Observatory Jetty Jutting Left */}
+          <rect x="0" y="62" width="48" height="4" fill="#7C4A27" />
+          <rect x="10" y="66" width="3" height="8" fill="#4A2A14" />
+          <rect x="30" y="66" width="3" height="8" fill="#4A2A14" />
+          <rect x="2" y="52" width="3" height="10" fill="#151B26" />
+          <rect
+            x="0"
+            y="49"
+            width="7"
+            height="3"
+            fill="#F4C152"
+            className="animate-beacon-pulse"
+          />
+        </g>
+      </svg>
+
+      {/* Sailing ThousandSunnyRig Approaching the Observatory Jetty */}
+      <div
+        ref={shipRef}
+        className="absolute bottom-[16%] left-0 z-20 h-12 w-16 will-change-transform sm:h-16 sm:w-22 lg:h-18 lg:w-24 xl:h-20 xl:w-28"
       >
         <ThousandSunnyRig />
       </div>

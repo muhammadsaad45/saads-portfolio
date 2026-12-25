@@ -1,6 +1,7 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight, Check, Copy, Loader2 } from 'lucide-react';
 import { contactContent, contactInfo, identity } from '../data/portfolio';
+import { gsap, REFRESH_PRIORITY, scrollToSection, useGSAP, VOYAGE_MEDIA } from '../lib/gsap';
 import { MagneticButton } from './MagneticButton';
 import { WoodenSignboard } from './PixelArt';
 import { SunsetHarbourScene } from './PixelScenes';
@@ -8,6 +9,12 @@ import { SunsetHarbourScene } from './PixelScenes';
 type FormStatus = 'idle' | 'submitting' | 'sent' | 'fallback' | 'error';
 
 export function ContactSection() {
+  const footerRef = useRef<HTMLElement>(null);
+  const sunRef = useRef<SVGGElement>(null);
+  const cloudsRef = useRef<SVGGElement>(null);
+  const reflectionsRef = useRef<SVGGElement>(null);
+  const shipRef = useRef<SVGGElement>(null);
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [projectType, setProjectType] = useState('Business Website');
@@ -86,16 +93,109 @@ export function ContactSection() {
     );
   };
 
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add(VOYAGE_MEDIA.anyMotion, () => {
+        const footer = footerRef.current;
+        if (!footer) return;
+
+        // Scrubbed Sunset Harbour Arrival
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: footer,
+            start: 'top 92%',
+            end: 'top 25%',
+            scrub: 0.55,
+            refreshPriority: REFRESH_PRIORITY.CONTACT,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        if (sunRef.current) {
+          tl.fromTo(sunRef.current, { y: -16 }, { y: 0, ease: 'none' }, 0);
+        }
+        if (cloudsRef.current) {
+          tl.fromTo(cloudsRef.current, { x: -16 }, { x: 12, ease: 'none' }, 0);
+        }
+        if (reflectionsRef.current) {
+          tl.fromTo(
+            reflectionsRef.current,
+            { scaleX: 0.84, opacity: 0.48, transformOrigin: '50% 50%' },
+            { scaleX: 1, opacity: 0.85, ease: 'none' },
+            0
+          );
+        }
+        if (shipRef.current) {
+          tl.fromTo(shipRef.current, { x: -34 }, { x: 0, ease: 'power1.out' }, 0);
+        }
+
+        // Reversible Editorial Reveals
+        gsap.from('.contact-left-reveal', {
+          y: 22,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'expo.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: footer,
+            start: 'top 74%',
+            toggleActions: 'play none none reverse',
+            refreshPriority: REFRESH_PRIORITY.CONTACT,
+          },
+        });
+
+        gsap.from('.contact-channel-item', {
+          y: 16,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'expo.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.contact-channels-list',
+            start: 'top 84%',
+            toggleActions: 'play none none reverse',
+            refreshPriority: REFRESH_PRIORITY.CONTACT,
+          },
+        });
+
+        gsap.from('.contact-form-reveal', {
+          y: 26,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'expo.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: footer,
+            start: 'top 72%',
+            toggleActions: 'play none none reverse',
+            refreshPriority: REFRESH_PRIORITY.CONTACT,
+          },
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: footerRef }
+  );
+
   return (
-    <footer id="contact" className="relative bg-[#1A1626] text-[#F4EFE1]">
+    <footer id="contact" ref={footerRef} className="relative bg-[#1A1626] text-[#F4EFE1]">
       {/* Final Island Sunset Harbour Panorama */}
-      <SunsetHarbourScene />
+      <SunsetHarbourScene
+        sunRef={sunRef}
+        cloudsRef={cloudsRef}
+        reflectionsRef={reflectionsRef}
+        shipRef={shipRef}
+      />
 
       <div className="mx-auto max-w-7xl px-6 pt-14 pb-12 sm:px-10 sm:pt-18">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left: Sunset Harbour Headline & Direct Channels */}
-          <div className="lg:col-span-6">
-            <WoodenSignboard label="FINAL ISLAND // SUNSET HARBOUR" dark />
+          <div className="contact-left-reveal lg:col-span-6">
+            <WoodenSignboard label="Sunset Harbour" dark />
             <h2 className="mt-4 text-3xl font-bold leading-[1.08] tracking-tight text-[#F4EFE1] sm:text-5xl">
               {contactContent.headline}
             </h2>
@@ -104,8 +204,8 @@ export function ContactSection() {
             </p>
 
             {/* Harbour Office Channels */}
-            <div className="mt-8 divide-y-2 divide-[#A96B3E]/25 border-y-2 border-[#A96B3E]/30">
-              <div className="flex items-center justify-between py-4">
+            <div className="contact-channels-list mt-8 divide-y-2 divide-[#A96B3E]/25 border-y-2 border-[#A96B3E]/30">
+              <div className="contact-channel-item flex items-center justify-between py-4">
                 <div>
                   <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F4C152]">
                     Email
@@ -133,7 +233,7 @@ export function ContactSection() {
                 href={contactInfo.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center justify-between py-4"
+                className="contact-channel-item group flex items-center justify-between py-4"
               >
                 <div>
                   <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F4C152]">
@@ -150,7 +250,7 @@ export function ContactSection() {
                 href={contactInfo.githubHref}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center justify-between py-4"
+                className="contact-channel-item group flex items-center justify-between py-4"
               >
                 <div>
                   <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F4C152]">
@@ -166,7 +266,7 @@ export function ContactSection() {
           </div>
 
           {/* Right: Harbour Post / Message-in-a-Bottle Dispatch Form */}
-          <div className="lg:col-span-6">
+          <div className="contact-form-reveal lg:col-span-6">
             <div className="rpg-wood-panel p-3 sm:p-4">
               <div className="rpg-parchment-box p-5 text-[#151B26] sm:p-7">
                 <div className="flex items-center justify-between border-b-2 border-[#3D2312]/20 pb-3.5">
@@ -335,6 +435,10 @@ export function ContactSection() {
 
           <a
             href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('#home', 0);
+            }}
             className="btn-pixel-parchment inline-flex items-center gap-2 px-4 py-2 font-pixel text-[10px] uppercase"
           >
             <span>Return to Windmill Village</span>

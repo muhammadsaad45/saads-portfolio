@@ -60,8 +60,8 @@ export function OpeningVoyageAct() {
           name === 'hero-bay'
             ? 1
             : name === 'east-blue-sea'
-              ? Math.max(0.72, Math.min(0.92, (target.width / hero.width) * 0.92))
-              : Math.max(0.45, Math.min(0.65, target.width / hero.width));
+              ? Math.max(0.88, Math.min(1, target.width / hero.width))
+              : Math.max(0.78, Math.min(0.95, target.width / hero.width));
 
         const heroCenterX = hero.width / 2;
         const heroCenterY = hero.height / 2;
@@ -197,7 +197,7 @@ export function OpeningVoyageAct() {
       <div
         ref={shipStageRef}
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 z-[22] will-change-transform"
+        className="pointer-events-none absolute top-0 left-0 z-[26] will-change-transform"
       >
         <div ref={shipPointerRef} className="h-full w-full will-change-transform">
           <ThousandSunnyRig />

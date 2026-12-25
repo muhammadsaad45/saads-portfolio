@@ -202,7 +202,7 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
           className="pointer-events-none relative z-10 mx-auto mt-5 w-full max-w-4xl px-6 text-center will-change-transform sm:mt-6 lg:mt-7"
         >
           <div className="hero-fade inline-block">
-            <WoodenSignboard label="EAST BLUE // WINDMILL VILLAGE" />
+            <WoodenSignboard label="East Blue · Windmill Village" />
           </div>
 
           <h1 className="mt-3.5 text-[clamp(2.2rem,5.2vw,4.55rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#151B26] drop-shadow-[2px_2px_0_rgba(244,239,225,0.88)]">
@@ -235,9 +235,9 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
                 <span className="pixel-label-roll">
                   <span
                     className="pixel-label-roll-inner"
-                    data-text="Set Sail — Explore My Work"
+                    data-text="Set Sail · Explore Work"
                   >
-                    Set Sail — Explore My Work
+                    Set Sail · Explore Work
                   </span>
                 </span>
               </a>
@@ -253,9 +253,9 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
               <span className="pixel-label-roll">
                 <span
                   className="pixel-label-roll-inner"
-                  data-text="Send a Message — Contact Me"
+                  data-text="Send a Message"
                 >
-                  Send a Message — Contact Me
+                  Send a Message
                 </span>
               </span>
             </a>

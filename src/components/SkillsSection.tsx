@@ -205,7 +205,7 @@ export function SkillsSection() {
           <div className="flex items-end gap-5">
             <TrainingGroundsBanner />
             <div>
-              <WoodenSignboard label="THE TRAINING GROUNDS // SKILLS" />
+              <WoodenSignboard label="The Training Grounds" />
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#151B26] sm:text-4xl">
                 Every captain needs a capable crew.
               </h2>
@@ -242,7 +242,7 @@ export function SkillsSection() {
         <div className="rpg-wood-panel rpg-arsenal-panel mt-8 p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#A96B3E]/40 pb-4 text-[#F4EFE1]">
             <div className="font-pixel text-xs uppercase text-[#F4C152]">
-              Crew Loadout // Equipped Technologies
+              Crew Loadout
             </div>
             <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#E8D8B2]">
               Select any slot to inspect usage
@@ -320,7 +320,7 @@ export function SkillsSection() {
                   </span>
                 </div>
                 <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#7C4A27]">
-                  {activeDiscipline} // Practical Application
+                  {activeDiscipline} · Field Usage
                 </span>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-[#2C3545]">

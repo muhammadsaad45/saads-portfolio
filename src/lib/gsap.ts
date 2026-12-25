@@ -22,6 +22,8 @@ export const REFRESH_PRIORITY = {
   OUTPOSTS: 38,
   SKILLS: 30,
   SERVICES: 25,
+  PROCESS: 20,
+  CONTACT: 15,
   PASSAGE: 0,
   NAVBAR: -10,
 } as const;

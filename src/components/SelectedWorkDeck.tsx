@@ -250,7 +250,12 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
             archShipRef.current,
             { x: 0 },
             {
-              x: () => Math.max(200, stage.clientWidth * 0.82 - 72),
+              x: () =>
+                Math.max(
+                  200,
+                  stage.clientWidth * 0.82 -
+                    (archShipRef.current?.offsetWidth ?? 104)
+                ),
               ease: 'none',
               duration: totalDur,
             },
@@ -440,7 +445,7 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
             <div className="flex items-end gap-5">
               <IslandHorizonBanner type="work" dark />
               <div>
-                <WoodenSignboard label="ARCHIPELAGO OF CREATIONS // PROJECTS" dark />
+                <WoodenSignboard label="Archipelago of Creations" dark />
                 <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F4EFE1] xl:text-3xl">
                   Shipped Platforms &amp; Flagship Builds
                 </h2>
@@ -484,7 +489,7 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
 
           {/* Layered Physical Pixel-Framed Deck Stage */}
           <div
-            className="relative z-10 my-auto h-[clamp(445px,calc(100vh-295px),548px)] w-full"
+            className="relative z-10 mt-3 mb-auto h-[clamp(395px,calc(100vh-375px),520px)] w-full"
             style={{ perspective: '1400px' }}
           >
             {projects.map((project, idx) => (
@@ -617,7 +622,7 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
         <div className="mx-auto max-w-3xl">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#A96B3E]/35 pb-6">
             <div>
-              <WoodenSignboard label="ARCHIPELAGO // PROJECTS" dark />
+              <WoodenSignboard label="Archipelago" dark />
               <h2 className="mt-3 text-3xl font-bold text-[#F4EFE1]">
                 Shipped Builds
               </h2>

@@ -138,10 +138,10 @@ export function EastBlueTransition() {
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <div className="font-pixel text-[10px] uppercase tracking-wider text-[#C94232]">
-                    Open Sea Passage // East Blue → Grand Line
+                    East Blue Passage
                   </div>
                   <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#3D2312] sm:text-sm">
-                    Leaving Windmill Village behind — charting course for Harbour Island.
+                    Leaving Windmill Village behind. Course set for Harbour Island.
                   </p>
                 </div>
                 <PixelCompassRose
@@ -181,7 +181,7 @@ export function EastBlueTransition() {
             {/* Open-sea waypoint target measured by OpeningVoyageAct */}
             <div
               data-voyage-anchor="east-blue-sea"
-              className="pointer-events-none absolute top-1/2 left-[56%] h-16 w-22 -translate-x-1/2 -translate-y-1/2 sm:h-20 sm:w-28"
+              className="pointer-events-none absolute top-1/2 left-[56%] h-20 w-28 -translate-x-1/2 -translate-y-1/2 sm:h-24 sm:w-32 lg:h-28 lg:w-36"
             />
           </div>
         </div>

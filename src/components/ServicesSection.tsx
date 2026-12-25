@@ -247,7 +247,7 @@ export function ServicesSection() {
           <div className="flex items-end gap-5">
             <IslandHorizonBanner type="services" />
             <div>
-              <WoodenSignboard label="THE SHIPYARD // SERVICES" />
+              <WoodenSignboard label="The Shipyard" />
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#151B26] sm:text-4xl">
                 Got an idea? Let&apos;s build your ship.
               </h2>
