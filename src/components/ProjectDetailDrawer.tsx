@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Check, ExternalLink, X } from 'lucide-react';
 import { ProjectItem, projects } from '../data/portfolio';
+import { gsap, scrollToSection, VOYAGE_MEDIA } from '../lib/gsap';
 import { ProjectMockup } from './ProjectMockup';
 
 interface ProjectDetailDrawerProps {
@@ -9,6 +10,9 @@ interface ProjectDetailDrawerProps {
 }
 
 export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerProps) {
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!project) return;
 
@@ -19,6 +23,30 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
+
+    const reduced = window.matchMedia(VOYAGE_MEDIA.reducedMotion).matches;
+    if (!reduced) {
+      if (backdropRef.current) {
+        gsap.fromTo(
+          backdropRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.25, ease: 'power2.out', clearProps: 'opacity' }
+        );
+      }
+      if (panelRef.current) {
+        gsap.fromTo(
+          panelRef.current,
+          { x: 56, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.42,
+            ease: 'expo.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      }
+    }
 
     return () => {
       document.body.style.overflow = prevOverflow;
@@ -32,6 +60,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
 
   return (
     <div
+      ref={backdropRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-drawer-title"
@@ -39,6 +68,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
       onClick={onClose}
     >
       <div
+        ref={panelRef}
         className="relative h-full w-full max-w-2xl overflow-y-auto border-l-2 border-[#F4EFE1]/20 bg-[#0F1B2B] p-6 text-[#F4EFE1] shadow-2xl sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
@@ -134,7 +164,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
               onClick={() => {
                 onClose();
                 window.setTimeout(() => {
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                  scrollToSection('#contact');
                 }, 40);
               }}
               className="inline-flex items-center gap-2 border-2 border-[#F4EFE1] bg-[#C94232] px-5 py-2.5 font-pixel text-xs uppercase text-[#F4EFE1] transition-colors hover:bg-[#b23627]"

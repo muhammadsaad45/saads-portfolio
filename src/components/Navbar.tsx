@@ -16,6 +16,7 @@ const navLinks = [
   { id: 'projects', label: 'Projects', island: 'Creation Archipelago', href: '#projects' },
   { id: 'skills', label: 'Skills', island: 'Training Grounds', href: '#skills' },
   { id: 'services', label: 'Services', island: 'The Shipyard', href: '#services' },
+  { id: 'process', label: 'Process', island: 'Navigation Room', href: '#process' },
   { id: 'contact', label: 'Contact', island: 'Sunset Harbour', href: '#contact' },
 ];
 
@@ -24,6 +25,7 @@ export function Navbar() {
   const needleRef = useRef<SVGGElement>(null);
   const segmentRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const prevActiveRef = useRef('home');
+  const prevScrolledRef = useRef(false);
 
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -40,7 +42,11 @@ export function Navbar() {
 
       const updateActiveFromScroll = () => {
         const y = window.scrollY;
-        setScrolled(y > 24);
+        const nextScrolled = y > 24;
+        if (nextScrolled !== prevScrolledRef.current) {
+          prevScrolledRef.current = nextScrolled;
+          setScrolled(nextScrolled);
+        }
 
         if (y < 120) {
           if (prevActiveRef.current !== 'home') {
@@ -54,7 +60,7 @@ export function Navbar() {
         let current = 'home';
         for (const island of islands) {
           const el = document.getElementById(island.id);
-          if (el && el.offsetTop <= triggerLine) {
+          if (el && el.getBoundingClientRect().top + y <= triggerLine) {
             current = island.id;
           }
         }
@@ -156,9 +162,7 @@ export function Navbar() {
           {/* Center/Right: Progressive Dotted Nautical Route Navigation (lg+) */}
           <nav aria-label="Primary navigation" className="hidden items-center lg:flex">
             {navLinks.map((link, index) => {
-              const isActive =
-                activeSection === link.id ||
-                (activeSection === 'process' && link.id === 'services');
+              const isActive = activeSection === link.id;
               return (
                 <div key={link.id} className="flex items-center">
                   <a

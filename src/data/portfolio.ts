@@ -91,7 +91,7 @@ export const identity = {
   coordinates: '33.6844° N, 73.0479° E',
   heroHeadline: 'Every great journey starts with an idea.',
   heroSubtext:
-    'I build thoughtful digital experiences, websites and applications that help businesses move forward.',
+    'I design and build fast websites, storefronts, and custom web apps for businesses that need real software, not templates.',
   availability: 'Currently accepting new projects.',
 };
 
@@ -190,7 +190,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'wisdom-oak-school',
     number: '01',
-    title: 'Wisdom Oak School — Website & Full-Stack LMS',
+    title: 'Wisdom Oak School: Website & LMS',
     category: 'Client Website & School Management Portal',
     badge: 'Client Production',
     description:
@@ -221,8 +221,8 @@ export const projects: ProjectItem[] = [
     category: 'E-commerce Storefront, Admin & AWS Deployment',
     badge: 'Internship Production',
     description:
-      'Architected and delivered a full-stack e-commerce platform during my Summer 2026 internship at bVoir Technologies—featuring subdocument product variants, a promotional coupon engine, NextAuth RBAC, and live AWS EC2 deployment.',
-    role: 'Web Development Intern — bVoir Technologies',
+      'Architected and delivered a full-stack e-commerce platform during my Summer 2026 internship at bVoir Technologies, featuring subdocument product variants, a promotional coupon engine, NextAuth RBAC, and live AWS EC2 deployment.',
+    role: 'Web Development Intern, bVoir Technologies',
     contribution: [
       'Designed extensible MongoDB/Mongoose schemas with custom subdocument product variants and promotional coupon logic',
       'Integrated NextAuth session lifecycle, Cloudinary media management, Recharts admin analytics, and protected admin routes',
@@ -246,7 +246,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'dukandar-ai',
     number: '03',
-    title: 'Dukandar AI — Voice-First WhatsApp Assistant',
+    title: 'Dukandar AI: Voice-First WhatsApp Assistant',
     category: 'Multilingual AI & Business Operations',
     badge: 'AI & Full-Stack',
     description:
@@ -272,7 +272,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'shadowsoc-3d-console',
     number: '04',
-    title: 'SHADOWSOC — Real-Time 3D Threat SOC',
+    title: 'SHADOWSOC: Real-Time 3D Threat SOC',
     category: 'Security Telemetry & 3D WebGL Console',
     badge: 'Final Year Project',
     description:
@@ -294,7 +294,7 @@ export const projects: ProjectItem[] = [
       'Playwright',
     ],
     mockupType: 'shadowsoc',
-    demoNote: 'Final Year Project — Real-time honeypot SOC platform',
+    demoNote: 'Final Year Project (real-time honeypot SOC)',
   },
   {
     id: 'smart-campus-platform',
@@ -328,7 +328,7 @@ export const additionalProjects: AdditionalProjectItem[] = [
   {
     id: 'inkboard-whiteboard',
     number: '06',
-    title: 'InkBoard — Collaborative Real-Time Whiteboard',
+    title: 'InkBoard: Real-Time Collaborative Whiteboard',
     category: 'Mobile & Cross-Platform',
     summary:
       'Cross-platform collaborative whiteboard built with Flutter and Firebase featuring real-time multi-user drawing, room collaboration, and live chat.',
@@ -355,7 +355,7 @@ export const additionalProjects: AdditionalProjectItem[] = [
   {
     id: 'taskforge-api',
     number: '08',
-    title: 'TaskForge — Cloud & DevOps Task REST API',
+    title: 'TaskForge: Cloud & DevOps Task API',
     category: 'Cloud & DevOps',
     summary:
       'Containerized Python & FastAPI task-management service structured for CI/CD, Terraform AWS Free Tier infrastructure, and automated pytest verification.',

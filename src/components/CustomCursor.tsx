@@ -9,6 +9,7 @@ export function CustomCursor() {
 
   const lastLabelRef = useRef<string | null>(null);
   const lastDarkRef = useRef(false);
+  const visibleRef = useRef(false);
 
   useEffect(() => {
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
@@ -29,7 +30,10 @@ export function CustomCursor() {
     let decayTimer: number | undefined;
 
     const onMove = (e: PointerEvent) => {
-      setVisible(true);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
       xTo(e.clientX);
       yTo(e.clientY);
 
@@ -69,7 +73,10 @@ export function CustomCursor() {
     };
 
     const onLeave = () => {
-      setVisible(false);
+      if (visibleRef.current) {
+        visibleRef.current = false;
+        setVisible(false);
+      }
       sxTo(1);
       syTo(1);
     };
