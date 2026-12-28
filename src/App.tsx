@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import './lib/gsap';
 import { ProjectItem } from './data/portfolio';
 import { CustomCursor } from './components/CustomCursor';
@@ -14,6 +14,7 @@ import { ParallaxSeaPassage } from './components/ParallaxSeaPassage';
 
 export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const closeProject = useCallback(() => setSelectedProject(null), []);
 
   return (
     <div className="relative min-h-screen bg-[#F4EFE1] text-[#151B26]">
@@ -26,7 +27,7 @@ export function App() {
 
         <ParallaxSeaPassage topColor="#EFE5CE" bottomColor="#0F1B2B" />
 
-        {/* 02: Archipelago of Creations (Pinned Projects Deck) */}
+        {/* 02: Archipelago of Creations (Sticky Projects Deck) */}
         <SelectedWorkDeck onSelectProject={setSelectedProject} />
 
         <ParallaxSeaPassage topColor="#0B1420" bottomColor="#153B50" />
@@ -50,7 +51,7 @@ export function App() {
 
       <ProjectDetailDrawer
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        onClose={closeProject}
       />
     </div>
   );

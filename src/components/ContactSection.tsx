@@ -32,6 +32,12 @@ export function ContactSection() {
     window.setTimeout(() => setCopied(false), 2400);
   };
 
+  // With no form endpoint configured, the visitor sends the finished message themselves
+  const inquirySubject = `${projectType} inquiry from ${name.trim()}`;
+  const inquiryBody = `Name: ${name.trim()}\nEmail: ${email.trim()}\nProject type: ${projectType}\n\n${message.trim()}`;
+  const whatsappInquiryHref = `${contactInfo.whatsappHref}?text=${encodeURIComponent(inquiryBody)}`;
+  const emailInquiryHref = `mailto:${contactInfo.email}?subject=${encodeURIComponent(inquirySubject)}&body=${encodeURIComponent(inquiryBody)}`;
+
   const handleCopyInquiry = () => {
     const formatted = `To: ${contactInfo.email}\nSubject: [${projectType}] Inquiry from ${name.trim() || 'Website Visitor'}\n\nName: ${name.trim()}\nEmail: ${email.trim()}\nProject Type: ${projectType}\n\n${message.trim()}`;
     navigator.clipboard?.writeText(formatted).catch(() => {});
@@ -74,14 +80,14 @@ export function ContactSection() {
           throw new Error('Submission request failed');
         }
         setStatus('sent');
-        setFeedback('Your harbour dispatch has been sent. Thank you for reaching out.');
+        setFeedback('Your message has been sent. Thank you for getting in touch.');
         setName('');
         setEmail('');
         setMessage('');
       } catch {
         setStatus('error');
         setFeedback(
-          'Could not submit through the configured endpoint. Please use the direct email or WhatsApp link.'
+          'Your message could not be sent. Please try again, or use the email or WhatsApp details on this page.'
         );
       }
       return;
@@ -89,7 +95,7 @@ export function ContactSection() {
 
     setStatus('fallback');
     setFeedback(
-      'Direct form submission is not configured yet (VITE_CONTACT_ENDPOINT). Copy your formatted inquiry and email address below, or message me directly on WhatsApp.'
+      'Your message is ready but has not been sent yet. Choose how to send it:'
     );
   };
 
@@ -207,7 +213,7 @@ export function ContactSection() {
             <div className="contact-channels-list mt-8 divide-y-2 divide-[#A96B3E]/25 border-y-2 border-[#A96B3E]/30">
               <div className="contact-channel-item flex items-center justify-between py-4">
                 <div>
-                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F4C152]">
+                  <div className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#F4C152]">
                     Email
                   </div>
                   <div className="mt-0.5 text-sm font-semibold text-[#F4EFE1]">
@@ -218,7 +224,7 @@ export function ContactSection() {
                   type="button"
                   onClick={handleCopyEmail}
                   data-cursor="COPY"
-                  className="inline-flex items-center gap-1.5 border-2 border-[#A96B3E]/50 bg-[#2A190D] px-3 py-1.5 font-pixel text-[10px] uppercase text-[#F4EFE1] transition-colors hover:border-[#F4C152] hover:text-[#F4C152]"
+                  className="inline-flex items-center gap-1.5 border-2 border-[#A96B3E]/50 bg-[#2A190D] px-3 py-1.5 font-pixel text-xs uppercase text-[#F4EFE1] transition-colors hover:border-[#F4C152] hover:text-[#F4C152]"
                 >
                   {copied ? (
                     <Check className="h-3.5 w-3.5" />
@@ -236,7 +242,7 @@ export function ContactSection() {
                 className="contact-channel-item group flex items-center justify-between py-4"
               >
                 <div>
-                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F4C152]">
+                  <div className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#F4C152]">
                     WhatsApp
                   </div>
                   <div className="mt-0.5 text-sm font-semibold text-[#F4EFE1] group-hover:text-[#F4C152]">
@@ -253,7 +259,7 @@ export function ContactSection() {
                 className="contact-channel-item group flex items-center justify-between py-4"
               >
                 <div>
-                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F4C152]">
+                  <div className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#F4C152]">
                     GitHub
                   </div>
                   <div className="mt-0.5 text-sm font-semibold text-[#F4EFE1] group-hover:text-[#F4C152]">
@@ -276,10 +282,10 @@ export function ContactSection() {
                       className="inline-block h-3 w-3 border border-[#151B26] bg-[#C94232]"
                     />
                     <span className="font-pixel text-xs uppercase text-[#151B26]">
-                      Harbour Office Dispatch
+                      Send me a message
                     </span>
                   </div>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#7C4A27]">
+                  <span className="hidden font-mono-tech text-xs uppercase sm:inline tracking-wider text-[#7C4A27]">
                     {identity.location}
                   </span>
                 </div>
@@ -289,34 +295,39 @@ export function ContactSection() {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#3D2312]"
+                        className="block font-mono-tech text-xs uppercase tracking-wider text-[#3D2312]"
                       >
                         Name
                       </label>
                       <input
                         id="contact-name"
+                        name="name"
+                        autoComplete="name"
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your name"
-                        className="mt-1.5 w-full border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] placeholder-[#7C6D55] focus:border-[#C94232] focus:outline-none"
+                        className="mt-1.5 w-full border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] placeholder-[#7C6D55] focus:border-[#C94232]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#3D2312]"
+                        className="block font-mono-tech text-xs uppercase tracking-wider text-[#3D2312]"
                       >
                         Email
                       </label>
                       <input
                         id="contact-email"
+                        name="email"
+                        autoComplete="email"
+                        spellCheck={false}
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="mt-1.5 w-full border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] placeholder-[#7C6D55] focus:border-[#C94232] focus:outline-none"
+                        className="mt-1.5 w-full border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] placeholder-[#7C6D55] focus:border-[#C94232]"
                       />
                     </div>
                   </div>
@@ -324,15 +335,17 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-type"
-                      className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#3D2312]"
+                      className="block font-mono-tech text-xs uppercase tracking-wider text-[#3D2312]"
                     >
                       Project Type
                     </label>
                     <select
                       id="contact-type"
+                      name="projectType"
+                      autoComplete="off"
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
-                      className="mt-1.5 w-full border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] focus:border-[#C94232] focus:outline-none"
+                      className="mt-1.5 w-full border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] focus:border-[#C94232]"
                     >
                       <option value="Business Website">Business Website</option>
                       <option value="E-commerce Development">
@@ -350,17 +363,19 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#3D2312]"
+                      className="block font-mono-tech text-xs uppercase tracking-wider text-[#3D2312]"
                     >
                       Message
                     </label>
                     <textarea
                       id="contact-message"
+                      name="message"
+                      autoComplete="off"
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Share your goals, timeline, or what you'd like to build..."
-                      className="mt-1.5 w-full resize-none border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] placeholder-[#7C6D55] focus:border-[#C94232] focus:outline-none"
+                      placeholder="Share your goals, timeline, or what you'd like to build…"
+                      className="mt-1.5 w-full resize-none border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] placeholder-[#7C6D55] focus:border-[#C94232]"
                     />
                   </div>
 
@@ -377,10 +392,25 @@ export function ContactSection() {
                     >
                       <p>{feedback}</p>
                       {status === 'fallback' && (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                        <a
+                          href={whatsappInquiryHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center border-2 border-[#151B26] bg-[#7C4A27] px-4 py-2 font-pixel text-xs uppercase text-[#F4EFE1] hover:bg-[#A93123]"
+                        >
+                          WhatsApp
+                        </a>
+                        <a
+                          href={emailInquiryHref}
+                          className="inline-flex items-center border-2 border-[#151B26] bg-[#7C4A27] px-4 py-2 font-pixel text-xs uppercase text-[#F4EFE1] hover:bg-[#A93123]"
+                        >
+                          Email
+                        </a>
                         <button
                           type="button"
                           onClick={handleCopyInquiry}
-                          className="mt-3 inline-flex items-center gap-1.5 border-2 border-[#151B26] bg-[#151B26] px-4 py-2 font-pixel text-[10px] uppercase text-[#F4EFE1] hover:bg-[#C94232]"
+                          className="inline-flex items-center gap-1.5 border-2 border-[#151B26] bg-[#151B26] px-4 py-2 font-pixel text-xs uppercase text-[#F4EFE1] hover:bg-[#C94232]"
                         >
                           {copiedInquiry ? (
                             <Check className="h-3 w-3" />
@@ -389,10 +419,11 @@ export function ContactSection() {
                           )}
                           <span>
                             {copiedInquiry
-                              ? 'Copied Inquiry & Email'
-                              : 'Copy Formatted Inquiry & Email'}
+                              ? 'Copied'
+                              : 'Copy message'}
                           </span>
                         </button>
+                        </div>
                       )}
                     </div>
                   )}
@@ -406,11 +437,11 @@ export function ContactSection() {
                       {status === 'submitting' ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" />
-                          <span>Dispatching...</span>
+                          <span>Sending…</span>
                         </>
                       ) : (
                         <>
-                          <span>Send Harbour Dispatch</span>
+                          <span>Send message</span>
                           <ArrowUpRight className="h-4 w-4" />
                         </>
                       )}
@@ -428,7 +459,7 @@ export function ContactSection() {
             <p className="font-pixel text-xs text-[#F4C152] sm:text-sm">
               {contactContent.signOff}
             </p>
-            <p className="mt-1 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#A5B4C7]">
+            <p className="mt-1 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#A5B4C7]">
               © {new Date().getFullYear()} {identity.name} · {identity.location}
             </p>
           </div>
@@ -439,9 +470,9 @@ export function ContactSection() {
               e.preventDefault();
               scrollToSection('#home', 0);
             }}
-            className="btn-pixel-parchment inline-flex items-center gap-2 px-4 py-2 font-pixel text-[10px] uppercase"
+            className="btn-pixel-parchment inline-flex items-center gap-2 px-4 py-2 font-pixel text-xs uppercase"
           >
-            <span>Return to Windmill Village</span>
+            <span>Back to top</span>
             <ArrowUp className="h-3.5 w-3.5" />
           </a>
         </div>

@@ -125,7 +125,7 @@ export function AboutSection() {
             </h2>
           </div>
 
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#465063]">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#465063]">
             {identity.location} · {identity.coordinates}
           </span>
         </div>
@@ -189,6 +189,8 @@ export function AboutSection() {
                     <img
                       src="/captain-portrait.jpg"
                       alt="Muhammad Saad Tariq"
+                      width={800}
+                      height={600}
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover object-center sepia-[0.16] contrast-[1.06] saturate-[0.92]"
@@ -201,7 +203,7 @@ export function AboutSection() {
                 </div>
 
                 {/* DEAD OR ALIVE Divider */}
-                <div className="mt-4 text-center font-pixel text-[11px] tracking-[0.28em] text-[#3D2312] sm:text-xs">
+                <div className="mt-4 text-center font-pixel text-xs tracking-[0.28em] text-[#3D2312] sm:text-xs">
                   DEAD OR ALIVE
                 </div>
 
@@ -209,22 +211,22 @@ export function AboutSection() {
                 <div className="mt-2 text-center font-pixel text-base leading-snug tracking-[0.08em] text-[#151B26] sm:text-lg">
                   {identity.name.toUpperCase()}
                 </div>
-                <div className="mt-1 text-center font-mono-tech text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7C4A27]">
+                <div className="mt-1 text-center font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-[#7C4A27]">
                   {identity.title.toUpperCase()}
                 </div>
 
                 {/* Berry Bounty Strip */}
                 <div className="mt-4 flex items-center justify-center gap-2 border-y-2 border-[#3D2312]/70 py-2.5 text-center">
-                  <span className="font-pixel text-lg text-[#C94232]">฿</span>
+                  <span className="font-pixel text-lg text-[#A93123]">฿</span>
                   <span className="font-pixel text-sm tracking-[0.1em] text-[#2A190D] sm:text-base">
                     OPEN FOR PROJECTS
                   </span>
                 </div>
 
                 {/* Poster Footer Strip */}
-                <div className="mt-3 flex items-center justify-between gap-2 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#5C361B]">
+                <div className="mt-3 flex items-center justify-between gap-2 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#5C361B]">
                   <span>{identity.location.toUpperCase()}</span>
-                  <span className="inline-flex items-center gap-1.5 border border-[#2E7D5B] bg-[#16362B] px-2 py-0.5 text-[9px] text-[#9BE2BE]">
+                  <span className="inline-flex items-center gap-1.5 border border-[#2E7D5B] bg-[#16362B] px-2 py-0.5 text-xs text-[#9BE2BE]">
                     <span className="h-1.5 w-1.5 bg-[#459E72]" />
                     <span>ACTIVE</span>
                   </span>
@@ -233,10 +235,10 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Right: Explorer's Journal, Captain's Dossier & Ship's Log */}
+          {/* Right: Explorer's Journal, Captain's Dossier */}
           <div ref={journalColRef} className="about-reveal space-y-7 will-change-transform lg:col-span-7">
             <div className="rpg-parchment-box p-6 sm:p-8">
-              <div className="font-pixel text-[11px] uppercase tracking-wider text-[#C94232]">
+              <div className="font-pixel text-xs uppercase tracking-wider text-[#A93123]">
                 Explorer&apos;s Journal
               </div>
 
@@ -253,7 +255,7 @@ export function AboutSection() {
                 <span className="font-pixel text-xs uppercase text-[#F4C152]">
                   Captain&apos;s Dossier
                 </span>
-                <span className="inline-flex items-center gap-2 border border-[#459E72] bg-[#16362B] px-2.5 py-0.5 font-mono-tech text-[10px] text-[#9BE2BE]">
+                <span className="inline-flex items-center gap-2 border border-[#459E72] bg-[#16362B] px-2.5 py-0.5 font-mono-tech text-xs text-[#9BE2BE]">
                   <span className="h-1.5 w-1.5 bg-[#459E72]" />
                   <span>{identity.availability}</span>
                 </span>
@@ -265,7 +267,7 @@ export function AboutSection() {
                     key={stat.label}
                     className="flex flex-col border-b border-[#F4EFE1]/12 pb-2.5 text-xs"
                   >
-                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#C8B899]">
+                    <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C8B899]">
                       {stat.label}
                     </span>
                     <span className="mt-1 font-medium text-[#F4EFE1]">
@@ -274,25 +276,6 @@ export function AboutSection() {
                   </div>
                 ))}
               </div>
-            </div>
-
-            <div>
-              <div className="mb-4 font-pixel text-xs uppercase tracking-wider text-[#3D2312]">
-                Ship&apos;s Log · Focus Areas
-              </div>
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {aboutContent.priorities.map((item, idx) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-3 border-2 border-[#3D2312]/20 bg-[#F6EEDB] px-4 py-2.5 text-sm font-medium text-[#151B26]"
-                  >
-                    <span className="font-pixel text-[10px] text-[#C94232]">
-                      0{idx + 1}
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>

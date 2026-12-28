@@ -19,7 +19,7 @@ export function WoodenSignboard({
         aria-hidden="true"
         className={`h-2 w-2 ${dark ? 'bg-[#F4C152]' : 'bg-[#F4EAD2]'}`}
       />
-      <span className="font-pixel text-[10px] uppercase tracking-wider sm:text-[11px]">
+      <span className="font-pixel text-xs uppercase tracking-wider sm:text-xs">
         {label}
       </span>
       <span

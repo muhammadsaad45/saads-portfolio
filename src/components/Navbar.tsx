@@ -128,8 +128,6 @@ export function Navbar() {
     scrollToSection(href);
   };
 
-  const currentIsland = islands.find((i) => i.id === activeSection) ?? islands[0];
-
   return (
     <>
       <header
@@ -143,20 +141,17 @@ export function Navbar() {
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-          {/* Left: Compass Home Emblem + Current Island Readout */}
+          {/* Left: Compass Home Emblem + Name */}
           <div className="flex items-center gap-3">
             <a
               href="#home"
-              aria-label="Return to Windmill Village Home"
+              aria-label={`${identity.name}, back to top`}
               onClick={(e) => handleNavClick(e, '#home')}
-              className="flex items-center gap-2 text-[#F4EFE1] transition-colors hover:text-[#F4C152]"
+              className="flex items-center gap-3 text-[#F4EFE1] transition-colors hover:text-[#F4C152]"
             >
               <PixelCompassRose className="h-6 w-6" needleRef={needleRef} />
+              <span className="text-sm font-bold whitespace-nowrap sm:text-base">{identity.name}</span>
             </a>
-
-            <span className="border border-[#A96B3E]/60 bg-[#3D2312] px-2.5 py-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#F4C152] sm:text-xs">
-              {currentIsland.islandName}
-            </span>
           </div>
 
           {/* Center/Right: Progressive Dotted Nautical Route Navigation (lg+) */}
@@ -187,7 +182,7 @@ export function Navbar() {
                   {index < navLinks.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="relative mx-1 inline-block h-[2px] w-4 overflow-hidden xl:w-5"
+                      className="relative mx-1 hidden h-[2px] w-5 overflow-hidden xl:inline-block"
                     >
                       <span className="absolute inset-0 border-t-2 border-dashed border-[#A96B3E]/40" />
                       <span
@@ -209,11 +204,11 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              aria-label={menuOpen ? 'Close navigation chart' : 'Open navigation chart'}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
-              className="relative z-50 inline-flex h-10 items-center gap-2.5 border-2 border-[#A96B3E] bg-[#3D2312] px-3 font-pixel text-[11px] uppercase text-[#F4EFE1]"
+              className="relative z-50 inline-flex h-10 items-center gap-2.5 border-2 border-[#A96B3E] bg-[#3D2312] px-3 font-pixel text-xs uppercase text-[#F4EFE1]"
             >
-              <span>{menuOpen ? 'Close' : 'Chart'}</span>
+              <span>{menuOpen ? 'Close' : 'Menu'}</span>
               <span className="relative flex h-3 w-4 flex-col justify-between">
                 <span
                   className={`block h-[2px] w-full bg-[#F4EFE1] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
@@ -233,12 +228,12 @@ export function Navbar() {
 
       {/* Mobile Full-Screen 16-Bit Grand Line Sea Chart Overlay */}
       <div
-        aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#0F1B2B] px-6 pt-24 pb-10 text-[#F4EFE1] transition-all duration-400 ease-[cubic-bezier(0.32,0.72,0,1)] lg:hidden ${
+        inert={!menuOpen}
+        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#0F1B2B] px-6 pt-24 pb-10 text-[#F4EFE1] transition-opacity duration-400 ease-[cubic-bezier(0.32,0.72,0,1)] lg:hidden ${
           menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        <div className="flex items-center justify-between border-b-2 border-[#F4EFE1]/15 pb-4 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#A5B4C7]">
+        <div className="flex items-center justify-between border-b-2 border-[#F4EFE1]/15 pb-4 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#A5B4C7]">
           <span>Grand Line Route</span>
           <span className="inline-flex items-center gap-2 text-[#F4EFE1]">
             <span className="h-2 w-2 bg-[#459E72]" />
@@ -266,7 +261,7 @@ export function Navbar() {
                   />
                   <div>
                     <div className="font-pixel text-base sm:text-lg">{island.sectionLabel}</div>
-                    <div className="font-mono-tech text-[11px] text-[#A5B4C7]">
+                    <div className="font-mono-tech text-xs text-[#A5B4C7]">
                       {island.islandName}
                     </div>
                   </div>

@@ -6,7 +6,7 @@ import { NavigationRoomScene } from './PixelScenes';
 
 export function ProcessSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const pinStageRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const cardsGridRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const navLandRef = useRef<SVGSVGElement>(null);
@@ -93,12 +93,12 @@ export function ProcessSection() {
         });
       });
 
-      // 2. Desktop (1024px+): Pinned Stacked-to-Spread & Sequential Highlight Deck
+      // 2. Desktop (1024px+): Sticky Stacked-to-Spread & Sequential Highlight Deck
       mm.add(VOYAGE_MEDIA.desktopMotion, () => {
-        const stage = pinStageRef.current;
+        const track = trackRef.current;
         const grid = cardsGridRef.current;
         const cards = cardRefs.current.filter((el): el is HTMLDivElement => Boolean(el));
-        if (!stage || !grid || cards.length < 4) return;
+        if (!track || !grid || cards.length < 4) return;
 
         const getStackedX = (card: HTMLElement, idx: number) => {
           const gridCenterX = grid.clientWidth / 2;
@@ -121,13 +121,10 @@ export function ProcessSection() {
 
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: stage,
+            trigger: track,
             start: 'top top',
-            end: '+=220%',
-            pin: true,
-            pinSpacing: true,
+            end: 'bottom bottom',
             scrub: 0.6,
-            anticipatePin: 1,
             refreshPriority: REFRESH_PRIORITY.PROCESS,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
@@ -261,9 +258,9 @@ export function ProcessSection() {
         shipRef={navShipRef}
       />
 
+      <div ref={trackRef} className="lg:motion-safe:h-[260vh]">
       <div
-        ref={pinStageRef}
-        className="mx-auto max-w-7xl px-6 pt-12 sm:px-10 sm:pt-16 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-20"
+        className="mx-auto max-w-7xl px-6 pt-12 sm:px-10 sm:pt-16 lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-20"
       >
         {/* Navigation Room Header */}
         <div className="process-header-reveal flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-end">
@@ -293,13 +290,13 @@ export function ProcessSection() {
                   <div className="font-pixel text-xs uppercase text-[#3D2312]">
                     Grand Line Chart
                   </div>
-                  <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#7C4A27]">
-                    Scroll to deal &amp; chart each stage
+                  <div className="font-mono-tech text-xs uppercase tracking-wider text-[#7C4A27]">
+                    Scroll to follow each stage
                   </div>
                 </div>
               </div>
 
-              <div className="font-pixel text-xs text-[#C94232]">
+              <div className="font-pixel text-xs text-[#A93123]">
                 Stage 0{activeStage + 1} / 04
               </div>
             </div>
@@ -327,12 +324,12 @@ export function ProcessSection() {
                       <div className="flex items-center justify-between">
                         <span
                           className={`font-pixel text-xs ${
-                            isActive ? 'text-[#C94232]' : 'text-[#7C4A27]'
+                            isActive ? 'text-[#A93123]' : 'text-[#7C4A27]'
                           }`}
                         >
                           {step.number}
                         </span>
-                        <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#7C4A27]">
+                        <span className="font-mono-tech text-xs uppercase tracking-wider text-[#7C4A27]">
                           {step.waypoint}
                         </span>
                       </div>
@@ -345,7 +342,7 @@ export function ProcessSection() {
                       </p>
                     </div>
 
-                    <p className="mt-5 border-t border-[#3D2312]/15 pt-3 font-mono-tech text-[11px] leading-relaxed text-[#5C361B]">
+                    <p className="mt-5 border-t border-[#3D2312]/15 pt-3 font-mono-tech text-xs leading-relaxed text-[#5C361B]">
                       {step.detail}
                     </p>
                   </div>
@@ -354,6 +351,7 @@ export function ProcessSection() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

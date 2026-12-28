@@ -38,26 +38,6 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
       mm.add(VOYAGE_MEDIA.anyMotion, () => {
         if (!heroRef.current) return;
 
-        // Weighted Cuberto-inspired entrance choreography
-        const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-        tl.from('.hero-line-inner', {
-          yPercent: 108,
-          opacity: 0,
-          duration: 0.9,
-          stagger: 0.08,
-          clearProps: 'transform,opacity',
-        }).from(
-          '.hero-fade',
-          {
-            y: 18,
-            opacity: 0,
-            duration: 0.68,
-            stagger: 0.07,
-            clearProps: 'transform,opacity',
-          },
-          '-=0.58'
-        );
-
         // Scroll departure: harbour islands part outward while headline sinks behind the sea
         const scrollTl = gsap.timeline({
           defaults: { ease: 'none' },
@@ -175,11 +155,9 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
 
       {/* Top Identity Strip (z-30) */}
       <div className="relative z-30 mx-auto w-full max-w-7xl px-6 sm:px-10">
-        <div className="hero-fade flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#151B26]/15 pb-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#151B26]/15 pb-3.5">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#151B26]/85 sm:text-[13px]">
-            <span className="font-semibold text-[#151B26]">{identity.name}</span>
-            <span className="hidden text-[#151B26]/40 sm:inline">/</span>
-            <span>{identity.title}</span>
+            <span className="font-semibold text-[#151B26]">{identity.title}</span>
             <span className="hidden text-[#151B26]/40 sm:inline">/</span>
             <span>{identity.location}</span>
           </div>
@@ -201,29 +179,20 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
           ref={headlineLayerRef}
           className="pointer-events-none relative z-10 mx-auto mt-5 w-full max-w-4xl px-6 text-center will-change-transform sm:mt-6 lg:mt-7"
         >
-          <div className="hero-fade inline-block">
+          <div className="inline-block">
             <WoodenSignboard label="East Blue · Windmill Village" />
           </div>
 
-          <h1 className="mt-3.5 text-[clamp(2.2rem,5.2vw,4.55rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#151B26] drop-shadow-[2px_2px_0_rgba(244,239,225,0.88)]">
-            <span className="block overflow-hidden pb-[0.18em] -mb-[0.12em]">
-              <span className="hero-line-inner block">Every great journey</span>
-            </span>
-            <span className="block overflow-hidden pb-[0.18em] -mb-[0.12em]">
-              <span className="hero-line-inner block">
-                starts with{' '}
-                <span className="font-pixel text-[0.83em] font-normal text-[#C94232]">
-                  an idea.
-                </span>
-              </span>
-            </span>
+          <h1 className="mt-3.5 text-[clamp(2rem,4.4vw,3.75rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-balance text-[#151B26] drop-shadow-[2px_2px_0_rgba(244,239,225,0.88)]">
+            I build websites, online stores and web apps{' '}
+            <span className="text-[#A93123]">for businesses.</span>
           </h1>
 
-          <p className="hero-fade mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-[#1B2C3E] sm:text-base">
+          <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-[#1B2C3E] sm:text-base">
             {identity.heroSubtext}
           </p>
 
-          <div className="hero-fade pointer-events-auto mt-5 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+          <div className="pointer-events-auto mt-5 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
             <MagneticButton>
               <a
                 href="#projects"
@@ -235,9 +204,9 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
                 <span className="pixel-label-roll">
                   <span
                     className="pixel-label-roll-inner"
-                    data-text="Set Sail · Explore Work"
+                    data-text="View my work"
                   >
-                    Set Sail · Explore Work
+                    View my work
                   </span>
                 </span>
               </a>
@@ -249,13 +218,13 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
               onClick={(e) => handleCtaClick(e, '#contact')}
               className="btn-pixel-parchment group inline-flex items-center gap-2.5 px-5 py-3 font-pixel text-xs uppercase tracking-wider"
             >
-              <Mail className="h-4 w-4 text-[#C94232]" />
+              <Mail className="h-4 w-4 text-[#A93123]" />
               <span className="pixel-label-roll">
                 <span
                   className="pixel-label-roll-inner"
-                  data-text="Send a Message"
+                  data-text="Send message"
                 >
-                  Send a Message
+                  Send message
                 </span>
               </span>
             </a>

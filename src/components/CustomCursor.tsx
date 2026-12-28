@@ -100,7 +100,7 @@ export function CustomCursor() {
       }`}
     >
       {label ? (
-        <div className="border-2 border-[#151B26] bg-[#E6A835] px-2.5 py-0.5 font-pixel text-[10px] uppercase tracking-wider text-[#151B26]">
+        <div className="border-2 border-[#151B26] bg-[#E6A835] px-2.5 py-0.5 font-pixel text-xs uppercase tracking-wider text-[#151B26]">
           {label}
         </div>
       ) : (

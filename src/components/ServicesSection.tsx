@@ -261,11 +261,11 @@ export function ServicesSection() {
               e.preventDefault();
               scrollToSection('#contact');
             }}
-            className="btn-pixel-parchment group inline-flex items-center gap-2 px-4 py-2 font-pixel text-[11px] uppercase"
+            className="btn-pixel-parchment group inline-flex items-center gap-2 px-4 py-2 font-pixel text-xs uppercase"
           >
             <span className="pixel-label-roll">
-              <span className="pixel-label-roll-inner" data-label="Commission a Build">
-                Commission a Build
+              <span className="pixel-label-roll-inner" data-text="Start a project">
+                Start a project
               </span>
             </span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -281,7 +281,7 @@ export function ServicesSection() {
                 <span className="font-pixel text-xs uppercase text-[#F4C152]">
                   Shipyard Workstation
                 </span>
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#E8D8B2]">
+                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#E8D8B2]">
                   Berth {activeService.number}
                 </span>
               </div>
@@ -292,10 +292,10 @@ export function ServicesSection() {
                 </div>
 
                 <div className="mt-4">
-                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#F4C152]">
+                  <div className="font-mono-tech text-xs uppercase tracking-wider text-[#F4C152]">
                     {activeService.stationTitle}
                   </div>
-                  <h3 className="mt-1 font-pixel text-lg text-[#F4EFE1]">
+                  <h3 className="mt-1 text-xl font-bold text-[#F4EFE1]">
                     {activeService.title}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#E8D8B2]">
@@ -325,17 +325,17 @@ export function ServicesSection() {
                       <span
                         className={`font-pixel text-xs transition-colors ${
                           isOpen
-                            ? 'text-[#C94232]'
+                            ? 'text-[#A93123]'
                             : 'text-[#7C4A27] group-hover:text-[#151B26]'
                         }`}
                       >
                         {service.number}
                       </span>
                       <div>
-                        <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#7C4A27]">
+                        <div className="font-mono-tech text-xs uppercase tracking-wider text-[#7C4A27]">
                           {service.stationTitle}
                         </div>
-                        <h3 className="mt-1 font-pixel text-lg tracking-tight text-[#151B26] transition-colors group-hover:text-[#C94232] sm:text-xl">
+                        <h3 className="mt-1 text-xl font-bold tracking-tight text-[#151B26] transition-colors group-hover:text-[#A93123] sm:text-2xl">
                           {service.title}
                         </h3>
                         <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#465063] sm:text-base">
@@ -347,7 +347,7 @@ export function ServicesSection() {
                     <span
                       className={`mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center border-2 transition-colors ${
                         isOpen
-                          ? 'border-[#151B26] bg-[#C94232] text-[#F4EFE1]'
+                          ? 'border-[#151B26] bg-[#B23627] text-[#F4EFE1]'
                           : 'border-[#3D2312]/35 bg-[#F6EEDB] text-[#151B26] group-hover:border-[#151B26]'
                       }`}
                     >
@@ -363,7 +363,7 @@ export function ServicesSection() {
                     ref={(el) => {
                       drawerRefs.current[idx] = el;
                     }}
-                    aria-hidden={!isOpen}
+                    inert={!isOpen}
                     className="overflow-hidden"
                     style={{
                       height: idx === 0 ? 'auto' : 0,
@@ -378,8 +378,8 @@ export function ServicesSection() {
 
                       <div className="rpg-parchment-box grid grid-cols-1 gap-5 p-4 sm:grid-cols-12 sm:p-5">
                         <div className="sm:col-span-7">
-                          <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#7C4A27]">
-                            Shipyard Deliverables
+                          <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#7C4A27]">
+                            What you get
                           </div>
                           <ul className="mt-2.5 space-y-2">
                             {service.deliverables.map((item) => (
@@ -395,7 +395,7 @@ export function ServicesSection() {
                         </div>
 
                         <div className="border-t-2 border-[#3D2312]/15 pt-4 sm:col-span-5 sm:border-l-2 sm:border-t-0 sm:pl-5 sm:pt-0">
-                          <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#7C4A27]">
+                          <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#7C4A27]">
                             Best Fit For
                           </div>
                           <p className="mt-2 text-sm leading-relaxed text-[#465063]">

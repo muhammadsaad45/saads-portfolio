@@ -89,9 +89,9 @@ export const identity = {
   title: 'Freelance Web Developer',
   location: 'Islamabad, Pakistan',
   coordinates: '33.6844° N, 73.0479° E',
-  heroHeadline: 'Every great journey starts with an idea.',
+  heroHeadline: 'I build websites, online stores and web apps for businesses.',
   heroSubtext:
-    'I design and build fast websites, storefronts, and custom web apps for businesses that need real software, not templates.',
+    'Custom-built, not templates. My work includes a school website and portal, an online store, and a WhatsApp assistant for shopkeepers.',
   availability: 'Currently accepting new projects.',
 };
 
@@ -118,7 +118,7 @@ export const islands: IslandDestination[] = [
     islandName: 'Creation Archipelago',
     sectionLabel: 'Projects',
     href: '#projects',
-    summary: 'Flagship builds & engineering outposts',
+    summary: 'Selected projects',
   },
   {
     id: 'skills',
@@ -167,7 +167,7 @@ export const aboutContent = {
   headline: 'Meet the person behind the ship.',
   paragraphs: [
     "I'm Muhammad Saad Tariq, a Computer Science student at COMSATS University Islamabad (Expected 2027) and a freelance full-stack web developer based in Islamabad, Pakistan.",
-    'During my Web Development Internship at bVoir Technologies, I architected and shipped a Next.js 15 and MongoDB e-commerce platform to AWS EC2 with Nginx and PM2. Beyond internship work, I have built real client software for Wisdom Oak School, voice-first AI workflows in Dukandar AI, and real-time security and campus web platforms.',
+    'During my Web Development Internship at bVoir Technologies, I built a full online store and put it live on AWS. I have also built a website and management portal for Wisdom Oak School, a voice assistant for shopkeepers, and a live security dashboard for my final year project.',
   ],
   characterStats: [
     { label: 'Captain', value: 'Muhammad Saad Tariq' },
@@ -176,25 +176,17 @@ export const aboutContent = {
     { label: 'Field Duty', value: 'Web Dev Intern · bVoir Technologies' },
     { label: 'Home Port', value: 'Islamabad, Pakistan' },
   ],
-  priorities: [
-    'Good design',
-    'Clean implementation',
-    'Performance',
-    'Usability',
-    'Maintainability',
-    'Solving actual business problems',
-  ],
 };
 
 export const projects: ProjectItem[] = [
   {
     id: 'wisdom-oak-school',
     number: '01',
-    title: 'Wisdom Oak School: Website & LMS',
-    category: 'Client Website & School Management Portal',
+    title: 'Wisdom Oak School: Website & Portal',
+    category: 'School Website & Management Portal',
     badge: 'Client Production',
     description:
-      'Shipped a multi-page Next.js school website from Figma design tokens alongside a full-stack React, Node.js, and SQLite LMS managing 55+ students across 4 classes with 3-role RBAC and bilingual English/Urdu printable documents.',
+      'A public website and a management portal for Wisdom Oak School. The portal covers 55+ students in 4 classes, gives admins, teachers and parents their own logins, and prints admission slips and fee forms in English and Urdu.',
     role: 'Full-Stack Developer & Designer (Client Delivery)',
     contribution: [
       'Built the public Next.js 16 & Tailwind CSS website with scroll-reveal animations and headless Playwright visual QA',
@@ -217,11 +209,11 @@ export const projects: ProjectItem[] = [
   {
     id: 'bvoir-ecommerce-platform',
     number: '02',
-    title: 'bVoir Full-Stack E-commerce Platform',
-    category: 'E-commerce Storefront, Admin & AWS Deployment',
+    title: 'bVoir Online Store',
+    category: 'Online Store & Admin Area',
     badge: 'Internship Production',
     description:
-      'Architected and delivered a full-stack e-commerce platform during my Summer 2026 internship at bVoir Technologies, featuring subdocument product variants, a promotional coupon engine, NextAuth RBAC, and live AWS EC2 deployment.',
+      'An online store I built during my Summer 2026 internship at bVoir Technologies. Shoppers can pick product options and use discount codes, while staff run the store from a private admin area. Deployed on AWS.',
     role: 'Web Development Intern, bVoir Technologies',
     contribution: [
       'Designed extensible MongoDB/Mongoose schemas with custom subdocument product variants and promotional coupon logic',
@@ -246,11 +238,11 @@ export const projects: ProjectItem[] = [
   {
     id: 'dukandar-ai',
     number: '03',
-    title: 'Dukandar AI: Voice-First WhatsApp Assistant',
-    category: 'Multilingual AI & Business Operations',
+    title: 'Dukandar AI: WhatsApp Assistant for Shops',
+    category: 'AI Assistant for Small Businesses',
     badge: 'AI & Full-Stack',
     description:
-      'End-to-end Next.js, TypeScript, and SQLite business assistant connecting Meta WhatsApp Cloud API webhooks with Google Gemini 2.5 Flash Multimodal and TTS APIs across Urdu, Punjabi, Pashto, Sindhi, Saraiki, Balochi, and English.',
+      'Shopkeepers send a WhatsApp voice note and the assistant records sales, stock, expenses and customer credit, then replies out loud. It works in Urdu, Punjabi, Pashto, Sindhi, Saraiki, Balochi and English.',
     role: 'Full-Stack & AI Systems Developer',
     contribution: [
       'Built Meta WhatsApp Cloud API webhook verification, audio download, and spoken MP3 voice-note replies via Gemini TTS & lamejs',
@@ -266,17 +258,17 @@ export const projects: ProjectItem[] = [
       'SQLite',
     ],
     mockupType: 'dukandar',
-    demoNote: 'Public GitHub repository available',
+    demoNote: 'Code hosted on GitHub by alina-279',
     repoUrl: 'https://github.com/alina-279/Dukandar-AI',
   },
   {
     id: 'shadowsoc-3d-console',
     number: '04',
-    title: 'SHADOWSOC: Real-Time 3D Threat SOC',
-    category: 'Security Telemetry & 3D WebGL Console',
+    title: 'SHADOWSOC: Live Security Dashboard',
+    category: 'Cybersecurity Dashboard',
     badge: 'Final Year Project',
     description:
-      'Real-time security operations web console streaming live Cowrie, Dionaea, and Conpot honeypot telemetry via Python asyncio, FastAPI, and Server-Sent Events (SSE) into a Three.js 3D topology interface with LightGBM classification.',
+      'My final year project. Decoy servers attract attackers, and the dashboard shows each attack on a 3D map as it happens, using machine learning to classify the attacker.',
     role: 'Lead Full-Stack & Security Console Engineer (FYP)',
     contribution: [
       'Engineered an asyncio + FastAPI + SSE telemetry pipeline streaming live honeypot events to a Three.js WebGL topology console (with 2D fallback)',
@@ -294,16 +286,16 @@ export const projects: ProjectItem[] = [
       'Playwright',
     ],
     mockupType: 'shadowsoc',
-    demoNote: 'Final Year Project (real-time honeypot SOC)',
+    demoNote: 'University final year project',
   },
   {
     id: 'smart-campus-platform',
     number: '05',
-    title: 'Smart Campus Service Request Platform',
-    category: 'MEAN Stack Role-Based Web Application',
+    title: 'Smart Campus Help Desk',
+    category: 'Campus Service Requests',
     badge: 'Full-Stack Web App',
     description:
-      'Standalone Angular 19 single-page application paired with a hardened Node.js, Express.js, and MongoDB REST API for managing campus service tickets across role-scoped Student and Admin dashboards.',
+      'A help desk for campus problems, from a broken projector to a lost ID card. Students send a request and follow its progress, and admins manage every request from their own dashboard.',
     role: 'Full-Stack Developer (Angular & Express API)',
     contribution: [
       'Built standalone Angular 19 routes with auth guards, HTTP token interceptors, and dedicated Student & Admin ticket dashboards',
@@ -320,7 +312,7 @@ export const projects: ProjectItem[] = [
       'Helmet',
     ],
     mockupType: 'smart-campus',
-    demoNote: 'Hardened MEAN-stack university service workflow app',
+    demoNote: 'Student and admin dashboards',
   },
 ];
 
@@ -328,13 +320,13 @@ export const additionalProjects: AdditionalProjectItem[] = [
   {
     id: 'inkboard-whiteboard',
     number: '06',
-    title: 'InkBoard: Real-Time Collaborative Whiteboard',
+    title: 'InkBoard: Shared Whiteboard App',
     category: 'Mobile & Cross-Platform',
     summary:
-      'Cross-platform collaborative whiteboard built with Flutter and Firebase featuring real-time multi-user drawing, room collaboration, and live chat.',
+      'A mobile whiteboard where several people can draw together in the same room and chat as they work.',
     highlights: [
-      'Real-time stroke synchronization & room state via Cloud Firestore',
-      'Firebase Authentication & integrated room chat',
+      'Drawings appear for everyone in the room as they happen',
+      'User accounts and built-in room chat',
     ],
     stack: ['Flutter', 'Dart', 'Firebase Auth', 'Cloud Firestore'],
     repoUrl: 'https://github.com/muhammadsaad45/InkBoard-Collaborative-Whiteboard',
@@ -342,26 +334,26 @@ export const additionalProjects: AdditionalProjectItem[] = [
   {
     id: 'lead-finder-auditor',
     number: '07',
-    title: 'Business Lead-Finder & Async Website Auditor',
+    title: 'Business Lead Finder & Website Checker',
     category: 'Python Automation',
     summary:
-      'Fast Python 3.11 CLI tool that discovers local businesses via Google Places API or OpenStreetMap, audits websites asynchronously, and outputs sales-ranked CSV reports.',
+      'A Python tool that finds local businesses, checks their websites for problems, and ranks the best sales leads in a spreadsheet.',
     highlights: [
-      'Detects missing HTTPS, broken domains, missing mobile viewports & CTA gaps',
-      'Normalizes local phone numbers into +92 wa.me WhatsApp links with 0–100 lead scores',
+      'Spots insecure, broken and non-mobile-friendly websites',
+      'Adds a WhatsApp link and a 0–100 score for each lead',
     ],
     stack: ['Python 3.11', 'Asyncio', 'Google Places API', 'OpenStreetMap'],
   },
   {
     id: 'taskforge-api',
     number: '08',
-    title: 'TaskForge: Cloud & DevOps Task API',
+    title: 'TaskForge: Task Management API',
     category: 'Cloud & DevOps',
     summary:
-      'Containerized Python & FastAPI task-management service structured for CI/CD, Terraform AWS Free Tier infrastructure, and automated pytest verification.',
+      'The backend for a task manager, built to practise automated testing and cloud deployment setup.',
     highlights: [
-      'Modular FastAPI architecture with GET /health and OpenAPI Swagger docs',
-      'Designed for Docker Compose, GitHub Actions OIDC, and Terraform EC2 + Caddy',
+      'Documented API with automated tests',
+      'Designed for deployment to AWS with Docker and Terraform',
     ],
     stack: ['Python', 'FastAPI', 'Docker', 'PostgreSQL', 'Terraform', 'pytest'],
   },
@@ -376,42 +368,27 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'Next.js 15',
         slotCode: 'FE-01',
-        usageNote: 'App Router storefronts, school portals, API webhooks, and SSR/SSG production builds.',
+        usageNote: 'Used for the Wisdom Oak website, the bVoir store and Dukandar AI.',
       },
       {
         name: 'React',
         slotCode: 'FE-02',
-        usageNote: 'Interactive dashboards, LMS views, and component-driven interfaces.',
+        usageNote: 'Used for dashboards, the Wisdom Oak portal and this website.',
       },
       {
         name: 'Angular 19',
         slotCode: 'FE-03',
-        usageNote: 'Standalone SPAs with route guards, HTTP interceptors, and role-scoped portals.',
+        usageNote: 'Used for the student and admin dashboards in Smart Campus.',
       },
       {
         name: 'TypeScript',
         slotCode: 'FE-04',
-        usageNote: 'End-to-end type safety across React/Next.js frontends and Node/Express backends.',
-      },
-      {
-        name: 'JavaScript',
-        slotCode: 'FE-05',
-        usageNote: 'ES6+ async workflows, browser audio/DOM APIs, and form validation.',
+        usageNote: 'Catches mistakes early, in both the pages you see and the server behind them.',
       },
       {
         name: 'Tailwind CSS',
-        slotCode: 'FE-06',
-        usageNote: 'Token-driven design systems, responsive grids, and printable document layouts.',
-      },
-      {
-        name: 'Three.js / WebGL',
-        slotCode: 'FE-07',
-        usageNote: 'Real-time 3D network & honeypot topology visualization in SHADOWSOC.',
-      },
-      {
-        name: 'HTML5 & CSS3',
-        slotCode: 'FE-08',
-        usageNote: 'Semantic landmarks, accessible forms, print styles, and crisp pixel animations.',
+        slotCode: 'FE-05',
+        usageNote: 'Consistent styling, layouts for every screen size, and printable forms.',
       },
     ],
   },
@@ -423,32 +400,22 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'Node.js & Express',
         slotCode: 'BE-01',
-        usageNote: 'Hardened REST APIs with express-validator, Helmet, rate limiting, and RBAC.',
+        usageNote: 'The server side of the Wisdom Oak portal and Smart Campus.',
       },
       {
         name: 'FastAPI (Python)',
         slotCode: 'BE-02',
-        usageNote: 'Async Python backends, SSE telemetry streams, and ML inference endpoints.',
+        usageNote: 'Runs the live data feed in SHADOWSOC and the TaskForge API.',
       },
       {
         name: 'MongoDB & Mongoose',
         slotCode: 'BE-03',
-        usageNote: 'Subdocument product variants, ticket state machines, and relational references.',
+        usageNote: 'Stores products for the bVoir store and requests for Smart Campus.',
       },
       {
         name: 'PostgreSQL & SQLite',
         slotCode: 'BE-04',
-        usageNote: 'Normalized transactional stores for Wisdom Oak LMS, Dukandar AI, and TaskForge.',
-      },
-      {
-        name: 'REST APIs & SSE',
-        slotCode: 'BE-05',
-        usageNote: 'Predictable CRUD contracts, Meta WhatsApp webhooks, and live Server-Sent Events.',
-      },
-      {
-        name: 'NextAuth & JWT RBAC',
-        slotCode: 'BE-06',
-        usageNote: 'Session lifecycles, PBKDF2/bcrypt hashing, and multi-role protected routes.',
+        usageNote: 'Stores records for the Wisdom Oak portal, Dukandar AI, and TaskForge.',
       },
     ],
   },
@@ -460,32 +427,22 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'AWS EC2 & Linux',
         slotCode: 'CT-01',
-        usageNote: 'Ubuntu server setup, Nginx reverse proxy, PM2 process daemonization, and SSD swap.',
+        usageNote: 'Server setup and hosting for the bVoir store.',
       },
       {
         name: 'Docker',
         slotCode: 'CT-02',
-        usageNote: 'Containerized APIs and reproducible local/cloud service environments.',
-      },
-      {
-        name: 'Git & GitHub',
-        slotCode: 'CT-03',
-        usageNote: 'Feature branching, pull requests, and clean repository workflows.',
-      },
-      {
-        name: 'Playwright & pytest',
-        slotCode: 'CT-04',
-        usageNote: 'Automated E2E browser testing, visual QA audits, and Python API test suites.',
+        usageNote: 'Keeps an app running the same way on every machine.',
       },
       {
         name: 'Flutter & Firebase',
-        slotCode: 'CT-05',
-        usageNote: 'Cross-platform mobile UI with Firebase Auth and Cloud Firestore sync (InkBoard).',
+        slotCode: 'CT-03',
+        usageNote: 'The mobile app, accounts and live drawing in InkBoard.',
       },
       {
         name: 'Google Gemini API',
-        slotCode: 'CT-06',
-        usageNote: 'Multimodal voice understanding, function calling, and TTS audio generation.',
+        slotCode: 'CT-04',
+        usageNote: 'Understands and answers voice notes in Dukandar AI.',
       },
     ],
   },
@@ -501,8 +458,8 @@ export const services: ServiceItem[] = [
       'Professional websites that help businesses establish credibility and attract customers.',
     deliverables: [
       'Custom responsive design tailored to your brand',
-      'Clear service pages, inquiry flows, and SEO fundamentals',
-      'Fast loading performance and Playwright-verified QA',
+      'Clear service pages, contact forms, and search engine basics',
+      'Fast-loading pages, tested before launch',
     ],
     idealFor: 'Schools, local businesses, studios, consultants, and growing teams',
   },
@@ -512,11 +469,11 @@ export const services: ServiceItem[] = [
     station: 'merchant',
     stationTitle: 'Berth 02 · Merchant Galleon Rig',
     summary:
-      'Online stores with product catalogues, shopping carts, checkout functionality and administrative systems.',
+      'Online stores with a product catalogue, cart, checkout, and an admin area to run it all.',
     deliverables: [
-      'Customer storefront with variants, coupons, search, and cart',
+      'Storefront with product options, discount codes, search, and cart',
       'Admin dashboard for products, stock, and order tracking',
-      'NextAuth/JWT security, MongoDB integration, and cloud deployment',
+      'Secure customer accounts and hosting setup',
     ],
     idealFor: 'Retail brands and businesses selling physical or digital products',
   },
@@ -528,9 +485,9 @@ export const services: ServiceItem[] = [
     summary:
       'Custom-built applications, booking systems, dashboards and business management tools.',
     deliverables: [
-      'Multi-role RBAC portals (Admin, Staff, Customer/Parent views)',
+      'Separate logins for admins, staff, and customers or parents',
       'Interactive dashboards, printable slips/invoices, and workflow tools',
-      'Structured REST APIs, AI/WhatsApp integrations, and database modeling',
+      'Connections to WhatsApp, AI tools, and other systems you use',
     ],
     idealFor: 'Institutions and operations teams needing tailored management software',
   },
@@ -540,11 +497,11 @@ export const services: ServiceItem[] = [
     station: 'repair',
     stationTitle: 'Berth 04 · Careening & Refit Dock',
     summary:
-      'Modernization, responsive improvements, performance optimization and new functionality.',
+      'A faster, more modern version of the website you already have, with new features where you need them.',
     deliverables: [
-      'Mobile responsiveness and layout polish',
-      'Speed, asset, and Core Web Vitals optimization',
-      'API integrations, Nginx/PM2 deployment fixes, and UI modernization',
+      'A layout that works properly on phones',
+      'Faster loading pages',
+      'New features, hosting fixes, and a fresh look',
     ],
     idealFor: 'Existing websites that feel outdated, slow, or incomplete',
   },
@@ -555,30 +512,30 @@ export const processSteps: ProcessStep[] = [
     number: '01',
     title: 'Discover',
     waypoint: 'Port of Inquiry',
-    description: "Understand the client's business, requirements, goals and audience.",
-    detail: 'Clarifying what success looks like before writing a single line of code.',
+    description: 'We talk through your business, goals and audience.',
+    detail: 'We agree what success looks like before any code is written.',
   },
   {
     number: '02',
     title: 'Plan',
     waypoint: 'Charting Table',
-    description: 'Define the scope, functionality, structure and design direction.',
-    detail: 'Establishing clear milestones, information architecture, and technical stack.',
+    description: 'I set out the pages, features and design direction.',
+    detail: 'You get clear milestones to follow.',
   },
   {
     number: '03',
     title: 'Build',
     waypoint: 'Open Sea Craft',
     description:
-      'Develop the website or application with attention to design, functionality and quality.',
-    detail: 'Iterative frontend and backend implementation tested across real viewports.',
+      'I design and develop your website or app.',
+    detail: 'Built in stages and tested on phones and desktops.',
   },
   {
     number: '04',
     title: 'Launch',
     waypoint: 'Harbour Arrival',
-    description: 'Test, deploy and hand over the finished product.',
-    detail: 'Final QA checks, SEO metadata, production deployment, and clean documentation.',
+    description: 'I test it, put it live and hand it over.',
+    detail: 'Includes final checks and documentation.',
   },
 ];
 

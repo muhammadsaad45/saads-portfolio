@@ -12,6 +12,7 @@ interface ProjectDetailDrawerProps {
 export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerProps) {
   const backdropRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!project) return;
@@ -19,8 +20,29 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    // Move focus into the dialog, keep it there, and hand it back on close
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeRef.current?.focus({ preventScroll: true });
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !panelRef.current) return;
+
+      const items = panelRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const inside = panelRef.current.contains(document.activeElement);
+      if (e.shiftKey && (!inside || document.activeElement === first)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
 
@@ -51,6 +73,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      opener?.focus({ preventScroll: true });
     };
   }, [project, onClose]);
 
@@ -69,7 +92,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
     >
       <div
         ref={panelRef}
-        className="relative h-full w-full max-w-2xl overflow-y-auto border-l-2 border-[#F4EFE1]/20 bg-[#0F1B2B] p-6 text-[#F4EFE1] shadow-2xl sm:p-10"
+        className="relative h-full w-full max-w-2xl overflow-y-auto overscroll-contain border-l-2 border-[#F4EFE1]/20 bg-[#0F1B2B] p-6 text-[#F4EFE1] shadow-2xl sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b-2 border-[#F4EFE1]/15 pb-5">
@@ -77,12 +100,13 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
             <span className="text-[#E6A835]">
               {project.number} / {totalCountLabel}
             </span>
-            <span className="border border-[#F4EFE1]/20 px-2.5 py-0.5 font-mono-tech text-[10px] text-[#A5B4C7]">
+            <span className="border border-[#F4EFE1]/20 px-2.5 py-0.5 font-mono-tech text-xs text-[#A5B4C7]">
               {project.badge}
             </span>
           </div>
 
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Close project details"
@@ -102,7 +126,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
           </div>
           <h3
             id="project-drawer-title"
-            className="mt-2 font-pixel text-2xl leading-snug text-[#F4EFE1] sm:text-3xl"
+            className="mt-2 text-2xl font-bold leading-snug text-[#F4EFE1] sm:text-3xl"
           >
             {project.title}
           </h3>
@@ -112,7 +136,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
         </div>
 
         <div className="mt-8 border-t border-[#F4EFE1]/12 pt-6">
-          <div className="font-pixel text-[11px] uppercase tracking-wider text-[#E6A835]">
+          <div className="font-pixel text-xs uppercase tracking-wider text-[#E6A835]">
             Role &amp; Contribution
           </div>
           <div className="mt-1.5 text-sm font-semibold text-[#F4EFE1]">{project.role}</div>
@@ -128,7 +152,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
         </div>
 
         <div className="mt-8 border-t border-[#F4EFE1]/12 pt-6">
-          <div className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#A5B4C7]">
+          <div className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#A5B4C7]">
             Technology Stack
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -144,7 +168,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#F4EFE1]/12 pt-6">
-          <p className="font-mono-tech text-xs text-[#6D7E94]">{project.demoNote}</p>
+          <p className="font-mono-tech text-xs text-[#A5B4C7]">{project.demoNote}</p>
 
           <div className="flex flex-wrap items-center gap-3">
             {project.repoUrl && (
@@ -154,7 +178,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 border-2 border-[#A96B3E] bg-[#16263B] px-4 py-2.5 font-pixel text-xs uppercase text-[#F4C152] transition-colors hover:border-[#F4C152] hover:text-[#F4EFE1]"
               >
-                <span>View GitHub Repository</span>
+                <span>View code on GitHub</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             )}
@@ -167,9 +191,9 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
                   scrollToSection('#contact');
                 }, 40);
               }}
-              className="inline-flex items-center gap-2 border-2 border-[#F4EFE1] bg-[#C94232] px-5 py-2.5 font-pixel text-xs uppercase text-[#F4EFE1] transition-colors hover:bg-[#b23627]"
+              className="inline-flex items-center gap-2 border-2 border-[#F4EFE1] bg-[#B23627] px-5 py-2.5 font-pixel text-xs uppercase text-[#F4EFE1] transition-colors hover:bg-[#b23627]"
             >
-              <span>Discuss Similar Build</span>
+              <span>Discuss a similar project</span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
           </div>

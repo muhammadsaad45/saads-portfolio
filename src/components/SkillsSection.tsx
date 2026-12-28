@@ -213,8 +213,7 @@ export function SkillsSection() {
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#465063]">
-            Technologies I actively use to build responsive interfaces, full-stack
-            backends, and dependable web products.
+            The tools I use most, and the projects I used them in.
           </p>
         </div>
 
@@ -244,8 +243,8 @@ export function SkillsSection() {
             <div className="font-pixel text-xs uppercase text-[#F4C152]">
               Crew Loadout
             </div>
-            <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#E8D8B2]">
-              Select any slot to inspect usage
+            <div className="font-mono-tech text-xs uppercase tracking-wider text-[#E8D8B2]">
+              Select a skill to see where I used it
             </div>
           </div>
 
@@ -270,27 +269,28 @@ export function SkillsSection() {
                       <button
                         key={item.name}
                         type="button"
+                        aria-pressed={isSelected}
                         onClick={() => handleSelectSkill(item)}
                         onMouseEnter={() => handleSelectSkill(item)}
                         className={`flex items-center justify-between border-2 px-3 py-2 text-left transition-all duration-200 ${
                           isSelected
-                            ? 'border-[#F4C152] bg-[#C94232] text-[#F4EFE1]'
+                            ? 'border-[#F4C152] bg-[#B23627] text-[#F4EFE1]'
                             : 'border-[#151B26] bg-[#F4EAD2] text-[#151B26] hover:translate-x-1 hover:border-[#C94232]'
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
                           <span
                             aria-hidden="true"
-                            className={`font-pixel text-[10px] ${
+                            className={`font-pixel text-xs ${
                               isSelected ? 'text-[#F4C152]' : 'text-[#7C4A27]'
                             }`}
                           >
                             {isSelected ? '▶' : '▪'}
                           </span>
-                          <span className="font-pixel text-xs">{item.name}</span>
+                          <span className="text-sm font-semibold">{item.name}</span>
                         </div>
                         <span
-                          className={`font-mono-tech text-[10px] ${
+                          className={`font-mono-tech text-xs ${
                             isSelected ? 'text-[#F4EFE1]/90' : 'text-[#7C4A27]'
                           }`}
                         >
@@ -311,16 +311,16 @@ export function SkillsSection() {
                 <div className="flex items-center gap-2.5">
                   <span
                     ref={inspectorBadgeRef}
-                    className="inline-block bg-[#C94232] px-2 py-0.5 font-pixel text-[10px] uppercase text-[#F4EFE1]"
+                    className="inline-block bg-[#B23627] px-2 py-0.5 font-pixel text-xs uppercase text-[#F4EFE1]"
                   >
                     {selectedSkill.slotCode}
                   </span>
-                  <span className="font-pixel text-sm text-[#151B26]">
+                  <span className="text-base font-bold text-[#151B26]">
                     {selectedSkill.name}
                   </span>
                 </div>
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#7C4A27]">
-                  {activeDiscipline} · Field Usage
+                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#7C4A27]">
+                  {activeDiscipline} · Where I used it
                 </span>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-[#2C3545]">
