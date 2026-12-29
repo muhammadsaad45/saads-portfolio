@@ -150,7 +150,7 @@ export function Navbar() {
               className="flex items-center gap-3 text-[#F4EFE1] transition-colors hover:text-[#F4C152]"
             >
               <PixelCompassRose className="h-6 w-6" needleRef={needleRef} />
-              <span className="text-sm font-bold whitespace-nowrap sm:text-base">{identity.name}</span>
+              <span className="text-sm font-semibold whitespace-nowrap sm:text-base">{identity.name}</span>
             </a>
           </div>
 
@@ -233,8 +233,8 @@ export function Navbar() {
           menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        <div className="flex items-center justify-between border-b-2 border-[#F4EFE1]/15 pb-4 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#A5B4C7]">
-          <span>Grand Line Route</span>
+        <div className="flex items-center justify-between border-b-2 border-[#F4EFE1]/15 pb-4 text-[13px] text-[#A5B4C7]">
+          <span>Grand Line route</span>
           <span className="inline-flex items-center gap-2 text-[#F4EFE1]">
             <span className="h-2 w-2 bg-[#459E72]" />
             {identity.availability}
@@ -261,7 +261,7 @@ export function Navbar() {
                   />
                   <div>
                     <div className="font-pixel text-base sm:text-lg">{island.sectionLabel}</div>
-                    <div className="font-mono-tech text-xs text-[#A5B4C7]">
+                    <div className="text-[13px] text-[#A5B4C7]">
                       {island.islandName}
                     </div>
                   </div>
@@ -272,7 +272,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex flex-col gap-1.5 border-t-2 border-[#F4EFE1]/15 pt-4 font-mono-tech text-xs text-[#A5B4C7]">
+        <div className="flex flex-col gap-1.5 border-t-2 border-[#F4EFE1]/15 pt-4 text-[13px] text-[#A5B4C7]">
           <span>{identity.location}</span>
           <span className="text-[#F4EFE1]">{contactInfo.email}</span>
         </div>

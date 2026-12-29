@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Check, ExternalLink, X } from 'lucide-react';
-import { ProjectItem, projects } from '../data/portfolio';
+import { ProjectItem } from '../data/portfolio';
 import { gsap, scrollToSection, VOYAGE_MEDIA } from '../lib/gsap';
 import { ProjectMockup } from './ProjectMockup';
 
@@ -79,8 +79,6 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
 
   if (!project) return null;
 
-  const totalCountLabel = `0${projects.length}`;
-
   return (
     <div
       ref={backdropRef}
@@ -96,14 +94,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b-2 border-[#F4EFE1]/15 pb-5">
-          <div className="flex items-center gap-3 font-pixel text-xs uppercase">
-            <span className="text-[#E6A835]">
-              {project.number} / {totalCountLabel}
-            </span>
-            <span className="border border-[#F4EFE1]/20 px-2.5 py-0.5 font-mono-tech text-xs text-[#A5B4C7]">
-              {project.badge}
-            </span>
-          </div>
+          <span className="text-sm text-[#A5B4C7]">{project.badge}</span>
 
           <button
             ref={closeRef}
@@ -117,16 +108,16 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
         </div>
 
         <div className="mt-6 h-60 sm:h-72">
-          <ProjectMockup type={project.mockupType} />
+          <ProjectMockup project={project} />
         </div>
 
         <div className="mt-8">
-          <div className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#A5B4C7]">
+          <div className="text-[13px] text-[#A5B4C7]">
             {project.category}
           </div>
           <h3
             id="project-drawer-title"
-            className="mt-2 text-2xl font-bold leading-snug text-[#F4EFE1] sm:text-3xl"
+            className="mt-2 text-2xl font-semibold leading-snug text-[#F4EFE1] sm:text-3xl"
           >
             {project.title}
           </h3>
@@ -136,8 +127,8 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
         </div>
 
         <div className="mt-8 border-t border-[#F4EFE1]/12 pt-6">
-          <div className="font-pixel text-xs uppercase tracking-wider text-[#E6A835]">
-            Role &amp; Contribution
+          <div className="text-sm font-semibold text-[#E6A835]">
+            Role and contribution
           </div>
           <div className="mt-1.5 text-sm font-semibold text-[#F4EFE1]">{project.role}</div>
 
@@ -152,8 +143,8 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
         </div>
 
         <div className="mt-8 border-t border-[#F4EFE1]/12 pt-6">
-          <div className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#A5B4C7]">
-            Technology Stack
+          <div className="text-[13px] text-[#A5B4C7]">
+            Technology
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {project.stack.map((tech) => (
@@ -168,7 +159,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#F4EFE1]/12 pt-6">
-          <p className="font-mono-tech text-xs text-[#A5B4C7]">{project.demoNote}</p>
+          <p className="text-sm text-[#A5B4C7]">{project.demoNote}</p>
 
           <div className="flex flex-wrap items-center gap-3">
             {project.repoUrl && (
@@ -191,7 +182,7 @@ export function ProjectDetailDrawer({ project, onClose }: ProjectDetailDrawerPro
                   scrollToSection('#contact');
                 }, 40);
               }}
-              className="inline-flex items-center gap-2 border-2 border-[#F4EFE1] bg-[#B23627] px-5 py-2.5 font-pixel text-xs uppercase text-[#F4EFE1] transition-colors hover:bg-[#b23627]"
+              className="inline-flex items-center gap-2 border-2 border-[#F4EFE1] bg-[#B23627] px-5 py-2.5 font-pixel text-xs uppercase text-[#F4EFE1] transition-colors hover:bg-[#8E2B20]"
             >
               <span>Discuss a similar project</span>
               <ArrowUpRight className="h-4 w-4" />

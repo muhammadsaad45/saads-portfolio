@@ -206,15 +206,12 @@ export function SkillsSection() {
             <TrainingGroundsBanner />
             <div>
               <WoodenSignboard label="The Training Grounds" />
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#151B26] sm:text-4xl">
-                Every captain needs a capable crew.
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#151B26] sm:text-4xl">
+                The tools I use, and where I&apos;ve used them
               </h2>
             </div>
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-[#465063]">
-            The tools I use most, and the projects I used them in.
-          </p>
         </div>
 
         {/* Pluckable Horizon Hairline Divider */}
@@ -240,10 +237,10 @@ export function SkillsSection() {
         {/* 16-bit RPG Equipment / Arsenal Screen */}
         <div className="rpg-wood-panel rpg-arsenal-panel mt-8 p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#A96B3E]/40 pb-4 text-[#F4EFE1]">
-            <div className="font-pixel text-xs uppercase text-[#F4C152]">
-              Crew Loadout
+            <div className="text-sm font-semibold text-[#F4C152]">
+              Crew loadout
             </div>
-            <div className="font-mono-tech text-xs uppercase tracking-wider text-[#E8D8B2]">
+            <div className="text-[13px] text-[#E8D8B2]">
               Select a skill to see where I used it
             </div>
           </div>
@@ -256,10 +253,10 @@ export function SkillsSection() {
                 className="skill-group-reveal border-2 border-[#151B26] bg-[#3A2212] p-4 shadow-[inset_0_2px_0_#5C361B]"
               >
                 <div className="border-b-2 border-[#A96B3E]/35 pb-3">
-                  <h3 className="font-pixel text-sm uppercase text-[#F4C152]">
+                  <h3 className="text-base font-semibold text-[#F4C152]">
                     {group.title}
                   </h3>
-                  <p className="mt-1 text-xs text-[#D8C79F]">{group.subtitle}</p>
+                  <p className="mt-1 text-[13px] text-[#D8C79F] lg:min-h-10 xl:min-h-0">{group.subtitle}</p>
                 </div>
 
                 <div className="mt-4 grid grid-cols-1 gap-2">
@@ -272,7 +269,7 @@ export function SkillsSection() {
                         aria-pressed={isSelected}
                         onClick={() => handleSelectSkill(item)}
                         onMouseEnter={() => handleSelectSkill(item)}
-                        className={`flex items-center justify-between border-2 px-3 py-2 text-left transition-all duration-200 ${
+                        className={`flex items-center justify-between border-2 px-3 py-2 text-left transition-[transform,background-color,border-color,color] duration-200 ${
                           isSelected
                             ? 'border-[#F4C152] bg-[#B23627] text-[#F4EFE1]'
                             : 'border-[#151B26] bg-[#F4EAD2] text-[#151B26] hover:translate-x-1 hover:border-[#C94232]'
@@ -281,7 +278,7 @@ export function SkillsSection() {
                         <div className="flex items-center gap-2.5">
                           <span
                             aria-hidden="true"
-                            className={`font-pixel text-xs ${
+                            className={`w-3 shrink-0 text-center font-pixel text-xs ${
                               isSelected ? 'text-[#F4C152]' : 'text-[#7C4A27]'
                             }`}
                           >
@@ -289,13 +286,6 @@ export function SkillsSection() {
                           </span>
                           <span className="text-sm font-semibold">{item.name}</span>
                         </div>
-                        <span
-                          className={`font-mono-tech text-xs ${
-                            isSelected ? 'text-[#F4EFE1]/90' : 'text-[#7C4A27]'
-                          }`}
-                        >
-                          {item.slotCode}
-                        </span>
                       </button>
                     );
                   })}
@@ -311,17 +301,14 @@ export function SkillsSection() {
                 <div className="flex items-center gap-2.5">
                   <span
                     ref={inspectorBadgeRef}
-                    className="inline-block bg-[#B23627] px-2 py-0.5 font-pixel text-xs uppercase text-[#F4EFE1]"
+                    className="inline-block bg-[#B23627] px-2 py-0.5 text-[13px] font-medium text-[#F4EFE1]"
                   >
-                    {selectedSkill.slotCode}
+                    {activeDiscipline}
                   </span>
-                  <span className="text-base font-bold text-[#151B26]">
+                  <span className="text-base font-semibold text-[#151B26]">
                     {selectedSkill.name}
                   </span>
                 </div>
-                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#7C4A27]">
-                  {activeDiscipline} · Where I used it
-                </span>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-[#2C3545]">
                 {selectedSkill.usageNote}

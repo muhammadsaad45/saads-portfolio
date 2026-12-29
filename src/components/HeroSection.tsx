@@ -156,7 +156,7 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
       {/* Top Identity Strip (z-30) */}
       <div className="relative z-30 mx-auto w-full max-w-7xl px-6 sm:px-10">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#151B26]/15 pb-3.5">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#151B26]/85 sm:text-[13px]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[#151B26]/85 sm:text-sm">
             <span className="font-semibold text-[#151B26]">{identity.title}</span>
             <span className="hidden text-[#151B26]/40 sm:inline">/</span>
             <span>{identity.location}</span>
@@ -183,9 +183,9 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
             <WoodenSignboard label="East Blue · Windmill Village" />
           </div>
 
-          <h1 className="mt-3.5 text-[clamp(2rem,4.4vw,3.75rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-balance text-[#151B26] drop-shadow-[2px_2px_0_rgba(244,239,225,0.88)]">
+          <h1 className="mt-3.5 text-[clamp(2rem,4.4vw,3.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance text-[#151B26]">
             I build websites, online stores and web apps{' '}
-            <span className="text-[#A93123]">for businesses.</span>
+            <span className="text-[#A93123]">for businesses</span>
           </h1>
 
           <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-[#1B2C3E] sm:text-base">
@@ -198,7 +198,7 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
                 href="#projects"
                 data-cursor="SAIL"
                 onClick={(e) => handleCtaClick(e, '#projects')}
-                className="btn-pixel-wood group inline-flex items-center gap-3 px-5 py-3 font-pixel text-xs uppercase tracking-wider"
+                className="btn-pixel-wood group inline-flex h-12 items-center gap-3 px-5 font-pixel text-xs uppercase tracking-wider"
               >
                 <Anchor className="h-4 w-4 text-[#F4C152]" />
                 <span className="pixel-label-roll">
@@ -216,7 +216,7 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
               href="#contact"
               data-cursor="TALK"
               onClick={(e) => handleCtaClick(e, '#contact')}
-              className="btn-pixel-parchment group inline-flex items-center gap-2.5 px-5 py-3 font-pixel text-xs uppercase tracking-wider"
+              className="btn-pixel-parchment group inline-flex h-12 items-center gap-2.5 px-5 font-pixel text-xs uppercase tracking-wider"
             >
               <Mail className="h-4 w-4 text-[#A93123]" />
               <span className="pixel-label-roll">

@@ -120,13 +120,13 @@ export function AboutSection() {
         <div className="about-reveal flex flex-wrap items-end justify-between gap-4 pb-2">
           <div>
             <WoodenSignboard label="Harbour Village" />
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#151B26] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#151B26] sm:text-4xl">
               {aboutContent.headline}
             </h2>
           </div>
 
-          <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#465063]">
-            {identity.location} · {identity.coordinates}
+          <span className="text-[13px] text-[#465063]">
+            {identity.coordinates}
           </span>
         </div>
 
@@ -211,8 +211,8 @@ export function AboutSection() {
                 <div className="mt-2 text-center font-pixel text-base leading-snug tracking-[0.08em] text-[#151B26] sm:text-lg">
                   {identity.name.toUpperCase()}
                 </div>
-                <div className="mt-1 text-center font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-[#7C4A27]">
-                  {identity.title.toUpperCase()}
+                <div className="mt-1 text-center text-[13px] font-semibold text-[#7C4A27]">
+                  {identity.title}
                 </div>
 
                 {/* Berry Bounty Strip */}
@@ -224,12 +224,8 @@ export function AboutSection() {
                 </div>
 
                 {/* Poster Footer Strip */}
-                <div className="mt-3 flex items-center justify-between gap-2 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#5C361B]">
-                  <span>{identity.location.toUpperCase()}</span>
-                  <span className="inline-flex items-center gap-1.5 border border-[#2E7D5B] bg-[#16362B] px-2 py-0.5 text-xs text-[#9BE2BE]">
-                    <span className="h-1.5 w-1.5 bg-[#459E72]" />
-                    <span>ACTIVE</span>
-                  </span>
+                <div className="mt-3 text-center text-[13px] text-[#5C361B]">
+                  <span>{identity.location}</span>
                 </div>
               </div>
             </div>
@@ -238,8 +234,8 @@ export function AboutSection() {
           {/* Right: Explorer's Journal, Captain's Dossier */}
           <div ref={journalColRef} className="about-reveal space-y-7 will-change-transform lg:col-span-7">
             <div className="rpg-parchment-box p-6 sm:p-8">
-              <div className="font-pixel text-xs uppercase tracking-wider text-[#A93123]">
-                Explorer&apos;s Journal
+              <div className="text-sm font-semibold text-[#A93123]">
+                Explorer&apos;s journal
               </div>
 
               <div className="mt-5 space-y-5 text-base leading-relaxed text-[#2C3545] sm:text-lg">
@@ -251,23 +247,19 @@ export function AboutSection() {
 
             {/* Captain's Dossier Details */}
             <div className="rpg-wood-panel p-5 text-[#F4EFE1] sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#A96B3E]/40 pb-3.5">
-                <span className="font-pixel text-xs uppercase text-[#F4C152]">
-                  Captain&apos;s Dossier
-                </span>
-                <span className="inline-flex items-center gap-2 border border-[#459E72] bg-[#16362B] px-2.5 py-0.5 font-mono-tech text-xs text-[#9BE2BE]">
-                  <span className="h-1.5 w-1.5 bg-[#459E72]" />
-                  <span>{identity.availability}</span>
+              <div className="border-b-2 border-[#A96B3E]/40 pb-3">
+                <span className="text-sm font-semibold text-[#F4C152]">
+                  Captain&apos;s dossier
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-3">
                 {aboutContent.characterStats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="flex flex-col border-b border-[#F4EFE1]/12 pb-2.5 text-xs"
+                    className="flex flex-col text-sm"
                   >
-                    <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C8B899]">
+                    <span className="text-[13px] text-[#C8B899]">
                       {stat.label}
                     </span>
                     <span className="mt-1 font-medium text-[#F4EFE1]">

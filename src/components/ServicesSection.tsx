@@ -248,8 +248,8 @@ export function ServicesSection() {
             <IslandHorizonBanner type="services" />
             <div>
               <WoodenSignboard label="The Shipyard" />
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#151B26] sm:text-4xl">
-                Got an idea? Let&apos;s build your ship.
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#151B26] sm:text-4xl">
+                Websites, stores and web apps for your business
               </h2>
             </div>
           </div>
@@ -278,10 +278,10 @@ export function ServicesSection() {
           <div className="services-stage-reveal hidden lg:col-span-5 lg:block">
             <div className="rpg-wood-panel sticky top-24 p-5 text-[#F4EFE1]">
               <div className="flex items-center justify-between border-b-2 border-[#A96B3E]/40 pb-3">
-                <span className="font-pixel text-xs uppercase text-[#F4C152]">
-                  Shipyard Workstation
+                <span className="text-sm font-semibold text-[#F4C152]">
+                  {activeService.stationTitle}
                 </span>
-                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#E8D8B2]">
+                <span className="text-[13px] text-[#E8D8B2]">
                   Berth {activeService.number}
                 </span>
               </div>
@@ -289,18 +289,6 @@ export function ServicesSection() {
               <div ref={workstationStageRef}>
                 <div className="mt-4">
                   <ShipyardStationArt station={activeService.station} />
-                </div>
-
-                <div className="mt-4">
-                  <div className="font-mono-tech text-xs uppercase tracking-wider text-[#F4C152]">
-                    {activeService.stationTitle}
-                  </div>
-                  <h3 className="mt-1 text-xl font-bold text-[#F4EFE1]">
-                    {activeService.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#E8D8B2]">
-                    Ideal for: {activeService.idealFor}
-                  </p>
                 </div>
               </div>
             </div>
@@ -323,7 +311,7 @@ export function ServicesSection() {
                   >
                     <div className="flex items-baseline gap-4 sm:gap-6">
                       <span
-                        className={`font-pixel text-xs transition-colors ${
+                        className={`text-sm font-medium tabular-nums transition-colors ${
                           isOpen
                             ? 'text-[#A93123]'
                             : 'text-[#7C4A27] group-hover:text-[#151B26]'
@@ -332,10 +320,7 @@ export function ServicesSection() {
                         {service.number}
                       </span>
                       <div>
-                        <div className="font-mono-tech text-xs uppercase tracking-wider text-[#7C4A27]">
-                          {service.stationTitle}
-                        </div>
-                        <h3 className="mt-1 text-xl font-bold tracking-tight text-[#151B26] transition-colors group-hover:text-[#A93123] sm:text-2xl">
+                        <h3 className="text-xl font-semibold tracking-tight text-[#151B26] transition-colors group-hover:text-[#A93123] sm:text-2xl">
                           {service.title}
                         </h3>
                         <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#465063] sm:text-base">
@@ -378,7 +363,7 @@ export function ServicesSection() {
 
                       <div className="rpg-parchment-box grid grid-cols-1 gap-5 p-4 sm:grid-cols-12 sm:p-5">
                         <div className="sm:col-span-7">
-                          <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#7C4A27]">
+                          <div className="text-[13px] text-[#7C4A27]">
                             What you get
                           </div>
                           <ul className="mt-2.5 space-y-2">
@@ -395,8 +380,8 @@ export function ServicesSection() {
                         </div>
 
                         <div className="border-t-2 border-[#3D2312]/15 pt-4 sm:col-span-5 sm:border-l-2 sm:border-t-0 sm:pl-5 sm:pt-0">
-                          <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#7C4A27]">
-                            Best Fit For
+                          <div className="text-[13px] text-[#7C4A27]">
+                            Best fit for
                           </div>
                           <p className="mt-2 text-sm leading-relaxed text-[#465063]">
                             {service.idealFor}

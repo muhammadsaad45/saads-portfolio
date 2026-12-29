@@ -137,7 +137,7 @@ export function EastBlueTransition() {
             <div className="rpg-parchment-box px-5 py-4 text-[#151B26] shadow-[4px_4px_0_#151B26]">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <div className="font-pixel text-xs uppercase tracking-wider text-[#A93123]">
+                  <div className="text-sm font-semibold text-[#A93123]">
                     East Blue Passage
                   </div>
                   <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#3D2312] sm:text-sm">

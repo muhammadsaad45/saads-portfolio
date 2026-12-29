@@ -27,11 +27,11 @@ export interface ProjectItem {
   title: string;
   category: string;
   badge:
-    | 'Client Production'
-    | 'Internship Production'
-    | 'AI & Full-Stack'
-    | 'Final Year Project'
-    | 'Full-Stack Web App';
+    | 'Client project'
+    | 'Internship project'
+    | 'AI and full-stack'
+    | 'Final year project'
+    | 'Full-stack web app';
   description: string;
   role: string;
   contribution: string[];
@@ -39,6 +39,8 @@ export interface ProjectItem {
   mockupType: ProjectMockupType;
   demoNote: string;
   repoUrl?: string;
+  /** Image in public/, e.g. '/projects/wisdom-oak.png'. Replaces the drawn preview. */
+  screenshot?: string;
 }
 
 export interface AdditionalProjectItem {
@@ -54,7 +56,6 @@ export interface AdditionalProjectItem {
 
 export interface SkillItem {
   name: string;
-  slotCode: string;
   usageNote: string;
 }
 
@@ -89,10 +90,10 @@ export const identity = {
   title: 'Freelance Web Developer',
   location: 'Islamabad, Pakistan',
   coordinates: '33.6844° N, 73.0479° E',
-  heroHeadline: 'I build websites, online stores and web apps for businesses.',
+  heroHeadline: 'I build websites, online stores and web apps for businesses',
   heroSubtext:
     'Custom-built, not templates. My work includes a school website and portal, an online store, and a WhatsApp assistant for shopkeepers.',
-  availability: 'Currently accepting new projects.',
+  availability: 'Currently accepting new projects',
 };
 
 export const islands: IslandDestination[] = [
@@ -126,7 +127,7 @@ export const islands: IslandDestination[] = [
     islandName: 'Training Grounds',
     sectionLabel: 'Skills',
     href: '#skills',
-    summary: 'Frontend, backend, cloud & AI arsenal',
+    summary: 'Frontend, backend, cloud and AI',
   },
   {
     id: 'services',
@@ -164,17 +165,15 @@ export const contactInfo = {
 };
 
 export const aboutContent = {
-  headline: 'Meet the person behind the ship.',
+  headline: 'Meet the person behind the ship',
   paragraphs: [
     "I'm Muhammad Saad Tariq, a Computer Science student at COMSATS University Islamabad (Expected 2027) and a freelance full-stack web developer based in Islamabad, Pakistan.",
     'During my Web Development Internship at bVoir Technologies, I built a full online store and put it live on AWS. I have also built a website and management portal for Wisdom Oak School, a voice assistant for shopkeepers, and a live security dashboard for my final year project.',
   ],
   characterStats: [
-    { label: 'Captain', value: 'Muhammad Saad Tariq' },
-    { label: 'Class', value: 'Full-Stack Web Developer' },
+    { label: 'Class', value: 'Full-stack web developer' },
     { label: 'Academy', value: "B.S. CS · COMSATS Islamabad ('27)" },
-    { label: 'Field Duty', value: 'Web Dev Intern · bVoir Technologies' },
-    { label: 'Home Port', value: 'Islamabad, Pakistan' },
+    { label: 'Field duty', value: 'Web Dev Intern · bVoir Technologies' },
   ],
 };
 
@@ -183,8 +182,8 @@ export const projects: ProjectItem[] = [
     id: 'wisdom-oak-school',
     number: '01',
     title: 'Wisdom Oak School: Website & Portal',
-    category: 'School Website & Management Portal',
-    badge: 'Client Production',
+    category: 'School website and management portal',
+    badge: 'Client project',
     description:
       'A public website and a management portal for Wisdom Oak School. The portal covers 55+ students in 4 classes, gives admins, teachers and parents their own logins, and prints admission slips and fee forms in English and Urdu.',
     role: 'Full-Stack Developer & Designer (Client Delivery)',
@@ -210,8 +209,8 @@ export const projects: ProjectItem[] = [
     id: 'bvoir-ecommerce-platform',
     number: '02',
     title: 'bVoir Online Store',
-    category: 'Online Store & Admin Area',
-    badge: 'Internship Production',
+    category: 'Online store and admin area',
+    badge: 'Internship project',
     description:
       'An online store I built during my Summer 2026 internship at bVoir Technologies. Shoppers can pick product options and use discount codes, while staff run the store from a private admin area. Deployed on AWS.',
     role: 'Web Development Intern, bVoir Technologies',
@@ -239,8 +238,8 @@ export const projects: ProjectItem[] = [
     id: 'dukandar-ai',
     number: '03',
     title: 'Dukandar AI: WhatsApp Assistant for Shops',
-    category: 'AI Assistant for Small Businesses',
-    badge: 'AI & Full-Stack',
+    category: 'AI assistant for small businesses',
+    badge: 'AI and full-stack',
     description:
       'Shopkeepers send a WhatsApp voice note and the assistant records sales, stock, expenses and customer credit, then replies out loud. It works in Urdu, Punjabi, Pashto, Sindhi, Saraiki, Balochi and English.',
     role: 'Full-Stack & AI Systems Developer',
@@ -265,8 +264,8 @@ export const projects: ProjectItem[] = [
     id: 'shadowsoc-3d-console',
     number: '04',
     title: 'SHADOWSOC: Live Security Dashboard',
-    category: 'Cybersecurity Dashboard',
-    badge: 'Final Year Project',
+    category: 'Cybersecurity dashboard',
+    badge: 'Final year project',
     description:
       'My final year project. Decoy servers attract attackers, and the dashboard shows each attack on a 3D map as it happens, using machine learning to classify the attacker.',
     role: 'Lead Full-Stack & Security Console Engineer (FYP)',
@@ -292,8 +291,8 @@ export const projects: ProjectItem[] = [
     id: 'smart-campus-platform',
     number: '05',
     title: 'Smart Campus Help Desk',
-    category: 'Campus Service Requests',
-    badge: 'Full-Stack Web App',
+    category: 'Campus service requests',
+    badge: 'Full-stack web app',
     description:
       'A help desk for campus problems, from a broken projector to a lost ID card. Students send a request and follow its progress, and admins manage every request from their own dashboard.',
     role: 'Full-Stack Developer (Angular & Express API)',
@@ -321,7 +320,7 @@ export const additionalProjects: AdditionalProjectItem[] = [
     id: 'inkboard-whiteboard',
     number: '06',
     title: 'InkBoard: Shared Whiteboard App',
-    category: 'Mobile & Cross-Platform',
+    category: 'Mobile and cross-platform',
     summary:
       'A mobile whiteboard where several people can draw together in the same room and chat as they work.',
     highlights: [
@@ -335,7 +334,7 @@ export const additionalProjects: AdditionalProjectItem[] = [
     id: 'lead-finder-auditor',
     number: '07',
     title: 'Business Lead Finder & Website Checker',
-    category: 'Python Automation',
+    category: 'Python automation',
     summary:
       'A Python tool that finds local businesses, checks their websites for problems, and ranks the best sales leads in a spreadsheet.',
     highlights: [
@@ -363,85 +362,72 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'frontend',
     title: 'Frontend',
-    subtitle: 'Interfaces, responsive layout systems & interactive motion',
+    subtitle: 'Interfaces, responsive layouts and motion',
     items: [
       {
         name: 'Next.js 15',
-        slotCode: 'FE-01',
         usageNote: 'Used for the Wisdom Oak website, the bVoir store and Dukandar AI.',
       },
       {
         name: 'React',
-        slotCode: 'FE-02',
         usageNote: 'Used for dashboards, the Wisdom Oak portal and this website.',
       },
       {
         name: 'Angular 19',
-        slotCode: 'FE-03',
         usageNote: 'Used for the student and admin dashboards in Smart Campus.',
       },
       {
         name: 'TypeScript',
-        slotCode: 'FE-04',
         usageNote: 'Catches mistakes early, in both the pages you see and the server behind them.',
       },
       {
         name: 'Tailwind CSS',
-        slotCode: 'FE-05',
         usageNote: 'Consistent styling, layouts for every screen size, and printable forms.',
       },
     ],
   },
   {
     id: 'backend',
-    title: 'Backend and Databases',
-    subtitle: 'APIs, real-time streams, auth & data modeling',
+    title: 'Backend and databases',
+    subtitle: 'APIs, live data, logins and data modelling',
     items: [
       {
         name: 'Node.js & Express',
-        slotCode: 'BE-01',
         usageNote: 'The server side of the Wisdom Oak portal and Smart Campus.',
       },
       {
         name: 'FastAPI (Python)',
-        slotCode: 'BE-02',
         usageNote: 'Runs the live data feed in SHADOWSOC and the TaskForge API.',
       },
       {
         name: 'MongoDB & Mongoose',
-        slotCode: 'BE-03',
         usageNote: 'Stores products for the bVoir store and requests for Smart Campus.',
       },
       {
         name: 'PostgreSQL & SQLite',
-        slotCode: 'BE-04',
         usageNote: 'Stores records for the Wisdom Oak portal, Dukandar AI, and TaskForge.',
       },
     ],
   },
   {
     id: 'tools',
-    title: 'Cloud, Tools & AI',
-    subtitle: 'Deployment, testing, mobile & AI integrations',
+    title: 'Cloud, tools and AI',
+    subtitle: 'Deployment, testing, mobile and AI',
     items: [
       {
         name: 'AWS EC2 & Linux',
-        slotCode: 'CT-01',
         usageNote: 'Server setup and hosting for the bVoir store.',
       },
       {
         name: 'Docker',
-        slotCode: 'CT-02',
         usageNote: 'Keeps an app running the same way on every machine.',
       },
       {
         name: 'Flutter & Firebase',
-        slotCode: 'CT-03',
         usageNote: 'The mobile app, accounts and live drawing in InkBoard.',
       },
       {
         name: 'Google Gemini API',
-        slotCode: 'CT-04',
         usageNote: 'Understands and answers voice notes in Dukandar AI.',
       },
     ],
@@ -451,9 +437,9 @@ export const skillCategories: SkillCategory[] = [
 export const services: ServiceItem[] = [
   {
     number: '01',
-    title: 'Business Websites',
+    title: 'Business websites',
     station: 'hull',
-    stationTitle: 'Berth 01 · Keel & Hull Framing',
+    stationTitle: 'Keel and hull framing',
     summary:
       'Professional websites that help businesses establish credibility and attract customers.',
     deliverables: [
@@ -465,9 +451,9 @@ export const services: ServiceItem[] = [
   },
   {
     number: '02',
-    title: 'E-commerce Development',
+    title: 'E-commerce development',
     station: 'merchant',
-    stationTitle: 'Berth 02 · Merchant Galleon Rig',
+    stationTitle: 'Merchant galleon rig',
     summary:
       'Online stores with a product catalogue, cart, checkout, and an admin area to run it all.',
     deliverables: [
@@ -479,9 +465,9 @@ export const services: ServiceItem[] = [
   },
   {
     number: '03',
-    title: 'Custom Web Applications',
+    title: 'Custom web applications',
     station: 'control',
-    stationTitle: 'Berth 03 · Helm & Control Deck',
+    stationTitle: 'Helm and control deck',
     summary:
       'Custom-built applications, booking systems, dashboards and business management tools.',
     deliverables: [
@@ -493,9 +479,9 @@ export const services: ServiceItem[] = [
   },
   {
     number: '04',
-    title: 'Website Redesign and Improvements',
+    title: 'Website redesign and improvements',
     station: 'repair',
-    stationTitle: 'Berth 04 · Careening & Refit Dock',
+    stationTitle: 'Careening and refit dock',
     summary:
       'A faster, more modern version of the website you already have, with new features where you need them.',
     deliverables: [
@@ -511,21 +497,21 @@ export const processSteps: ProcessStep[] = [
   {
     number: '01',
     title: 'Discover',
-    waypoint: 'Port of Inquiry',
+    waypoint: 'Port of inquiry',
     description: 'We talk through your business, goals and audience.',
     detail: 'We agree what success looks like before any code is written.',
   },
   {
     number: '02',
     title: 'Plan',
-    waypoint: 'Charting Table',
+    waypoint: 'Charting table',
     description: 'I set out the pages, features and design direction.',
     detail: 'You get clear milestones to follow.',
   },
   {
     number: '03',
     title: 'Build',
-    waypoint: 'Open Sea Craft',
+    waypoint: 'Open sea craft',
     description:
       'I design and develop your website or app.',
     detail: 'Built in stages and tested on phones and desktops.',
@@ -533,14 +519,14 @@ export const processSteps: ProcessStep[] = [
   {
     number: '04',
     title: 'Launch',
-    waypoint: 'Harbour Arrival',
+    waypoint: 'Harbour arrival',
     description: 'I test it, put it live and hand it over.',
     detail: 'Includes final checks and documentation.',
   },
 ];
 
 export const contactContent = {
-  headline: 'Every adventure starts with a conversation.',
+  headline: 'Tell me what you need built',
   subtext: "Have a project in mind? Let's build something worth exploring.",
-  signOff: 'Thanks for sailing with me.',
+  signOff: 'Thanks for sailing with me',
 };

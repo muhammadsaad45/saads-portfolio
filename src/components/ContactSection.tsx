@@ -17,7 +17,7 @@ export function ContactSection() {
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [projectType, setProjectType] = useState('Business Website');
+  const [projectType, setProjectType] = useState('Business website');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<FormStatus>('idle');
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -202,7 +202,7 @@ export function ContactSection() {
           {/* Left: Sunset Harbour Headline & Direct Channels */}
           <div className="contact-left-reveal lg:col-span-6">
             <WoodenSignboard label="Sunset Harbour" dark />
-            <h2 className="mt-4 text-3xl font-bold leading-[1.08] tracking-tight text-[#F4EFE1] sm:text-5xl">
+            <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-tight text-balance text-[#F4EFE1] sm:text-5xl">
               {contactContent.headline}
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-[#D8C79F]">
@@ -213,7 +213,7 @@ export function ContactSection() {
             <div className="contact-channels-list mt-8 divide-y-2 divide-[#A96B3E]/25 border-y-2 border-[#A96B3E]/30">
               <div className="contact-channel-item flex items-center justify-between py-4">
                 <div>
-                  <div className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#F4C152]">
+                  <div className="text-[13px] text-[#F4C152]">
                     Email
                   </div>
                   <div className="mt-0.5 text-sm font-semibold text-[#F4EFE1]">
@@ -242,7 +242,7 @@ export function ContactSection() {
                 className="contact-channel-item group flex items-center justify-between py-4"
               >
                 <div>
-                  <div className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#F4C152]">
+                  <div className="text-[13px] text-[#F4C152]">
                     WhatsApp
                   </div>
                   <div className="mt-0.5 text-sm font-semibold text-[#F4EFE1] group-hover:text-[#F4C152]">
@@ -259,7 +259,7 @@ export function ContactSection() {
                 className="contact-channel-item group flex items-center justify-between py-4"
               >
                 <div>
-                  <div className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#F4C152]">
+                  <div className="text-[13px] text-[#F4C152]">
                     GitHub
                   </div>
                   <div className="mt-0.5 text-sm font-semibold text-[#F4EFE1] group-hover:text-[#F4C152]">
@@ -281,13 +281,10 @@ export function ContactSection() {
                       aria-hidden="true"
                       className="inline-block h-3 w-3 border border-[#151B26] bg-[#C94232]"
                     />
-                    <span className="font-pixel text-xs uppercase text-[#151B26]">
+                    <span className="text-base font-semibold text-[#151B26]">
                       Send me a message
                     </span>
                   </div>
-                  <span className="hidden font-mono-tech text-xs uppercase sm:inline tracking-wider text-[#7C4A27]">
-                    {identity.location}
-                  </span>
                 </div>
 
                 <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
@@ -295,7 +292,7 @@ export function ContactSection() {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block font-mono-tech text-xs uppercase tracking-wider text-[#3D2312]"
+                        className="block text-[13px] text-[#3D2312]"
                       >
                         Name
                       </label>
@@ -314,7 +311,7 @@ export function ContactSection() {
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block font-mono-tech text-xs uppercase tracking-wider text-[#3D2312]"
+                        className="block text-[13px] text-[#3D2312]"
                       >
                         Email
                       </label>
@@ -335,9 +332,9 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-type"
-                      className="block font-mono-tech text-xs uppercase tracking-wider text-[#3D2312]"
+                      className="block text-[13px] text-[#3D2312]"
                     >
-                      Project Type
+                      Project type
                     </label>
                     <select
                       id="contact-type"
@@ -347,15 +344,15 @@ export function ContactSection() {
                       onChange={(e) => setProjectType(e.target.value)}
                       className="mt-1.5 w-full border-2 border-[#3D2312]/35 bg-[#FFF9EC] px-3.5 py-2.5 text-sm text-[#151B26] focus:border-[#C94232]"
                     >
-                      <option value="Business Website">Business Website</option>
-                      <option value="E-commerce Development">
-                        E-commerce Development
+                      <option value="Business website">Business website</option>
+                      <option value="E-commerce development">
+                        E-commerce development
                       </option>
-                      <option value="Custom Web Application">
-                        Custom Web Application
+                      <option value="Custom web application">
+                        Custom web application
                       </option>
-                      <option value="Website Redesign & Improvements">
-                        Website Redesign &amp; Improvements
+                      <option value="Website redesign and improvements">
+                        Website redesign and improvements
                       </option>
                     </select>
                   </div>
@@ -363,7 +360,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block font-mono-tech text-xs uppercase tracking-wider text-[#3D2312]"
+                      className="block text-[13px] text-[#3D2312]"
                     >
                       Message
                     </label>
@@ -456,10 +453,10 @@ export function ContactSection() {
         {/* Final Sign-off Footer */}
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t-2 border-[#A96B3E]/25 pt-7">
           <div>
-            <p className="font-pixel text-xs text-[#F4C152] sm:text-sm">
+            <p className="text-sm font-semibold text-[#F4C152]">
               {contactContent.signOff}
             </p>
-            <p className="mt-1 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#A5B4C7]">
+            <p className="mt-1 text-[13px] text-[#A5B4C7]">
               © {new Date().getFullYear()} {identity.name} · {identity.location}
             </p>
           </div>

@@ -21,7 +21,6 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const pinStageRef = useRef<HTMLDivElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
@@ -46,8 +45,6 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [mobileIndex, setMobileIndex] = useState(0);
-
-  const totalCountLabel = `0${projects.length}`;
 
   const selectMobileProject = (nextIndex: number, explicitDir?: 1 | -1) => {
     setMobileIndex((prev) => {
@@ -91,9 +88,6 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
         if (cards.length < 2 || !stage || !track) return;
 
         const n = cards.length;
-        const setProgressScale = progressBarRef.current
-          ? gsap.quickSetter(progressBarRef.current, 'scaleX')
-          : null;
 
         // Every card stays fully opaque. The next card slides up over the current one,
         // so two projects' text can never show through each other.
@@ -110,7 +104,6 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
             refreshPriority: REFRESH_PRIORITY.PROJECTS,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
-              setProgressScale?.(self.progress);
               const idx = Math.min(n - 1, Math.round(self.progress * (n - 1)));
               if (idx !== prevActiveIdxRef.current) {
                 prevActiveIdxRef.current = idx;
@@ -360,14 +353,13 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
               <IslandHorizonBanner type="work" dark />
               <div>
                 <WoodenSignboard label="Archipelago of Creations" dark />
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F4EFE1] xl:text-3xl">
-                  Selected Projects
+                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F4EFE1] xl:text-3xl">
+                  Selected projects
                 </h2>
               </div>
             </div>
 
-            <div className="flex items-center gap-6">
-              <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2">
                 {projects.map((p, idx) => (
                   <button
                     key={p.id}
@@ -384,21 +376,6 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
                   </button>
                 ))}
               </div>
-
-              <div className="w-32">
-                <div className="flex justify-between font-pixel text-xs text-[#A5B4C7]">
-                  <span className="text-[#F4C152]">0{activeIndex + 1}</span>
-                  <span>/ {totalCountLabel}</span>
-                </div>
-                <div className="mt-1.5 h-[3px] w-full bg-[#F4EFE1]/15">
-                  <div
-                    ref={progressBarRef}
-                    className="h-full w-full origin-left bg-[#F4C152]"
-                    style={{ transform: 'scaleX(0)' }}
-                  />
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Layered Physical Pixel-Framed Deck Stage */}
@@ -418,13 +395,8 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
               >
                 {/* 16-bit Timber Chest Header Trim */}
                 <div className="flex items-center justify-between border-b-2 border-[#151B26] bg-[#5C361B] px-6 py-2 shadow-[inset_0_2px_0_#A96B3E]">
-                  <div className="flex items-center gap-3 font-pixel text-xs text-[#F4C152]">
-                    <span className="h-2 w-2 bg-[#F4C152]" />
-                    <span>
-                      PROJECT {project.number} / {totalCountLabel}
-                    </span>
-                  </div>
-                  <span className="border border-[#151B26] bg-[#24160C] px-2.5 py-0.5 font-mono-tech text-xs uppercase tracking-wider text-[#F4EAD2]">
+                  <span className="text-sm font-medium text-[#F4C152]">{project.category}</span>
+                  <span className="text-sm text-[#F4EAD2]">
                     {project.badge}
                   </span>
                 </div>
@@ -434,11 +406,7 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
                   {/* Left Project Info */}
                   <div className="col-span-5 flex min-h-0 flex-col justify-between">
                     <div>
-                      <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#A5B4C7]">
-                        {project.category}
-                      </div>
-
-                      <h3 className="mt-1.5 text-lg font-bold leading-snug text-[#F4EFE1] xl:text-xl 2xl:text-2xl">
+                      <h3 className="text-lg font-semibold leading-snug text-[#F4EFE1] xl:text-xl 2xl:text-2xl">
                         {project.title}
                       </h3>
 
@@ -447,7 +415,7 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
                       </p>
 
                       <div className="mt-3 border-l-2 border-[#C94232] pl-3.5">
-                        <div className="font-mono-tech text-xs uppercase tracking-wider text-[#8C9DB5]">
+                        <div className="text-[13px] text-[#8C9DB5]">
                           Role
                         </div>
                         <div className="mt-0.5 text-xs font-semibold text-[#F4EFE1]">
@@ -514,7 +482,7 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
                     data-cursor="VIEW"
                     onClick={() => onSelectProject(project)}
                   >
-                    <ProjectMockup type={project.mockupType} />
+                    <ProjectMockup project={project} />
                   </div>
                 </div>
               </article>
@@ -522,7 +490,7 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
           </div>
 
           {/* Bottom Scroll Hint sitting cleanly in the sea channel bar */}
-          <div className="relative z-10 flex items-center justify-between pt-2 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#8C9DB5]">
+          <div className="relative z-10 flex items-center justify-between pt-2 text-[13px] text-[#8C9DB5]">
             <span>Scroll to see the next project</span>
             <span>{projects[activeIndex]?.demoNote}</span>
           </div>
@@ -536,13 +504,9 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
           <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#A96B3E]/35 pb-6">
             <div>
               <WoodenSignboard label="Archipelago" dark />
-              <h2 className="mt-3 text-3xl font-bold text-[#F4EFE1]">
-                Selected Projects
+              <h2 className="mt-3 text-3xl font-semibold text-[#F4EFE1]">
+                Selected projects
               </h2>
-            </div>
-            <div className="font-pixel text-xs text-[#A5B4C7]">
-              <span className="text-[#F4C152]">{activeMobileProject.number}</span> /{' '}
-              {totalCountLabel}
             </div>
           </div>
 
@@ -599,23 +563,19 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
             ref={mobileCardRef}
             className="rpg-wood-panel mt-6 overflow-hidden bg-[#16263B]"
           >
-            <div className="flex items-center justify-between border-b-2 border-[#151B26] bg-[#5C361B] px-4 py-2 font-mono-tech text-xs uppercase tracking-wider text-[#F4EAD2]">
-              <span className="font-pixel text-[#F4C152]">
-                PROJECT {activeMobileProject.number}
+            <div className="flex items-center justify-between border-b-2 border-[#151B26] bg-[#5C361B] px-4 py-2 gap-3 text-[13px] text-[#F4EAD2]">
+              <span className="font-medium text-[#F4C152]">
+                {activeMobileProject.category}
               </span>
-              <span>{activeMobileProject.badge}</span>
+              <span className="shrink-0">{activeMobileProject.badge}</span>
             </div>
 
             <div className="p-5 sm:p-6">
               <div className="h-72">
-                <ProjectMockup type={activeMobileProject.mockupType} />
+                <ProjectMockup project={activeMobileProject} />
               </div>
 
-              <div className="mt-5 font-mono-tech text-xs uppercase tracking-wider text-[#A5B4C7]">
-                {activeMobileProject.category}
-              </div>
-
-              <h3 className="mt-2 text-xl font-bold leading-snug text-[#F4EFE1]">
+              <h3 className="mt-5 text-xl font-semibold leading-snug text-[#F4EFE1]">
                 {activeMobileProject.title}
               </h3>
 
@@ -666,14 +626,12 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#F4EFE1]/12 pb-6">
             <div>
-              <div className="font-pixel text-xs uppercase tracking-wider text-[#F4C152]">
-                Archipelago Outposts
-              </div>
-              <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#F4EFE1] sm:text-3xl">
-                More Projects
+              <WoodenSignboard label="Archipelago Outposts" dark />
+              <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#F4EFE1] sm:text-3xl">
+                More projects
               </h3>
             </div>
-            <span className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#8C9DB5]">
+            <span className="text-[13px] text-[#8C9DB5]">
               {additionalProjects.length} projects
             </span>
           </div>
@@ -690,15 +648,12 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 border-b border-[#F4EFE1]/12 pb-2.5">
-                    <span className="font-pixel text-xs text-[#F4C152]">
-                      {item.number}
-                    </span>
-                    <span className="font-mono-tech text-xs uppercase tracking-wider text-[#A5B4C7]">
+                    <span className="text-[13px] text-[#A5B4C7]">
                       {item.category}
                     </span>
                   </div>
 
-                  <h4 className="mt-3 text-base font-bold leading-snug text-[#F4EFE1]">
+                  <h4 className="mt-3 text-base font-semibold leading-snug text-[#F4EFE1]">
                     {item.title}
                   </h4>
 

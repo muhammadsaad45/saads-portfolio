@@ -266,14 +266,13 @@ export function ProcessSection() {
         <div className="process-header-reveal flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-end">
           <div>
             <WoodenSignboard label="Navigation Room" dark />
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#F4EFE1] sm:text-4xl">
-              Every voyage needs a plan.
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#F4EFE1] sm:text-4xl">
+              Four stages, from first call to launch
             </h2>
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#A5B4C7]">
-            Four clear stages from discovery to launch, so you always know what is being
-            built and shipped.
+            You always know what is being built and what comes next.
           </p>
         </div>
 
@@ -287,17 +286,17 @@ export function ProcessSection() {
                   <PixelCompassRose className="h-7 w-7" />
                 </div>
                 <div>
-                  <div className="font-pixel text-xs uppercase text-[#3D2312]">
-                    Grand Line Chart
+                  <div className="text-sm font-semibold text-[#3D2312]">
+                    Grand Line chart
                   </div>
-                  <div className="font-mono-tech text-xs uppercase tracking-wider text-[#7C4A27]">
+                  <div className="text-[13px] text-[#7C4A27]">
                     Scroll to follow each stage
                   </div>
                 </div>
               </div>
 
-              <div className="font-pixel text-xs text-[#A93123]">
-                Stage 0{activeStage + 1} / 04
+              <div className="text-sm font-medium tabular-nums text-[#A93123]">
+                Stage {activeStage + 1} of 4
               </div>
             </div>
 
@@ -323,18 +322,18 @@ export function ProcessSection() {
                     <div>
                       <div className="flex items-center justify-between">
                         <span
-                          className={`font-pixel text-xs ${
+                          className={`text-sm font-medium tabular-nums ${
                             isActive ? 'text-[#A93123]' : 'text-[#7C4A27]'
                           }`}
                         >
                           {step.number}
                         </span>
-                        <span className="font-mono-tech text-xs uppercase tracking-wider text-[#7C4A27]">
+                        <span className="text-[13px] text-[#7C4A27]">
                           {step.waypoint}
                         </span>
                       </div>
 
-                      <h3 className="mt-3 font-pixel text-lg text-[#151B26]">
+                      <h3 className="mt-3 text-xl font-semibold text-[#151B26]">
                         {step.title}
                       </h3>
                       <p className="mt-2.5 text-sm leading-relaxed text-[#3D2312]">
@@ -342,7 +341,7 @@ export function ProcessSection() {
                       </p>
                     </div>
 
-                    <p className="mt-5 border-t border-[#3D2312]/15 pt-3 font-mono-tech text-xs leading-relaxed text-[#5C361B]">
+                    <p className="mt-5 border-t border-[#3D2312]/15 pt-3 text-[13px] leading-relaxed text-[#5C361B]">
                       {step.detail}
                     </p>
                   </div>

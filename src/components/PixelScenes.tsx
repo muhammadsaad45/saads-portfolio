@@ -9,13 +9,13 @@ export function WindmillSkyLayer() {
   return (
     <div
       aria-hidden="true"
-      className="relative h-[260px] w-full overflow-hidden sm:h-[320px] lg:h-[370px]"
+      className="relative h-[500px] w-full overflow-hidden sm:h-[320px] lg:h-[370px]"
     >
       {/* Pixel Sun (Upper-Right Sky Flank) */}
       <svg
         viewBox="0 0 32 32"
         shapeRendering="crispEdges"
-        className="crisp-pixel absolute top-3 right-[10%] h-12 w-12 sm:top-5 sm:right-[14%] sm:h-16 sm:w-16"
+        className="crisp-pixel absolute top-[388px] right-[18%] h-12 w-12 sm:top-5 sm:right-[14%] sm:h-16 sm:w-16"
       >
         <rect x="8" y="4" width="16" height="24" fill="#F4C152" />
         <rect x="4" y="8" width="24" height="16" fill="#F4C152" />
@@ -26,7 +26,7 @@ export function WindmillSkyLayer() {
       <svg
         viewBox="0 0 120 40"
         shapeRendering="crispEdges"
-        className="crisp-pixel animate-cloud-drift absolute top-4 left-[4%] h-10 w-28 sm:top-7 sm:left-[7%] sm:w-36"
+        className="crisp-pixel animate-cloud-drift absolute top-[396px] left-[14%] h-10 w-28 sm:top-7 sm:left-[7%] sm:w-36"
       >
         <rect x="8" y="18" width="44" height="8" fill="#FFFDF6" fillOpacity="0.92" />
         <rect x="18" y="11" width="24" height="7" fill="#FFFDF6" fillOpacity="0.92" />
@@ -38,7 +38,7 @@ export function WindmillSkyLayer() {
       <svg
         viewBox="0 0 120 48"
         shapeRendering="crispEdges"
-        className="crisp-pixel animate-cloud-drift absolute top-8 right-[20%] h-12 w-32 sm:top-10 sm:right-[22%] sm:w-40"
+        className="crisp-pixel animate-cloud-drift absolute top-[436px] right-[34%] h-12 w-32 sm:top-10 sm:right-[22%] sm:w-40"
       >
         <rect x="16" y="14" width="42" height="7" fill="#FFFDF6" fillOpacity="0.9" />
         <rect x="26" y="8" width="22" height="6" fill="#FFFDF6" fillOpacity="0.9" />
