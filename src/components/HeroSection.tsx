@@ -54,9 +54,11 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
           scrollTl.to(farLayerRef.current, { y: 34 }, 0);
         }
         if (headlineLayerRef.current) {
-          scrollTl
-            .to(headlineLayerRef.current, { y: 320 }, 0)
-            .to(headlineLayerRef.current, { opacity: 0 }, 0.68);
+          // On wide screens the headline sinks behind the sea. Narrow screens have no
+          // room for that, so there it moves with the sky and stays readable.
+          const wide = window.matchMedia('(min-width: 1024px)').matches;
+          scrollTl.to(headlineLayerRef.current, { y: wide ? 320 : 34 }, 0);
+          if (wide) scrollTl.to(headlineLayerRef.current, { opacity: 0 }, 0.68);
         }
         if (midLayerRef.current) {
           scrollTl.to(midLayerRef.current, { y: -22 }, 0);
@@ -177,7 +179,7 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
         {/* Plane 2 (z-10): Centered Headline, Tagline & Side-by-Side CTAs in Open Sky Valley */}
         <div
           ref={headlineLayerRef}
-          className="pointer-events-none relative z-10 mx-auto mt-5 w-full max-w-4xl px-6 text-center will-change-transform sm:mt-6 lg:mt-7"
+          className="pointer-events-none relative z-10 mx-auto mt-5 w-full max-w-4xl px-6 pb-[200px] text-center will-change-transform sm:mt-6 sm:pb-[250px] lg:mt-7 lg:pb-0"
         >
           <div className="inline-block">
             <WoodenSignboard label="East Blue · Windmill Village" />

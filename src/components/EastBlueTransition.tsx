@@ -130,10 +130,11 @@ export function EastBlueTransition() {
       </svg>
 
       {/* Content & Charted Sea Channel */}
-      <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10">
+      <div className="relative mx-auto max-w-6xl px-6 sm:px-10">
         <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12">
           {/* Navigator's Log Card (Left Bank) */}
-          <div className="md:col-span-6 lg:col-span-5">
+          {/* Above the ship layer (z-26), so the ship passes behind the text */}
+          <div className="relative z-30 md:col-span-6 lg:col-span-5">
             <div className="rpg-parchment-box px-5 py-4 text-[#151B26] shadow-[4px_4px_0_#151B26]">
               <div className="flex items-center justify-between gap-4">
                 <div>
