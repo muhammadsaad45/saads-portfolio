@@ -173,13 +173,15 @@ export function OpeningVoyageAct() {
       mm.add(VOYAGE_MEDIA.reducedMotion, () => {
         applyInitialHeroPose();
         pointerQuickXRef.current = null;
+
+        // Only the static ship is placed on resize. The sailing ship is placed by its
+        // ScrollTrigger: phones fire resize whenever the address bar moves, and resetting
+        // the pose there threw the ship back to the hero mid-voyage.
+        window.addEventListener('resize', applyInitialHeroPose, { passive: true });
+        return () => window.removeEventListener('resize', applyInitialHeroPose);
       });
 
-      const onResize = () => applyInitialHeroPose();
-      window.addEventListener('resize', onResize, { passive: true });
-
       return () => {
-        window.removeEventListener('resize', onResize);
         pointerQuickXRef.current = null;
         mm.revert();
       };

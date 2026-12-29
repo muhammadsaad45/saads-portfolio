@@ -1,10 +1,9 @@
 import gsap from 'gsap';
-import { Observer } from 'gsap/Observer';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { useGSAP } from '@gsap/react';
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, Observer, useGSAP);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
 
 export const VOYAGE_MEDIA = {
   desktopMotion: '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
@@ -51,4 +50,4 @@ export function scrollToSection(href: string, offsetY = 62): void {
   });
 }
 
-export { gsap, Observer, ScrollTrigger, useGSAP };
+export { gsap, ScrollTrigger, useGSAP };

@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { TouchEvent, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
 import {
   gsap,
-  Observer,
   REFRESH_PRIORITY,
   ScrollTrigger,
   useGSAP,
@@ -38,7 +37,6 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
   const mobileShipRef = useRef<HTMLDivElement>(null);
   const mobileCardRef = useRef<HTMLElement>(null);
   const mobileDirRef = useRef<1 | -1>(1);
-  const stepMobileRef = useRef<(delta: 1 | -1) => void>(() => {});
 
   // Outposts grid ref
   const outpostsGridRef = useRef<HTMLDivElement>(null);
@@ -55,8 +53,23 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
     });
   };
 
-  stepMobileRef.current = (delta: 1 | -1) => {
-    selectMobileProject(mobileIndex + delta, delta);
+  // One clearly sideways swipe moves one project. Anything else is a page scroll.
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const handleCardTouchStart = (e: TouchEvent) => {
+    const { clientX: x, clientY: y } = e.touches[0];
+    swipeStartRef.current = e.touches.length === 1 ? { x, y } : null;
+  };
+
+  const handleCardTouchEnd = (e: TouchEvent) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 2) return;
+    const step = dx < 0 ? 1 : -1;
+    selectMobileProject(mobileIndex + step, step);
   };
 
   // Directional transition when switching mobile project card
@@ -195,7 +208,7 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
         });
       });
 
-      // 3. Mobile & Tablet (< 1024px): Unpinned horizon scroll strip + touch swipe Observer
+      // 3. Mobile & Tablet (< 1024px): Unpinned horizon scroll strip
       mm.add(VOYAGE_MEDIA.mobileMotion, () => {
         const strip = mobileStripRef.current;
         if (strip) {
@@ -235,16 +248,6 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
           }
         }
 
-        if (mobileCardRef.current) {
-          Observer.create({
-            target: mobileCardRef.current,
-            type: 'touch',
-            lockAxis: true,
-            tolerance: 26,
-            onLeft: () => stepMobileRef.current(1),
-            onRight: () => stepMobileRef.current(-1),
-          });
-        }
       });
 
       // 4. Archipelago Outposts (06-08): Batched staggered entrance
@@ -561,7 +564,12 @@ export function SelectedWorkDeck({ onSelectProject }: SelectedWorkDeckProps) {
           {/* Active Mobile Card (Touch-Swipe Enabled) */}
           <article
             ref={mobileCardRef}
-            className="rpg-wood-panel mt-6 overflow-hidden bg-[#16263B]"
+            onTouchStart={handleCardTouchStart}
+            onTouchEnd={handleCardTouchEnd}
+            onTouchCancel={() => {
+              swipeStartRef.current = null;
+            }}
+            className="rpg-wood-panel mt-6 touch-pan-y touch-pinch-zoom overflow-hidden bg-[#16263B]"
           >
             <div className="flex items-center justify-between border-b-2 border-[#151B26] bg-[#5C361B] px-4 py-2 gap-3 text-[13px] text-[#F4EAD2]">
               <span className="font-medium text-[#F4C152]">

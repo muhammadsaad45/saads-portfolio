@@ -136,7 +136,7 @@ export function HeroSection({ onPointerShipX }: HeroSectionProps) {
     <section
       id="home"
       ref={heroRef}
-      className="relative flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-[#D5F0F8] pt-20 text-[#151B26]"
+      className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-[#D5F0F8] pt-20 text-[#151B26]"
     >
       {/* Full-Bleed Stepped East Blue Sky Backdrop */}
       <div
